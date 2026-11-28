@@ -7,7 +7,7 @@
  "bitrate": "48k",
  "engine": "Google Cloud Text-to-Speech v1 text:synthesize",
  "generator": "tools/พ่นเสียงพระคำ.py TCV --คืนนี้",
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "dir": "",
  "source": {
   "name": "พระคริสตธรรมคัมภีร์ ฉบับ Thai Common Version 2025 (TCV)",
@@ -18644,6 +18644,1766 @@
    "d": 7.84,
    "chars": 97,
    "h": "sha256:0d2c00032e40a9ad"
+  },
+  "Luke.18.1": {
+   "ref": "ลูกา 18:1",
+   "osis": "Luke",
+   "c": 18,
+   "v": 1,
+   "file": "Luke.18.1.puck.mp3",
+   "d": 6.64,
+   "chars": 67,
+   "h": "sha256:ed33575873c4be7e"
+  },
+  "Luke.18.2": {
+   "ref": "ลูกา 18:2",
+   "osis": "Luke",
+   "c": 18,
+   "v": 2,
+   "file": "Luke.18.2.puck.mp3",
+   "d": 6.4,
+   "chars": 83,
+   "h": "sha256:a84d8d8c8f5e7495"
+  },
+  "Luke.18.3": {
+   "ref": "ลูกา 18:3",
+   "osis": "Luke",
+   "c": 18,
+   "v": 3,
+   "file": "Luke.18.3.puck.mp3",
+   "d": 8.88,
+   "chars": 103,
+   "h": "sha256:f8d1a3a9ffc6602a"
+  },
+  "Luke.18.4": {
+   "ref": "ลูกา 18:4",
+   "osis": "Luke",
+   "c": 18,
+   "v": 4,
+   "file": "Luke.18.4.puck.mp3",
+   "d": 7.96,
+   "chars": 101,
+   "h": "sha256:e3a7b8e0deef89cb"
+  },
+  "Luke.18.5": {
+   "ref": "ลูกา 18:5",
+   "osis": "Luke",
+   "c": 18,
+   "v": 5,
+   "file": "Luke.18.5.puck.mp3",
+   "d": 6.84,
+   "chars": 83,
+   "h": "sha256:85c8e531a05c4efe"
+  },
+  "Luke.18.6": {
+   "ref": "ลูกา 18:6",
+   "osis": "Luke",
+   "c": 18,
+   "v": 6,
+   "file": "Luke.18.6.puck.mp3",
+   "d": 5.68,
+   "chars": 66,
+   "h": "sha256:a7cadeac4571a76a"
+  },
+  "Luke.18.7": {
+   "ref": "ลูกา 18:7",
+   "osis": "Luke",
+   "c": 18,
+   "v": 7,
+   "file": "Luke.18.7.puck.mp3",
+   "d": 10.0,
+   "chars": 121,
+   "h": "sha256:7dd1d68551bbd555"
+  },
+  "Luke.18.8": {
+   "ref": "ลูกา 18:8",
+   "osis": "Luke",
+   "c": 18,
+   "v": 8,
+   "file": "Luke.18.8.puck.mp3",
+   "d": 7.96,
+   "chars": 114,
+   "h": "sha256:e0d3ea60f7c1c9a8"
+  },
+  "Luke.18.9": {
+   "ref": "ลูกา 18:9",
+   "osis": "Luke",
+   "c": 18,
+   "v": 9,
+   "file": "Luke.18.9.puck.mp3",
+   "d": 7.0,
+   "chars": 81,
+   "h": "sha256:6e27c0a28bcbf432"
+  },
+  "Luke.18.10": {
+   "ref": "ลูกา 18:10",
+   "osis": "Luke",
+   "c": 18,
+   "v": 10,
+   "file": "Luke.18.10.puck.mp3",
+   "d": 7.0,
+   "chars": 71,
+   "h": "sha256:e90a1a48bf4150e8"
+  },
+  "Luke.18.11": {
+   "ref": "ลูกา 18:11",
+   "osis": "Luke",
+   "c": 18,
+   "v": 11,
+   "file": "Luke.18.11.puck.mp3",
+   "d": 11.44,
+   "chars": 132,
+   "h": "sha256:4ba235a6d8d910c3"
+  },
+  "Luke.18.12": {
+   "ref": "ลูกา 18:12",
+   "osis": "Luke",
+   "c": 18,
+   "v": 12,
+   "file": "Luke.18.12.puck.mp3",
+   "d": 6.08,
+   "chars": 67,
+   "h": "sha256:05eda7c0d3234b83"
+  },
+  "Luke.18.13": {
+   "ref": "ลูกา 18:13",
+   "osis": "Luke",
+   "c": 18,
+   "v": 13,
+   "file": "Luke.18.13.puck.mp3",
+   "d": 10.12,
+   "chars": 119,
+   "h": "sha256:b9a20e9605e32b61"
+  },
+  "Luke.18.14": {
+   "ref": "ลูกา 18:14",
+   "osis": "Luke",
+   "c": 18,
+   "v": 14,
+   "file": "Luke.18.14.puck.mp3",
+   "d": 10.12,
+   "chars": 126,
+   "h": "sha256:48bee8e2fb14d2f4"
+  },
+  "Luke.18.15": {
+   "ref": "ลูกา 18:15",
+   "osis": "Luke",
+   "c": 18,
+   "v": 15,
+   "file": "Luke.18.15.puck.mp3",
+   "d": 5.96,
+   "chars": 64,
+   "h": "sha256:addb564fe47ffa74"
+  },
+  "Luke.18.16": {
+   "ref": "ลูกา 18:16",
+   "osis": "Luke",
+   "c": 18,
+   "v": 16,
+   "file": "Luke.18.16.puck.mp3",
+   "d": 9.4,
+   "chars": 124,
+   "h": "sha256:51bc6a470f1f6ce1"
+  },
+  "Luke.18.17": {
+   "ref": "ลูกา 18:17",
+   "osis": "Luke",
+   "c": 18,
+   "v": 17,
+   "file": "Luke.18.17.puck.mp3",
+   "d": 6.52,
+   "chars": 81,
+   "h": "sha256:983405da191d5b26"
+  },
+  "Luke.18.18": {
+   "ref": "ลูกา 18:18",
+   "osis": "Luke",
+   "c": 18,
+   "v": 18,
+   "file": "Luke.18.18.puck.mp3",
+   "d": 7.28,
+   "chars": 92,
+   "h": "sha256:199199bf18b35fde"
+  },
+  "Luke.18.19": {
+   "ref": "ลูกา 18:19",
+   "osis": "Luke",
+   "c": 18,
+   "v": 19,
+   "file": "Luke.18.19.puck.mp3",
+   "d": 6.04,
+   "chars": 76,
+   "h": "sha256:696e3c0cc5323edc"
+  },
+  "Luke.18.20": {
+   "ref": "ลูกา 18:20",
+   "osis": "Luke",
+   "c": 18,
+   "v": 20,
+   "file": "Luke.18.20.puck.mp3",
+   "d": 8.24,
+   "chars": 96,
+   "h": "sha256:16679183d7a0cad2"
+  },
+  "Luke.18.21": {
+   "ref": "ลูกา 18:21",
+   "osis": "Luke",
+   "c": 18,
+   "v": 21,
+   "file": "Luke.18.21.puck.mp3",
+   "d": 4.24,
+   "chars": 54,
+   "h": "sha256:f994fab2cb3814d0"
+  },
+  "Luke.18.22": {
+   "ref": "ลูกา 18:22",
+   "osis": "Luke",
+   "c": 18,
+   "v": 22,
+   "file": "Luke.18.22.puck.mp3",
+   "d": 12.8,
+   "chars": 158,
+   "h": "sha256:cbc0ef52aaede6bc"
+  },
+  "Luke.18.23": {
+   "ref": "ลูกา 18:23",
+   "osis": "Luke",
+   "c": 18,
+   "v": 23,
+   "file": "Luke.18.23.puck.mp3",
+   "d": 4.08,
+   "chars": 55,
+   "h": "sha256:9ff16e0b7776e798"
+  },
+  "Luke.18.24": {
+   "ref": "ลูกา 18:24",
+   "osis": "Luke",
+   "c": 18,
+   "v": 24,
+   "file": "Luke.18.24.puck.mp3",
+   "d": 6.6,
+   "chars": 69,
+   "h": "sha256:2d34c97bc009e97e"
+  },
+  "Luke.18.25": {
+   "ref": "ลูกา 18:25",
+   "osis": "Luke",
+   "c": 18,
+   "v": 25,
+   "file": "Luke.18.25.puck.mp3",
+   "d": 6.12,
+   "chars": 72,
+   "h": "sha256:31c024574b284220"
+  },
+  "Luke.18.26": {
+   "ref": "ลูกา 18:26",
+   "osis": "Luke",
+   "c": 18,
+   "v": 26,
+   "file": "Luke.18.26.puck.mp3",
+   "d": 4.0,
+   "chars": 49,
+   "h": "sha256:55a6cba2650cc328"
+  },
+  "Luke.18.27": {
+   "ref": "ลูกา 18:27",
+   "osis": "Luke",
+   "c": 18,
+   "v": 27,
+   "file": "Luke.18.27.puck.mp3",
+   "d": 5.28,
+   "chars": 72,
+   "h": "sha256:bccd8cbd92cb6cf6"
+  },
+  "Luke.18.28": {
+   "ref": "ลูกา 18:28",
+   "osis": "Luke",
+   "c": 18,
+   "v": 28,
+   "file": "Luke.18.28.puck.mp3",
+   "d": 5.76,
+   "chars": 63,
+   "h": "sha256:4fbf554a1c3b95a9"
+  },
+  "Luke.18.29": {
+   "ref": "ลูกา 18:29",
+   "osis": "Luke",
+   "c": 18,
+   "v": 29,
+   "file": "Luke.18.29.puck.mp3",
+   "d": 10.24,
+   "chars": 119,
+   "h": "sha256:3586723698ce64d9"
+  },
+  "Luke.18.30": {
+   "ref": "ลูกา 18:30",
+   "osis": "Luke",
+   "c": 18,
+   "v": 30,
+   "file": "Luke.18.30.puck.mp3",
+   "d": 5.32,
+   "chars": 65,
+   "h": "sha256:2a3dc80093c9ee1c"
+  },
+  "Luke.18.31": {
+   "ref": "ลูกา 18:31",
+   "osis": "Luke",
+   "c": 18,
+   "v": 31,
+   "file": "Luke.18.31.puck.mp3",
+   "d": 12.52,
+   "chars": 145,
+   "h": "sha256:a50974193d9a37ca"
+  },
+  "Luke.18.32": {
+   "ref": "ลูกา 18:32",
+   "osis": "Luke",
+   "c": 18,
+   "v": 32,
+   "file": "Luke.18.32.puck.mp3",
+   "d": 5.76,
+   "chars": 72,
+   "h": "sha256:e258b5445843f31d"
+  },
+  "Luke.18.33": {
+   "ref": "ลูกา 18:33",
+   "osis": "Luke",
+   "c": 18,
+   "v": 33,
+   "file": "Luke.18.33.puck.mp3",
+   "d": 4.2,
+   "chars": 52,
+   "h": "sha256:7700bf9dda10615b"
+  },
+  "Luke.18.34": {
+   "ref": "ลูกา 18:34",
+   "osis": "Luke",
+   "c": 18,
+   "v": 34,
+   "file": "Luke.18.34.puck.mp3",
+   "d": 7.52,
+   "chars": 89,
+   "h": "sha256:3e2d83c325c152b9"
+  },
+  "Luke.18.35": {
+   "ref": "ลูกา 18:35",
+   "osis": "Luke",
+   "c": 18,
+   "v": 35,
+   "file": "Luke.18.35.puck.mp3",
+   "d": 6.16,
+   "chars": 67,
+   "h": "sha256:0ab3221a3efccbd9"
+  },
+  "Luke.18.36": {
+   "ref": "ลูกา 18:36",
+   "osis": "Luke",
+   "c": 18,
+   "v": 36,
+   "file": "Luke.18.36.puck.mp3",
+   "d": 4.76,
+   "chars": 60,
+   "h": "sha256:f0c95459706d2f0b"
+  },
+  "Luke.18.37": {
+   "ref": "ลูกา 18:37",
+   "osis": "Luke",
+   "c": 18,
+   "v": 37,
+   "file": "Luke.18.37.puck.mp3",
+   "d": 4.88,
+   "chars": 56,
+   "h": "sha256:daf5a473163fdabb"
+  },
+  "Luke.18.38": {
+   "ref": "ลูกา 18:38",
+   "osis": "Luke",
+   "c": 18,
+   "v": 38,
+   "file": "Luke.18.38.puck.mp3",
+   "d": 5.92,
+   "chars": 67,
+   "h": "sha256:e2faa9e0453ca7e6"
+  },
+  "Luke.18.39": {
+   "ref": "ลูกา 18:39",
+   "osis": "Luke",
+   "c": 18,
+   "v": 39,
+   "file": "Luke.18.39.puck.mp3",
+   "d": 7.36,
+   "chars": 90,
+   "h": "sha256:cd45d20ce846158f"
+  },
+  "Luke.18.40": {
+   "ref": "ลูกา 18:40",
+   "osis": "Luke",
+   "c": 18,
+   "v": 40,
+   "file": "Luke.18.40.puck.mp3",
+   "d": 6.12,
+   "chars": 68,
+   "h": "sha256:5f810157f831c041"
+  },
+  "Luke.18.41": {
+   "ref": "ลูกา 18:41",
+   "osis": "Luke",
+   "c": 18,
+   "v": 41,
+   "file": "Luke.18.41.puck.mp3",
+   "d": 6.36,
+   "chars": 79,
+   "h": "sha256:4890fa060faa773c"
+  },
+  "Luke.18.42": {
+   "ref": "ลูกา 18:42",
+   "osis": "Luke",
+   "c": 18,
+   "v": 42,
+   "file": "Luke.18.42.puck.mp3",
+   "d": 4.68,
+   "chars": 61,
+   "h": "sha256:6fa38d655536e812"
+  },
+  "Luke.18.43": {
+   "ref": "ลูกา 18:43",
+   "osis": "Luke",
+   "c": 18,
+   "v": 43,
+   "file": "Luke.18.43.puck.mp3",
+   "d": 8.08,
+   "chars": 96,
+   "h": "sha256:250797ee7d100a33"
+  },
+  "Luke.19.1": {
+   "ref": "ลูกา 19:1",
+   "osis": "Luke",
+   "c": 19,
+   "v": 1,
+   "file": "Luke.19.1.puck.mp3",
+   "d": 3.32,
+   "chars": 33,
+   "h": "sha256:2e16eda298596c3c"
+  },
+  "Luke.19.2": {
+   "ref": "ลูกา 19:2",
+   "osis": "Luke",
+   "c": 19,
+   "v": 2,
+   "file": "Luke.19.2.puck.mp3",
+   "d": 3.92,
+   "chars": 48,
+   "h": "sha256:3e446e83f44686ae"
+  },
+  "Luke.19.3": {
+   "ref": "ลูกา 19:3",
+   "osis": "Luke",
+   "c": 19,
+   "v": 3,
+   "file": "Luke.19.3.puck.mp3",
+   "d": 6.52,
+   "chars": 76,
+   "h": "sha256:76f8017b95763bd0"
+  },
+  "Luke.19.4": {
+   "ref": "ลูกา 19:4",
+   "osis": "Luke",
+   "c": 19,
+   "v": 4,
+   "file": "Luke.19.4.puck.mp3",
+   "d": 4.88,
+   "chars": 71,
+   "h": "sha256:b1e5470dc7c62440"
+  },
+  "Luke.19.5": {
+   "ref": "ลูกา 19:5",
+   "osis": "Luke",
+   "c": 19,
+   "v": 5,
+   "file": "Luke.19.5.puck.mp3",
+   "d": 8.44,
+   "chars": 107,
+   "h": "sha256:3a9729ba2cfa44ef"
+  },
+  "Luke.19.6": {
+   "ref": "ลูกา 19:6",
+   "osis": "Luke",
+   "c": 19,
+   "v": 6,
+   "file": "Luke.19.6.puck.mp3",
+   "d": 4.0,
+   "chars": 44,
+   "h": "sha256:8c0c27be1e02ae92"
+  },
+  "Luke.19.7": {
+   "ref": "ลูกา 19:7",
+   "osis": "Luke",
+   "c": 19,
+   "v": 7,
+   "file": "Luke.19.7.puck.mp3",
+   "d": 4.76,
+   "chars": 63,
+   "h": "sha256:8e04b819282802d9"
+  },
+  "Luke.19.8": {
+   "ref": "ลูกา 19:8",
+   "osis": "Luke",
+   "c": 19,
+   "v": 8,
+   "file": "Luke.19.8.puck.mp3",
+   "d": 14.36,
+   "chars": 172,
+   "h": "sha256:04a58dfe33140091"
+  },
+  "Luke.19.9": {
+   "ref": "ลูกา 19:9",
+   "osis": "Luke",
+   "c": 19,
+   "v": 9,
+   "file": "Luke.19.9.puck.mp3",
+   "d": 7.52,
+   "chars": 88,
+   "h": "sha256:d6bff39a978195ec"
+  },
+  "Luke.19.10": {
+   "ref": "ลูกา 19:10",
+   "osis": "Luke",
+   "c": 19,
+   "v": 10,
+   "file": "Luke.19.10.puck.mp3",
+   "d": 4.04,
+   "chars": 53,
+   "h": "sha256:edf55ebaafbe3110"
+  },
+  "Luke.19.11": {
+   "ref": "ลูกา 19:11",
+   "osis": "Luke",
+   "c": 19,
+   "v": 11,
+   "file": "Luke.19.11.puck.mp3",
+   "d": 11.96,
+   "chars": 153,
+   "h": "sha256:57433c0ccc58cda6"
+  },
+  "Luke.19.12": {
+   "ref": "ลูกา 19:12",
+   "osis": "Luke",
+   "c": 19,
+   "v": 12,
+   "file": "Luke.19.12.puck.mp3",
+   "d": 7.32,
+   "chars": 89,
+   "h": "sha256:b26ef034f06cd8f0"
+  },
+  "Luke.19.13": {
+   "ref": "ลูกา 19:13",
+   "osis": "Luke",
+   "c": 19,
+   "v": 13,
+   "file": "Luke.19.13.puck.mp3",
+   "d": 9.08,
+   "chars": 102,
+   "h": "sha256:50b8a2dfe6de39d7"
+  },
+  "Luke.19.14": {
+   "ref": "ลูกา 19:14",
+   "osis": "Luke",
+   "c": 19,
+   "v": 14,
+   "file": "Luke.19.14.puck.mp3",
+   "d": 7.64,
+   "chars": 101,
+   "h": "sha256:be12f152cc8d3fd0"
+  },
+  "Luke.19.15": {
+   "ref": "ลูกา 19:15",
+   "osis": "Luke",
+   "c": 19,
+   "v": 15,
+   "file": "Luke.19.15.puck.mp3",
+   "d": 8.44,
+   "chars": 99,
+   "h": "sha256:a1297a288fc45cb9"
+  },
+  "Luke.19.16": {
+   "ref": "ลูกา 19:16",
+   "osis": "Luke",
+   "c": 19,
+   "v": 16,
+   "file": "Luke.19.16.puck.mp3",
+   "d": 5.2,
+   "chars": 60,
+   "h": "sha256:ccf771bc90f24f0c"
+  },
+  "Luke.19.17": {
+   "ref": "ลูกา 19:17",
+   "osis": "Luke",
+   "c": 19,
+   "v": 17,
+   "file": "Luke.19.17.puck.mp3",
+   "d": 9.08,
+   "chars": 112,
+   "h": "sha256:a2e0ad59d94bf61d"
+  },
+  "Luke.19.18": {
+   "ref": "ลูกา 19:18",
+   "osis": "Luke",
+   "c": 19,
+   "v": 18,
+   "file": "Luke.19.18.puck.mp3",
+   "d": 5.68,
+   "chars": 61,
+   "h": "sha256:746b1c25cfe0b83d"
+  },
+  "Luke.19.19": {
+   "ref": "ลูกา 19:19",
+   "osis": "Luke",
+   "c": 19,
+   "v": 19,
+   "file": "Luke.19.19.puck.mp3",
+   "d": 3.52,
+   "chars": 34,
+   "h": "sha256:1e29bb2e10fb377b"
+  },
+  "Luke.19.20": {
+   "ref": "ลูกา 19:20",
+   "osis": "Luke",
+   "c": 19,
+   "v": 20,
+   "file": "Luke.19.20.puck.mp3",
+   "d": 8.24,
+   "chars": 87,
+   "h": "sha256:0550ca065b2d523c"
+  },
+  "Luke.19.21": {
+   "ref": "ลูกา 19:21",
+   "osis": "Luke",
+   "c": 19,
+   "v": 21,
+   "file": "Luke.19.21.puck.mp3",
+   "d": 7.96,
+   "chars": 103,
+   "h": "sha256:f08bd7abf6bd0100"
+  },
+  "Luke.19.22": {
+   "ref": "ลูกา 19:22",
+   "osis": "Luke",
+   "c": 19,
+   "v": 22,
+   "file": "Luke.19.22.puck.mp3",
+   "d": 12.28,
+   "chars": 158,
+   "h": "sha256:a1a7ae17556f2db1"
+  },
+  "Luke.19.23": {
+   "ref": "ลูกา 19:23",
+   "osis": "Luke",
+   "c": 19,
+   "v": 23,
+   "file": "Luke.19.23.puck.mp3",
+   "d": 5.44,
+   "chars": 69,
+   "h": "sha256:7afca3e89cb260b5"
+  },
+  "Luke.19.24": {
+   "ref": "ลูกา 19:24",
+   "osis": "Luke",
+   "c": 19,
+   "v": 24,
+   "file": "Luke.19.24.puck.mp3",
+   "d": 6.76,
+   "chars": 74,
+   "h": "sha256:471f3c4f64db4cf0"
+  },
+  "Luke.19.25": {
+   "ref": "ลูกา 19:25",
+   "osis": "Luke",
+   "c": 19,
+   "v": 25,
+   "file": "Luke.19.25.puck.mp3",
+   "d": 3.52,
+   "chars": 48,
+   "h": "sha256:3988c13e1fb9eebd"
+  },
+  "Luke.19.26": {
+   "ref": "ลูกา 19:26",
+   "osis": "Luke",
+   "c": 19,
+   "v": 26,
+   "file": "Luke.19.26.puck.mp3",
+   "d": 10.12,
+   "chars": 106,
+   "h": "sha256:94acb6790b2610a0"
+  },
+  "Luke.19.27": {
+   "ref": "ลูกา 19:27",
+   "osis": "Luke",
+   "c": 19,
+   "v": 27,
+   "file": "Luke.19.27.puck.mp3",
+   "d": 5.56,
+   "chars": 72,
+   "h": "sha256:b6b7f779908108ea"
+  },
+  "Luke.19.28": {
+   "ref": "ลูกา 19:28",
+   "osis": "Luke",
+   "c": 19,
+   "v": 28,
+   "file": "Luke.19.28.puck.mp3",
+   "d": 5.4,
+   "chars": 66,
+   "h": "sha256:2ac7516f08f02774"
+  },
+  "Luke.19.29": {
+   "ref": "ลูกา 19:29",
+   "osis": "Luke",
+   "c": 19,
+   "v": 29,
+   "file": "Luke.19.29.puck.mp3",
+   "d": 9.28,
+   "chars": 94,
+   "h": "sha256:f45d2c9adeffe11a"
+  },
+  "Luke.19.30": {
+   "ref": "ลูกา 19:30",
+   "osis": "Luke",
+   "c": 19,
+   "v": 30,
+   "file": "Luke.19.30.puck.mp3",
+   "d": 9.48,
+   "chars": 131,
+   "h": "sha256:fe776b98fe48a4af"
+  },
+  "Luke.19.31": {
+   "ref": "ลูกา 19:31",
+   "osis": "Luke",
+   "c": 19,
+   "v": 31,
+   "file": "Luke.19.31.puck.mp3",
+   "d": 7.52,
+   "chars": 91,
+   "h": "sha256:10d6b60dd115749c"
+  },
+  "Luke.19.32": {
+   "ref": "ลูกา 19:32",
+   "osis": "Luke",
+   "c": 19,
+   "v": 32,
+   "file": "Luke.19.32.puck.mp3",
+   "d": 3.6,
+   "chars": 37,
+   "h": "sha256:def8fdd993fd7181"
+  },
+  "Luke.19.33": {
+   "ref": "ลูกา 19:33",
+   "osis": "Luke",
+   "c": 19,
+   "v": 33,
+   "file": "Luke.19.33.puck.mp3",
+   "d": 6.64,
+   "chars": 73,
+   "h": "sha256:0bd3f7421b5c844c"
+  },
+  "Luke.19.34": {
+   "ref": "ลูกา 19:34",
+   "osis": "Luke",
+   "c": 19,
+   "v": 34,
+   "file": "Luke.19.34.puck.mp3",
+   "d": 4.68,
+   "chars": 51,
+   "h": "sha256:3cdd1af691a8f791"
+  },
+  "Luke.19.35": {
+   "ref": "ลูกา 19:35",
+   "osis": "Luke",
+   "c": 19,
+   "v": 35,
+   "file": "Luke.19.35.puck.mp3",
+   "d": 7.8,
+   "chars": 88,
+   "h": "sha256:90299aa6bc8baffc"
+  },
+  "Luke.19.36": {
+   "ref": "ลูกา 19:36",
+   "osis": "Luke",
+   "c": 19,
+   "v": 36,
+   "file": "Luke.19.36.puck.mp3",
+   "d": 5.6,
+   "chars": 56,
+   "h": "sha256:b78f83d8558bdc73"
+  },
+  "Luke.19.37": {
+   "ref": "ลูกา 19:37",
+   "osis": "Luke",
+   "c": 19,
+   "v": 37,
+   "file": "Luke.19.37.puck.mp3",
+   "d": 10.36,
+   "chars": 136,
+   "h": "sha256:c0a3bbd57ff58c34"
+  },
+  "Luke.19.38": {
+   "ref": "ลูกา 19:38",
+   "osis": "Luke",
+   "c": 19,
+   "v": 38,
+   "file": "Luke.19.38.puck.mp3",
+   "d": 7.56,
+   "chars": 99,
+   "h": "sha256:b6be8257faeef508"
+  },
+  "Luke.19.39": {
+   "ref": "ลูกา 19:39",
+   "osis": "Luke",
+   "c": 19,
+   "v": 39,
+   "file": "Luke.19.39.puck.mp3",
+   "d": 6.52,
+   "chars": 63,
+   "h": "sha256:2a8b4d2e7ab61731"
+  },
+  "Luke.19.40": {
+   "ref": "ลูกา 19:40",
+   "osis": "Luke",
+   "c": 19,
+   "v": 40,
+   "file": "Luke.19.40.puck.mp3",
+   "d": 6.08,
+   "chars": 73,
+   "h": "sha256:ac1dec7114db2693"
+  },
+  "Luke.19.41": {
+   "ref": "ลูกา 19:41",
+   "osis": "Luke",
+   "c": 19,
+   "v": 41,
+   "file": "Luke.19.41.puck.mp3",
+   "d": 4.72,
+   "chars": 58,
+   "h": "sha256:7cad964bf513f5af"
+  },
+  "Luke.19.42": {
+   "ref": "ลูกา 19:42",
+   "osis": "Luke",
+   "c": 19,
+   "v": 42,
+   "file": "Luke.19.42.puck.mp3",
+   "d": 8.68,
+   "chars": 101,
+   "h": "sha256:1c54521feb511f61"
+  },
+  "Luke.19.43": {
+   "ref": "ลูกา 19:43",
+   "osis": "Luke",
+   "c": 19,
+   "v": 43,
+   "file": "Luke.19.43.puck.mp3",
+   "d": 6.28,
+   "chars": 73,
+   "h": "sha256:98be6cafa5732eda"
+  },
+  "Luke.19.44": {
+   "ref": "ลูกา 19:44",
+   "osis": "Luke",
+   "c": 19,
+   "v": 44,
+   "file": "Luke.19.44.puck.mp3",
+   "d": 12.48,
+   "chars": 158,
+   "h": "sha256:5c402b65f67a2d57"
+  },
+  "Luke.19.45": {
+   "ref": "ลูกา 19:45",
+   "osis": "Luke",
+   "c": 19,
+   "v": 45,
+   "file": "Luke.19.45.puck.mp3",
+   "d": 5.84,
+   "chars": 66,
+   "h": "sha256:26750ac0cffca96f"
+  },
+  "Luke.19.46": {
+   "ref": "ลูกา 19:46",
+   "osis": "Luke",
+   "c": 19,
+   "v": 46,
+   "file": "Luke.19.46.puck.mp3",
+   "d": 9.96,
+   "chars": 111,
+   "h": "sha256:2fcb7b112785390b"
+  },
+  "Luke.19.47": {
+   "ref": "ลูกา 19:47",
+   "osis": "Luke",
+   "c": 19,
+   "v": 47,
+   "file": "Luke.19.47.puck.mp3",
+   "d": 8.72,
+   "chars": 111,
+   "h": "sha256:3464aaeb4cd85ecd"
+  },
+  "Luke.19.48": {
+   "ref": "ลูกา 19:48",
+   "osis": "Luke",
+   "c": 19,
+   "v": 48,
+   "file": "Luke.19.48.puck.mp3",
+   "d": 5.16,
+   "chars": 62,
+   "h": "sha256:df367400da74891e"
+  },
+  "Luke.20.1": {
+   "ref": "ลูกา 20:1",
+   "osis": "Luke",
+   "c": 20,
+   "v": 1,
+   "file": "Luke.20.1.puck.mp3",
+   "d": 11.0,
+   "chars": 125,
+   "h": "sha256:eb5cccbf2a5205a9"
+  },
+  "Luke.20.2": {
+   "ref": "ลูกา 20:2",
+   "osis": "Luke",
+   "c": 20,
+   "v": 2,
+   "file": "Luke.20.2.puck.mp3",
+   "d": 7.88,
+   "chars": 89,
+   "h": "sha256:654f2b3f1014f0b7"
+  },
+  "Luke.20.3": {
+   "ref": "ลูกา 20:3",
+   "osis": "Luke",
+   "c": 20,
+   "v": 3,
+   "file": "Luke.20.3.puck.mp3",
+   "d": 4.52,
+   "chars": 52,
+   "h": "sha256:91c2c3c7ef586710"
+  },
+  "Luke.20.4": {
+   "ref": "ลูกา 20:4",
+   "osis": "Luke",
+   "c": 20,
+   "v": 4,
+   "file": "Luke.20.4.puck.mp3",
+   "d": 3.52,
+   "chars": 41,
+   "h": "sha256:82fa6c645984059d"
+  },
+  "Luke.20.5": {
+   "ref": "ลูกา 20:5",
+   "osis": "Luke",
+   "c": 20,
+   "v": 5,
+   "file": "Luke.20.5.puck.mp3",
+   "d": 8.2,
+   "chars": 80,
+   "h": "sha256:cdd213b6663835c3"
+  },
+  "Luke.20.6": {
+   "ref": "ลูกา 20:6",
+   "osis": "Luke",
+   "c": 20,
+   "v": 6,
+   "file": "Luke.20.6.puck.mp3",
+   "d": 8.76,
+   "chars": 103,
+   "h": "sha256:b7a0b5cf07d8e117"
+  },
+  "Luke.20.7": {
+   "ref": "ลูกา 20:7",
+   "osis": "Luke",
+   "c": 20,
+   "v": 7,
+   "file": "Luke.20.7.puck.mp3",
+   "d": 3.48,
+   "chars": 45,
+   "h": "sha256:aeab1de55932712c"
+  },
+  "Luke.20.8": {
+   "ref": "ลูกา 20:8",
+   "osis": "Luke",
+   "c": 20,
+   "v": 8,
+   "file": "Luke.20.8.puck.mp3",
+   "d": 6.04,
+   "chars": 75,
+   "h": "sha256:b3863dd12504dcc1"
+  },
+  "Luke.20.9": {
+   "ref": "ลูกา 20:9",
+   "osis": "Luke",
+   "c": 20,
+   "v": 9,
+   "file": "Luke.20.9.puck.mp3",
+   "d": 8.2,
+   "chars": 95,
+   "h": "sha256:ece292d0551e5210"
+  },
+  "Luke.20.10": {
+   "ref": "ลูกา 20:10",
+   "osis": "Luke",
+   "c": 20,
+   "v": 10,
+   "file": "Luke.20.10.puck.mp3",
+   "d": 11.16,
+   "chars": 134,
+   "h": "sha256:c398b9cf7b9633b3"
+  },
+  "Luke.20.11": {
+   "ref": "ลูกา 20:11",
+   "osis": "Luke",
+   "c": 20,
+   "v": 11,
+   "file": "Luke.20.11.puck.mp3",
+   "d": 6.52,
+   "chars": 73,
+   "h": "sha256:a22ac9a0a6eab788"
+  },
+  "Luke.20.12": {
+   "ref": "ลูกา 20:12",
+   "osis": "Luke",
+   "c": 20,
+   "v": 12,
+   "file": "Luke.20.12.puck.mp3",
+   "d": 5.0,
+   "chars": 59,
+   "h": "sha256:ce5beb4e58cf48d6"
+  },
+  "Luke.20.13": {
+   "ref": "ลูกา 20:13",
+   "osis": "Luke",
+   "c": 20,
+   "v": 13,
+   "file": "Luke.20.13.puck.mp3",
+   "d": 8.6,
+   "chars": 94,
+   "h": "sha256:f5c7f93ed1464085"
+  },
+  "Luke.20.14": {
+   "ref": "ลูกา 20:14",
+   "osis": "Luke",
+   "c": 20,
+   "v": 14,
+   "file": "Luke.20.14.puck.mp3",
+   "d": 7.24,
+   "chars": 93,
+   "h": "sha256:b54264529ac8f81b"
+  },
+  "Luke.20.15": {
+   "ref": "ลูกา 20:15",
+   "osis": "Luke",
+   "c": 20,
+   "v": 15,
+   "file": "Luke.20.15.puck.mp3",
+   "d": 7.48,
+   "chars": 85,
+   "h": "sha256:a358b11bfd192d1e"
+  },
+  "Luke.20.16": {
+   "ref": "ลูกา 20:16",
+   "osis": "Luke",
+   "c": 20,
+   "v": 16,
+   "file": "Luke.20.16.puck.mp3",
+   "d": 8.56,
+   "chars": 104,
+   "h": "sha256:8251170fe6181350"
+  },
+  "Luke.20.17": {
+   "ref": "ลูกา 20:17",
+   "osis": "Luke",
+   "c": 20,
+   "v": 17,
+   "file": "Luke.20.17.puck.mp3",
+   "d": 11.96,
+   "chars": 121,
+   "h": "sha256:6536677cfca2b595"
+  },
+  "Luke.20.18": {
+   "ref": "ลูกา 20:18",
+   "osis": "Luke",
+   "c": 20,
+   "v": 18,
+   "file": "Luke.20.18.puck.mp3",
+   "d": 6.68,
+   "chars": 77,
+   "h": "sha256:850d5fc2bcf03eac"
+  },
+  "Luke.20.19": {
+   "ref": "ลูกา 20:19",
+   "osis": "Luke",
+   "c": 20,
+   "v": 19,
+   "file": "Luke.20.19.puck.mp3",
+   "d": 10.28,
+   "chars": 113,
+   "h": "sha256:9662a3e9e8d7362f"
+  },
+  "Luke.20.20": {
+   "ref": "ลูกา 20:20",
+   "osis": "Luke",
+   "c": 20,
+   "v": 20,
+   "file": "Luke.20.20.puck.mp3",
+   "d": 10.72,
+   "chars": 132,
+   "h": "sha256:06b31de9002f663f"
+  },
+  "Luke.20.21": {
+   "ref": "ลูกา 20:21",
+   "osis": "Luke",
+   "c": 20,
+   "v": 21,
+   "file": "Luke.20.21.puck.mp3",
+   "d": 10.92,
+   "chars": 123,
+   "h": "sha256:b139f6ca39936a9d"
+  },
+  "Luke.20.22": {
+   "ref": "ลูกา 20:22",
+   "osis": "Luke",
+   "c": 20,
+   "v": 22,
+   "file": "Luke.20.22.puck.mp3",
+   "d": 3.36,
+   "chars": 41,
+   "h": "sha256:4f060712430d1693"
+  },
+  "Luke.20.23": {
+   "ref": "ลูกา 20:23",
+   "osis": "Luke",
+   "c": 20,
+   "v": 23,
+   "file": "Luke.20.23.puck.mp3",
+   "d": 3.76,
+   "chars": 37,
+   "h": "sha256:5b6778a8773f8f5f"
+  },
+  "Luke.20.24": {
+   "ref": "ลูกา 20:24",
+   "osis": "Luke",
+   "c": 20,
+   "v": 24,
+   "file": "Luke.20.24.puck.mp3",
+   "d": 9.68,
+   "chars": 101,
+   "h": "sha256:2c74cc2df493df75"
+  },
+  "Luke.20.25": {
+   "ref": "ลูกา 20:25",
+   "osis": "Luke",
+   "c": 20,
+   "v": 25,
+   "file": "Luke.20.25.puck.mp3",
+   "d": 7.04,
+   "chars": 69,
+   "h": "sha256:f246bcd7aef4df82"
+  },
+  "Luke.20.26": {
+   "ref": "ลูกา 20:26",
+   "osis": "Luke",
+   "c": 20,
+   "v": 26,
+   "file": "Luke.20.26.puck.mp3",
+   "d": 8.08,
+   "chars": 96,
+   "h": "sha256:b7ef67e1f76ec85f"
+  },
+  "Luke.20.27": {
+   "ref": "ลูกา 20:27",
+   "osis": "Luke",
+   "c": 20,
+   "v": 27,
+   "file": "Luke.20.27.puck.mp3",
+   "d": 6.44,
+   "chars": 65,
+   "h": "sha256:6f6fd6ccec08087f"
+  },
+  "Luke.20.28": {
+   "ref": "ลูกา 20:28",
+   "osis": "Luke",
+   "c": 20,
+   "v": 28,
+   "file": "Luke.20.28.puck.mp3",
+   "d": 12.28,
+   "chars": 148,
+   "h": "sha256:9080137b82b799ca"
+  },
+  "Luke.20.29": {
+   "ref": "ลูกา 20:29",
+   "osis": "Luke",
+   "c": 20,
+   "v": 29,
+   "file": "Luke.20.29.puck.mp3",
+   "d": 7.48,
+   "chars": 72,
+   "h": "sha256:2ecacb5c97846a70"
+  },
+  "Luke.20.30": {
+   "ref": "ลูกา 20:30",
+   "osis": "Luke",
+   "c": 20,
+   "v": 30,
+   "file": "Luke.20.30.puck.mp3",
+   "d": 2.32,
+   "chars": 15,
+   "h": "sha256:3f94bf708b397d9c"
+  },
+  "Luke.20.31": {
+   "ref": "ลูกา 20:31",
+   "osis": "Luke",
+   "c": 20,
+   "v": 31,
+   "file": "Luke.20.31.puck.mp3",
+   "d": 7.44,
+   "chars": 74,
+   "h": "sha256:97f8764e0aa10f9f"
+  },
+  "Luke.20.32": {
+   "ref": "ลูกา 20:32",
+   "osis": "Luke",
+   "c": 20,
+   "v": 32,
+   "file": "Luke.20.32.puck.mp3",
+   "d": 3.16,
+   "chars": 28,
+   "h": "sha256:cad3036d3d0e1eac"
+  },
+  "Luke.20.33": {
+   "ref": "ลูกา 20:33",
+   "osis": "Luke",
+   "c": 20,
+   "v": 33,
+   "file": "Luke.20.33.puck.mp3",
+   "d": 6.96,
+   "chars": 89,
+   "h": "sha256:9b2cc121d1e43054"
+  },
+  "Luke.20.34": {
+   "ref": "ลูกา 20:34",
+   "osis": "Luke",
+   "c": 20,
+   "v": 34,
+   "file": "Luke.20.34.puck.mp3",
+   "d": 5.76,
+   "chars": 57,
+   "h": "sha256:ec98ac4b0f3bdfee"
+  },
+  "Luke.20.35": {
+   "ref": "ลูกา 20:35",
+   "osis": "Luke",
+   "c": 20,
+   "v": 35,
+   "file": "Luke.20.35.puck.mp3",
+   "d": 9.24,
+   "chars": 99,
+   "h": "sha256:6e5b6005c26eab8e"
+  },
+  "Luke.20.36": {
+   "ref": "ลูกา 20:36",
+   "osis": "Luke",
+   "c": 20,
+   "v": 36,
+   "file": "Luke.20.36.puck.mp3",
+   "d": 8.72,
+   "chars": 114,
+   "h": "sha256:7b44fe5d254bc092"
+  },
+  "Luke.20.37": {
+   "ref": "ลูกา 20:37",
+   "osis": "Luke",
+   "c": 20,
+   "v": 37,
+   "file": "Luke.20.37.puck.mp3",
+   "d": 13.0,
+   "chars": 162,
+   "h": "sha256:95b5d8553b3cc94b"
+  },
+  "Luke.20.38": {
+   "ref": "ลูกา 20:38",
+   "osis": "Luke",
+   "c": 20,
+   "v": 38,
+   "file": "Luke.20.38.puck.mp3",
+   "d": 7.48,
+   "chars": 92,
+   "h": "sha256:f3cd561d737cd0fd"
+  },
+  "Luke.20.39": {
+   "ref": "ลูกา 20:39",
+   "osis": "Luke",
+   "c": 20,
+   "v": 39,
+   "file": "Luke.20.39.puck.mp3",
+   "d": 4.52,
+   "chars": 49,
+   "h": "sha256:06f7ede427977d22"
+  },
+  "Luke.20.40": {
+   "ref": "ลูกา 20:40",
+   "osis": "Luke",
+   "c": 20,
+   "v": 40,
+   "file": "Luke.20.40.puck.mp3",
+   "d": 2.28,
+   "chars": 28,
+   "h": "sha256:fe2eb7adc6f4b161"
+  },
+  "Luke.20.41": {
+   "ref": "ลูกา 20:41",
+   "osis": "Luke",
+   "c": 20,
+   "v": 41,
+   "file": "Luke.20.41.puck.mp3",
+   "d": 6.04,
+   "chars": 66,
+   "h": "sha256:0b5b1a6410c515e0"
+  },
+  "Luke.20.42": {
+   "ref": "ลูกา 20:42",
+   "osis": "Luke",
+   "c": 20,
+   "v": 42,
+   "file": "Luke.20.42.puck.mp3",
+   "d": 7.96,
+   "chars": 110,
+   "h": "sha256:616b499745280daf"
+  },
+  "Luke.20.43": {
+   "ref": "ลูกา 20:43",
+   "osis": "Luke",
+   "c": 20,
+   "v": 43,
+   "file": "Luke.20.43.puck.mp3",
+   "d": 4.56,
+   "chars": 54,
+   "h": "sha256:630541d52947d5dc"
+  },
+  "Luke.20.44": {
+   "ref": "ลูกา 20:44",
+   "osis": "Luke",
+   "c": 20,
+   "v": 44,
+   "file": "Luke.20.44.puck.mp3",
+   "d": 6.28,
+   "chars": 86,
+   "h": "sha256:8bc118dd57baa294"
+  },
+  "Luke.20.45": {
+   "ref": "ลูกา 20:45",
+   "osis": "Luke",
+   "c": 20,
+   "v": 45,
+   "file": "Luke.20.45.puck.mp3",
+   "d": 4.44,
+   "chars": 49,
+   "h": "sha256:30708ab904af59c9"
+  },
+  "Luke.20.46": {
+   "ref": "ลูกา 20:46",
+   "osis": "Luke",
+   "c": 20,
+   "v": 46,
+   "file": "Luke.20.46.puck.mp3",
+   "d": 11.68,
+   "chars": 144,
+   "h": "sha256:b6350316ffc16580"
+  },
+  "Luke.20.47": {
+   "ref": "ลูกา 20:47",
+   "osis": "Luke",
+   "c": 20,
+   "v": 47,
+   "file": "Luke.20.47.puck.mp3",
+   "d": 8.48,
+   "chars": 87,
+   "h": "sha256:3fe4acc57cd338bf"
+  },
+  "Luke.21.1": {
+   "ref": "ลูกา 21:1",
+   "osis": "Luke",
+   "c": 21,
+   "v": 1,
+   "file": "Luke.21.1.puck.mp3",
+   "d": 5.6,
+   "chars": 64,
+   "h": "sha256:8e57ca53f660e781"
+  },
+  "Luke.21.2": {
+   "ref": "ลูกา 21:2",
+   "osis": "Luke",
+   "c": 21,
+   "v": 2,
+   "file": "Luke.21.2.puck.mp3",
+   "d": 6.12,
+   "chars": 67,
+   "h": "sha256:0ee6c597d958b448"
+  },
+  "Luke.21.3": {
+   "ref": "ลูกา 21:3",
+   "osis": "Luke",
+   "c": 21,
+   "v": 3,
+   "file": "Luke.21.3.puck.mp3",
+   "d": 5.92,
+   "chars": 75,
+   "h": "sha256:822f604b68eef090"
+  },
+  "Luke.21.4": {
+   "ref": "ลูกา 21:4",
+   "osis": "Luke",
+   "c": 21,
+   "v": 4,
+   "file": "Luke.21.4.puck.mp3",
+   "d": 7.36,
+   "chars": 99,
+   "h": "sha256:f6cca56058183a48"
+  },
+  "Luke.21.5": {
+   "ref": "ลูกา 21:5",
+   "osis": "Luke",
+   "c": 21,
+   "v": 5,
+   "file": "Luke.21.5.puck.mp3",
+   "d": 9.84,
+   "chars": 99,
+   "h": "sha256:0e3c8c2b1583aa9a"
+  },
+  "Luke.21.6": {
+   "ref": "ลูกา 21:6",
+   "osis": "Luke",
+   "c": 21,
+   "v": 6,
+   "file": "Luke.21.6.puck.mp3",
+   "d": 7.48,
+   "chars": 92,
+   "h": "sha256:22106465eaed91cf"
+  },
+  "Luke.21.7": {
+   "ref": "ลูกา 21:7",
+   "osis": "Luke",
+   "c": 21,
+   "v": 7,
+   "file": "Luke.21.7.puck.mp3",
+   "d": 8.24,
+   "chars": 103,
+   "h": "sha256:2e7aab1e5c1dd5d8"
+  },
+  "Luke.21.8": {
+   "ref": "ลูกา 21:8",
+   "osis": "Luke",
+   "c": 21,
+   "v": 8,
+   "file": "Luke.21.8.puck.mp3",
+   "d": 11.8,
+   "chars": 138,
+   "h": "sha256:6fb23b1efba3136a"
+  },
+  "Luke.21.9": {
+   "ref": "ลูกา 21:9",
+   "osis": "Luke",
+   "c": 21,
+   "v": 9,
+   "file": "Luke.21.9.puck.mp3",
+   "d": 8.24,
+   "chars": 105,
+   "h": "sha256:190d514670ae69bb"
+  },
+  "Luke.21.10": {
+   "ref": "ลูกา 21:10",
+   "osis": "Luke",
+   "c": 21,
+   "v": 10,
+   "file": "Luke.21.10.puck.mp3",
+   "d": 6.36,
+   "chars": 73,
+   "h": "sha256:41f6bf0a932fb24b"
+  },
+  "Luke.21.11": {
+   "ref": "ลูกา 21:11",
+   "osis": "Luke",
+   "c": 21,
+   "v": 11,
+   "file": "Luke.21.11.puck.mp3",
+   "d": 10.32,
+   "chars": 118,
+   "h": "sha256:2bba2a860e9232e1"
+  },
+  "Luke.21.12": {
+   "ref": "ลูกา 21:12",
+   "osis": "Luke",
+   "c": 21,
+   "v": 12,
+   "file": "Luke.21.12.puck.mp3",
+   "d": 14.16,
+   "chars": 162,
+   "h": "sha256:6ad929cfe63f5499"
+  },
+  "Luke.21.13": {
+   "ref": "ลูกา 21:13",
+   "osis": "Luke",
+   "c": 21,
+   "v": 13,
+   "file": "Luke.21.13.puck.mp3",
+   "d": 2.52,
+   "chars": 23,
+   "h": "sha256:3a1507952cc677f7"
+  },
+  "Luke.21.14": {
+   "ref": "ลูกา 21:14",
+   "osis": "Luke",
+   "c": 21,
+   "v": 14,
+   "file": "Luke.21.14.puck.mp3",
+   "d": 3.84,
+   "chars": 45,
+   "h": "sha256:c4b184cca1ac2fdc"
+  },
+  "Luke.21.15": {
+   "ref": "ลูกา 21:15",
+   "osis": "Luke",
+   "c": 21,
+   "v": 15,
+   "file": "Luke.21.15.puck.mp3",
+   "d": 6.52,
+   "chars": 79,
+   "h": "sha256:9068f1a0a40bd2fe"
+  },
+  "Luke.21.16": {
+   "ref": "ลูกา 21:16",
+   "osis": "Luke",
+   "c": 21,
+   "v": 16,
+   "file": "Luke.21.16.puck.mp3",
+   "d": 6.56,
+   "chars": 76,
+   "h": "sha256:9ddce6a13d079340"
+  },
+  "Luke.21.17": {
+   "ref": "ลูกา 21:17",
+   "osis": "Luke",
+   "c": 21,
+   "v": 17,
+   "file": "Luke.21.17.puck.mp3",
+   "d": 2.36,
+   "chars": 25,
+   "h": "sha256:3c37e4030072a2fb"
+  },
+  "Luke.21.18": {
+   "ref": "ลูกา 21:18",
+   "osis": "Luke",
+   "c": 21,
+   "v": 18,
+   "file": "Luke.21.18.puck.mp3",
+   "d": 4.04,
+   "chars": 41,
+   "h": "sha256:da2d7f0036157b4c"
+  },
+  "Luke.21.19": {
+   "ref": "ลูกา 21:19",
+   "osis": "Luke",
+   "c": 21,
+   "v": 19,
+   "file": "Luke.21.19.puck.mp3",
+   "d": 3.48,
+   "chars": 41,
+   "h": "sha256:74d0c8f9c54092c9"
+  },
+  "Luke.21.20": {
+   "ref": "ลูกา 21:20",
+   "osis": "Luke",
+   "c": 21,
+   "v": 20,
+   "file": "Luke.21.20.puck.mp3",
+   "d": 5.96,
+   "chars": 67,
+   "h": "sha256:79719bf54e92afb3"
+  },
+  "Luke.21.21": {
+   "ref": "ลูกา 21:21",
+   "osis": "Luke",
+   "c": 21,
+   "v": 21,
+   "file": "Luke.21.21.puck.mp3",
+   "d": 8.2,
+   "chars": 84,
+   "h": "sha256:8cf9aadf5d6e2120"
+  },
+  "Luke.21.22": {
+   "ref": "ลูกา 21:22",
+   "osis": "Luke",
+   "c": 21,
+   "v": 22,
+   "file": "Luke.21.22.puck.mp3",
+   "d": 5.24,
+   "chars": 64,
+   "h": "sha256:7852d82d5434d2e3"
+  },
+  "Luke.21.23": {
+   "ref": "ลูกา 21:23",
+   "osis": "Luke",
+   "c": 21,
+   "v": 23,
+   "file": "Luke.21.23.puck.mp3",
+   "d": 9.88,
+   "chars": 122,
+   "h": "sha256:1af8c4d2f92303a8"
+  },
+  "Luke.21.24": {
+   "ref": "ลูกา 21:24",
+   "osis": "Luke",
+   "c": 21,
+   "v": 24,
+   "file": "Luke.21.24.puck.mp3",
+   "d": 10.32,
+   "chars": 126,
+   "h": "sha256:8528099fb713cf33"
+  },
+  "Luke.21.25": {
+   "ref": "ลูกา 21:25",
+   "osis": "Luke",
+   "c": 21,
+   "v": 25,
+   "file": "Luke.21.25.puck.mp3",
+   "d": 10.84,
+   "chars": 126,
+   "h": "sha256:ce0c30a06fdaf55b"
+  },
+  "Luke.21.26": {
+   "ref": "ลูกา 21:26",
+   "osis": "Luke",
+   "c": 21,
+   "v": 26,
+   "file": "Luke.21.26.puck.mp3",
+   "d": 8.08,
+   "chars": 91,
+   "h": "sha256:2795078feafa6d5c"
+  },
+  "Luke.21.27": {
+   "ref": "ลูกา 21:27",
+   "osis": "Luke",
+   "c": 21,
+   "v": 27,
+   "file": "Luke.21.27.puck.mp3",
+   "d": 6.08,
+   "chars": 77,
+   "h": "sha256:6251b2769d792c93"
+  },
+  "Luke.21.28": {
+   "ref": "ลูกา 21:28",
+   "osis": "Luke",
+   "c": 21,
+   "v": 28,
+   "file": "Luke.21.28.puck.mp3",
+   "d": 5.48,
+   "chars": 76,
+   "h": "sha256:0c633db5e5697df3"
+  },
+  "Luke.21.29": {
+   "ref": "ลูกา 21:29",
+   "osis": "Luke",
+   "c": 21,
+   "v": 29,
+   "file": "Luke.21.29.puck.mp3",
+   "d": 5.0,
+   "chars": 58,
+   "h": "sha256:dc20bbc601d3f603"
+  },
+  "Luke.21.30": {
+   "ref": "ลูกา 21:30",
+   "osis": "Luke",
+   "c": 21,
+   "v": 30,
+   "file": "Luke.21.30.puck.mp3",
+   "d": 5.04,
+   "chars": 61,
+   "h": "sha256:fbbf147db2ccbacd"
+  },
+  "Luke.21.31": {
+   "ref": "ลูกา 21:31",
+   "osis": "Luke",
+   "c": 21,
+   "v": 31,
+   "file": "Luke.21.31.puck.mp3",
+   "d": 7.08,
+   "chars": 87,
+   "h": "sha256:91714d51e32a1704"
+  },
+  "Luke.21.32": {
+   "ref": "ลูกา 21:32",
+   "osis": "Luke",
+   "c": 21,
+   "v": 32,
+   "file": "Luke.21.32.puck.mp3",
+   "d": 7.0,
+   "chars": 83,
+   "h": "sha256:ec05417903349ede"
+  },
+  "Luke.21.33": {
+   "ref": "ลูกา 21:33",
+   "osis": "Luke",
+   "c": 21,
+   "v": 33,
+   "file": "Luke.21.33.puck.mp3",
+   "d": 4.4,
+   "chars": 54,
+   "h": "sha256:f94d0e0a988166a7"
+  },
+  "Luke.21.34": {
+   "ref": "ลูกา 21:34",
+   "osis": "Luke",
+   "c": 21,
+   "v": 34,
+   "file": "Luke.21.34.puck.mp3",
+   "d": 11.04,
+   "chars": 139,
+   "h": "sha256:53b327131eba0fff"
+  },
+  "Luke.21.35": {
+   "ref": "ลูกา 21:35",
+   "osis": "Luke",
+   "c": 21,
+   "v": 35,
+   "file": "Luke.21.35.puck.mp3",
+   "d": 3.88,
+   "chars": 47,
+   "h": "sha256:bde3c6e1b2a20c94"
+  },
+  "Luke.21.36": {
+   "ref": "ลูกา 21:36",
+   "osis": "Luke",
+   "c": 21,
+   "v": 36,
+   "file": "Luke.21.36.puck.mp3",
+   "d": 8.0,
+   "chars": 108,
+   "h": "sha256:c3ceccc6bf89f560"
+  },
+  "Luke.21.37": {
+   "ref": "ลูกา 21:37",
+   "osis": "Luke",
+   "c": 21,
+   "v": 37,
+   "file": "Luke.21.37.puck.mp3",
+   "d": 6.68,
+   "chars": 66,
+   "h": "sha256:65fb14fa202fd42a"
+  },
+  "Luke.21.38": {
+   "ref": "ลูกา 21:38",
+   "osis": "Luke",
+   "c": 21,
+   "v": 38,
+   "file": "Luke.21.38.puck.mp3",
+   "d": 3.56,
+   "chars": 41,
+   "h": "sha256:a3aaec49c1c2b9f4"
   }
  },
  "gaps": [
@@ -18792,6 +20552,16 @@
     "Luke.17"
    ],
    "chars": 14936
+  },
+  {
+   "date": "2026-11-29",
+   "chapters": [
+    "Luke.18",
+    "Luke.19",
+    "Luke.20",
+    "Luke.21"
+   ],
+   "chars": 14773
   }
  ]
 }
