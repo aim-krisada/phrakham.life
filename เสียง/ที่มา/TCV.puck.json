@@ -7,7 +7,7 @@
  "bitrate": "48k",
  "engine": "Google Cloud Text-to-Speech v1 text:synthesize",
  "generator": "tools/พ่นเสียงพระคำ.py TCV --คืนนี้",
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "dir": "",
  "source": {
   "name": "พระคริสตธรรมคัมภีร์ ฉบับ Thai Common Version 2025 (TCV)",
@@ -46084,6 +46084,1286 @@
    "d": 8.96,
    "chars": 123,
    "h": "sha256:e1e84e381ff9d444"
+  },
+  "Phil.4.1": {
+   "ref": "ฟีลิปปี 4:1",
+   "osis": "Phil",
+   "c": 4,
+   "v": 1,
+   "file": "Phil.4.1.puck.mp3",
+   "d": 12.88,
+   "chars": 156,
+   "h": "sha256:17533f838a434770"
+  },
+  "Phil.4.2": {
+   "ref": "ฟีลิปปี 4:2",
+   "osis": "Phil",
+   "c": 4,
+   "v": 2,
+   "file": "Phil.4.2.puck.mp3",
+   "d": 5.8,
+   "chars": 67,
+   "h": "sha256:501e4f6fcf5251a1"
+  },
+  "Phil.4.3": {
+   "ref": "ฟีลิปปี 4:3",
+   "osis": "Phil",
+   "c": 4,
+   "v": 3,
+   "file": "Phil.4.3.puck.mp3",
+   "d": 12.92,
+   "chars": 186,
+   "h": "sha256:d74bf604e7267da9"
+  },
+  "Phil.4.4": {
+   "ref": "ฟีลิปปี 4:4",
+   "osis": "Phil",
+   "c": 4,
+   "v": 4,
+   "file": "Phil.4.4.puck.mp3",
+   "d": 6.56,
+   "chars": 79,
+   "h": "sha256:8464de6ed1734ca8"
+  },
+  "Phil.4.5": {
+   "ref": "ฟีลิปปี 4:5",
+   "osis": "Phil",
+   "c": 4,
+   "v": 5,
+   "file": "Phil.4.5.puck.mp3",
+   "d": 5.44,
+   "chars": 73,
+   "h": "sha256:c743092d4d3b706e"
+  },
+  "Phil.4.6": {
+   "ref": "ฟีลิปปี 4:6",
+   "osis": "Phil",
+   "c": 4,
+   "v": 6,
+   "file": "Phil.4.6.puck.mp3",
+   "d": 10.0,
+   "chars": 100,
+   "h": "sha256:ce10198845f04f17"
+  },
+  "Phil.4.7": {
+   "ref": "ฟีลิปปี 4:7",
+   "osis": "Phil",
+   "c": 4,
+   "v": 7,
+   "file": "Phil.4.7.puck.mp3",
+   "d": 7.04,
+   "chars": 87,
+   "h": "sha256:170c00573394b055"
+  },
+  "Phil.4.8": {
+   "ref": "ฟีลิปปี 4:8",
+   "osis": "Phil",
+   "c": 4,
+   "v": 8,
+   "file": "Phil.4.8.puck.mp3",
+   "d": 13.44,
+   "chars": 164,
+   "h": "sha256:f52c103090e18af3"
+  },
+  "Phil.4.9": {
+   "ref": "ฟีลิปปี 4:9",
+   "osis": "Phil",
+   "c": 4,
+   "v": 9,
+   "file": "Phil.4.9.puck.mp3",
+   "d": 8.08,
+   "chars": 111,
+   "h": "sha256:487c85fefafde626"
+  },
+  "Phil.4.10": {
+   "ref": "ฟีลิปปี 4:10",
+   "osis": "Phil",
+   "c": 4,
+   "v": 10,
+   "file": "Phil.4.10.puck.mp3",
+   "d": 12.28,
+   "chars": 160,
+   "h": "sha256:4b46542bbc442901"
+  },
+  "Phil.4.11": {
+   "ref": "ฟีลิปปี 4:11",
+   "osis": "Phil",
+   "c": 4,
+   "v": 11,
+   "file": "Phil.4.11.puck.mp3",
+   "d": 8.48,
+   "chars": 90,
+   "h": "sha256:ce66836822b87302"
+  },
+  "Phil.4.12": {
+   "ref": "ฟีลิปปี 4:12",
+   "osis": "Phil",
+   "c": 4,
+   "v": 12,
+   "file": "Phil.4.12.puck.mp3",
+   "d": 18.44,
+   "chars": 181,
+   "h": "sha256:55ea56169f12d170"
+  },
+  "Phil.4.13": {
+   "ref": "ฟีลิปปี 4:13",
+   "osis": "Phil",
+   "c": 4,
+   "v": 13,
+   "file": "Phil.4.13.puck.mp3",
+   "d": 4.8,
+   "chars": 52,
+   "h": "sha256:aad923b9728f133e"
+  },
+  "Phil.4.14": {
+   "ref": "ฟีลิปปี 4:14",
+   "osis": "Phil",
+   "c": 4,
+   "v": 14,
+   "file": "Phil.4.14.puck.mp3",
+   "d": 4.32,
+   "chars": 60,
+   "h": "sha256:72b93d174ff291ea"
+  },
+  "Phil.4.15": {
+   "ref": "ฟีลิปปี 4:15",
+   "osis": "Phil",
+   "c": 4,
+   "v": 15,
+   "file": "Phil.4.15.puck.mp3",
+   "d": 14.68,
+   "chars": 208,
+   "h": "sha256:f1ddfefbb8c41a54"
+  },
+  "Phil.4.16": {
+   "ref": "ฟีลิปปี 4:16",
+   "osis": "Phil",
+   "c": 4,
+   "v": 16,
+   "file": "Phil.4.16.puck.mp3",
+   "d": 7.56,
+   "chars": 96,
+   "h": "sha256:a3def79bb9dfe149"
+  },
+  "Phil.4.17": {
+   "ref": "ฟีลิปปี 4:17",
+   "osis": "Phil",
+   "c": 4,
+   "v": 17,
+   "file": "Phil.4.17.puck.mp3",
+   "d": 8.0,
+   "chars": 94,
+   "h": "sha256:28a0a4b44c611d96"
+  },
+  "Phil.4.18": {
+   "ref": "ฟีลิปปี 4:18",
+   "osis": "Phil",
+   "c": 4,
+   "v": 18,
+   "file": "Phil.4.18.puck.mp3",
+   "d": 15.64,
+   "chars": 194,
+   "h": "sha256:fffa1e11b89279dc"
+  },
+  "Phil.4.19": {
+   "ref": "ฟีลิปปี 4:19",
+   "osis": "Phil",
+   "c": 4,
+   "v": 19,
+   "file": "Phil.4.19.puck.mp3",
+   "d": 8.2,
+   "chars": 102,
+   "h": "sha256:889d252ffdd242d4"
+  },
+  "Phil.4.20": {
+   "ref": "ฟีลิปปี 4:20",
+   "osis": "Phil",
+   "c": 4,
+   "v": 20,
+   "file": "Phil.4.20.puck.mp3",
+   "d": 5.32,
+   "chars": 58,
+   "h": "sha256:a57ef7d843d30d08"
+  },
+  "Phil.4.21": {
+   "ref": "ฟีลิปปี 4:21",
+   "osis": "Phil",
+   "c": 4,
+   "v": 21,
+   "file": "Phil.4.21.puck.mp3",
+   "d": 8.36,
+   "chars": 105,
+   "h": "sha256:f24aaab64e506c9b"
+  },
+  "Phil.4.22": {
+   "ref": "ฟีลิปปี 4:22",
+   "osis": "Phil",
+   "c": 4,
+   "v": 22,
+   "file": "Phil.4.22.puck.mp3",
+   "d": 5.96,
+   "chars": 72,
+   "h": "sha256:feee22c59f558402"
+  },
+  "Phil.4.23": {
+   "ref": "ฟีลิปปี 4:23",
+   "osis": "Phil",
+   "c": 4,
+   "v": 23,
+   "file": "Phil.4.23.puck.mp3",
+   "d": 6.64,
+   "chars": 78,
+   "h": "sha256:23a9f49ca874959b"
+  },
+  "Col.1.1": {
+   "ref": "โคโลสี 1:1",
+   "osis": "Col",
+   "c": 1,
+   "v": 1,
+   "file": "Col.1.1.puck.mp3",
+   "d": 7.16,
+   "chars": 79,
+   "h": "sha256:e5108f73f9910287"
+  },
+  "Col.1.2": {
+   "ref": "โคโลสี 1:2",
+   "osis": "Col",
+   "c": 1,
+   "v": 2,
+   "file": "Col.1.2.puck.mp3",
+   "d": 9.56,
+   "chars": 125,
+   "h": "sha256:b0135449e41a5954"
+  },
+  "Col.1.3": {
+   "ref": "โคโลสี 1:3",
+   "osis": "Col",
+   "c": 1,
+   "v": 3,
+   "file": "Col.1.3.puck.mp3",
+   "d": 6.28,
+   "chars": 89,
+   "h": "sha256:42416d247f0bd298"
+  },
+  "Col.1.4": {
+   "ref": "โคโลสี 1:4",
+   "osis": "Col",
+   "c": 1,
+   "v": 4,
+   "file": "Col.1.4.puck.mp3",
+   "d": 6.44,
+   "chars": 88,
+   "h": "sha256:5d8b211577d0cc07"
+  },
+  "Col.1.5": {
+   "ref": "โคโลสี 1:5",
+   "osis": "Col",
+   "c": 1,
+   "v": 5,
+   "file": "Col.1.5.puck.mp3",
+   "d": 10.6,
+   "chars": 130,
+   "h": "sha256:28507c20d887d425"
+  },
+  "Col.1.6": {
+   "ref": "โคโลสี 1:6",
+   "osis": "Col",
+   "c": 1,
+   "v": 6,
+   "file": "Col.1.6.puck.mp3",
+   "d": 11.56,
+   "chars": 168,
+   "h": "sha256:ac55b0144a95fff6"
+  },
+  "Col.1.7": {
+   "ref": "โคโลสี 1:7",
+   "osis": "Col",
+   "c": 1,
+   "v": 7,
+   "file": "Col.1.7.puck.mp3",
+   "d": 8.2,
+   "chars": 117,
+   "h": "sha256:eaa9c6207bf54958"
+  },
+  "Col.1.8": {
+   "ref": "โคโลสี 1:8",
+   "osis": "Col",
+   "c": 1,
+   "v": 8,
+   "file": "Col.1.8.puck.mp3",
+   "d": 3.92,
+   "chars": 50,
+   "h": "sha256:d876e33e212fc02a"
+  },
+  "Col.1.9": {
+   "ref": "โคโลสี 1:9",
+   "osis": "Col",
+   "c": 1,
+   "v": 9,
+   "file": "Col.1.9.puck.mp3",
+   "d": 16.64,
+   "chars": 209,
+   "h": "sha256:7939d76fa150cbad"
+  },
+  "Col.1.10": {
+   "ref": "โคโลสี 1:10",
+   "osis": "Col",
+   "c": 1,
+   "v": 10,
+   "file": "Col.1.10.puck.mp3",
+   "d": 9.68,
+   "chars": 132,
+   "h": "sha256:653ebe18f189e0f1"
+  },
+  "Col.1.11": {
+   "ref": "โคโลสี 1:11",
+   "osis": "Col",
+   "c": 1,
+   "v": 11,
+   "file": "Col.1.11.puck.mp3",
+   "d": 7.44,
+   "chars": 89,
+   "h": "sha256:36d40f18bc0758d3"
+  },
+  "Col.1.12": {
+   "ref": "โคโลสี 1:12",
+   "osis": "Col",
+   "c": 1,
+   "v": 12,
+   "file": "Col.1.12.puck.mp3",
+   "d": 9.0,
+   "chars": 112,
+   "h": "sha256:e697bfb2abf0781e"
+  },
+  "Col.1.13": {
+   "ref": "โคโลสี 1:13",
+   "osis": "Col",
+   "c": 1,
+   "v": 13,
+   "file": "Col.1.13.puck.mp3",
+   "d": 6.88,
+   "chars": 101,
+   "h": "sha256:25910882a0cc7811"
+  },
+  "Col.1.14": {
+   "ref": "โคโลสี 1:14",
+   "osis": "Col",
+   "c": 1,
+   "v": 14,
+   "file": "Col.1.14.puck.mp3",
+   "d": 4.88,
+   "chars": 50,
+   "h": "sha256:61f1e65f4884a660"
+  },
+  "Col.1.15": {
+   "ref": "โคโลสี 1:15",
+   "osis": "Col",
+   "c": 1,
+   "v": 15,
+   "file": "Col.1.15.puck.mp3",
+   "d": 7.8,
+   "chars": 96,
+   "h": "sha256:87abc22f3783c9ea"
+  },
+  "Col.1.16": {
+   "ref": "โคโลสี 1:16",
+   "osis": "Col",
+   "c": 1,
+   "v": 16,
+   "file": "Col.1.16.puck.mp3",
+   "d": 18.8,
+   "chars": 236,
+   "h": "sha256:2039a7d83a393e95"
+  },
+  "Col.1.17": {
+   "ref": "โคโลสี 1:17",
+   "osis": "Col",
+   "c": 1,
+   "v": 17,
+   "file": "Col.1.17.puck.mp3",
+   "d": 4.96,
+   "chars": 63,
+   "h": "sha256:006c1dcd2567b3ab"
+  },
+  "Col.1.18": {
+   "ref": "โคโลสี 1:18",
+   "osis": "Col",
+   "c": 1,
+   "v": 18,
+   "file": "Col.1.18.puck.mp3",
+   "d": 10.64,
+   "chars": 118,
+   "h": "sha256:0c29c5f391e038d9"
+  },
+  "Col.1.19": {
+   "ref": "โคโลสี 1:19",
+   "osis": "Col",
+   "c": 1,
+   "v": 19,
+   "file": "Col.1.19.puck.mp3",
+   "d": 4.24,
+   "chars": 70,
+   "h": "sha256:898673382f98abbe"
+  },
+  "Col.1.20": {
+   "ref": "โคโลสี 1:20",
+   "osis": "Col",
+   "c": 1,
+   "v": 20,
+   "file": "Col.1.20.puck.mp3",
+   "d": 11.08,
+   "chars": 127,
+   "h": "sha256:5efbbaa0dc2ecbbe"
+  },
+  "Col.1.21": {
+   "ref": "โคโลสี 1:21",
+   "osis": "Col",
+   "c": 1,
+   "v": 21,
+   "file": "Col.1.21.puck.mp3",
+   "d": 6.76,
+   "chars": 85,
+   "h": "sha256:01201298a7f2c369"
+  },
+  "Col.1.22": {
+   "ref": "โคโลสี 1:22",
+   "osis": "Col",
+   "c": 1,
+   "v": 22,
+   "file": "Col.1.22.puck.mp3",
+   "d": 12.48,
+   "chars": 141,
+   "h": "sha256:98edfca6cbbd2e53"
+  },
+  "Col.1.23": {
+   "ref": "โคโลสี 1:23",
+   "osis": "Col",
+   "c": 1,
+   "v": 23,
+   "file": "Col.1.23.puck.mp3",
+   "d": 13.0,
+   "chars": 178,
+   "h": "sha256:89ef1bfabe6acbea"
+  },
+  "Col.1.24": {
+   "ref": "โคโลสี 1:24",
+   "osis": "Col",
+   "c": 1,
+   "v": 24,
+   "file": "Col.1.24.puck.mp3",
+   "d": 11.92,
+   "chars": 168,
+   "h": "sha256:2d32fb9e37244b19"
+  },
+  "Col.1.25": {
+   "ref": "โคโลสี 1:25",
+   "osis": "Col",
+   "c": 1,
+   "v": 25,
+   "file": "Col.1.25.puck.mp3",
+   "d": 8.68,
+   "chars": 119,
+   "h": "sha256:683463f59d470abd"
+  },
+  "Col.1.26": {
+   "ref": "โคโลสี 1:26",
+   "osis": "Col",
+   "c": 1,
+   "v": 26,
+   "file": "Col.1.26.puck.mp3",
+   "d": 9.92,
+   "chars": 103,
+   "h": "sha256:eb2acee81346b298"
+  },
+  "Col.1.27": {
+   "ref": "โคโลสี 1:27",
+   "osis": "Col",
+   "c": 1,
+   "v": 27,
+   "file": "Col.1.27.puck.mp3",
+   "d": 10.96,
+   "chars": 153,
+   "h": "sha256:1a1be189126af8e6"
+  },
+  "Col.1.28": {
+   "ref": "โคโลสี 1:28",
+   "osis": "Col",
+   "c": 1,
+   "v": 28,
+   "file": "Col.1.28.puck.mp3",
+   "d": 9.28,
+   "chars": 124,
+   "h": "sha256:fc386ce993bd289e"
+  },
+  "Col.1.29": {
+   "ref": "โคโลสี 1:29",
+   "osis": "Col",
+   "c": 1,
+   "v": 29,
+   "file": "Col.1.29.puck.mp3",
+   "d": 7.96,
+   "chars": 97,
+   "h": "sha256:d7174ac0eeb037fc"
+  },
+  "Col.2.1": {
+   "ref": "โคโลสี 2:1",
+   "osis": "Col",
+   "c": 2,
+   "v": 1,
+   "file": "Col.2.1.puck.mp3",
+   "d": 10.16,
+   "chars": 133,
+   "h": "sha256:a0a2816afd039c7b"
+  },
+  "Col.2.2": {
+   "ref": "โคโลสี 2:2",
+   "osis": "Col",
+   "c": 2,
+   "v": 2,
+   "file": "Col.2.2.puck.mp3",
+   "d": 14.6,
+   "chars": 196,
+   "h": "sha256:e67a2719327f41b5"
+  },
+  "Col.2.3": {
+   "ref": "โคโลสี 2:3",
+   "osis": "Col",
+   "c": 2,
+   "v": 3,
+   "file": "Col.2.3.puck.mp3",
+   "d": 4.12,
+   "chars": 50,
+   "h": "sha256:950f432d648587ef"
+  },
+  "Col.2.4": {
+   "ref": "โคโลสี 2:4",
+   "osis": "Col",
+   "c": 2,
+   "v": 4,
+   "file": "Col.2.4.puck.mp3",
+   "d": 6.72,
+   "chars": 82,
+   "h": "sha256:eeebf67240c22b12"
+  },
+  "Col.2.5": {
+   "ref": "โคโลสี 2:5",
+   "osis": "Col",
+   "c": 2,
+   "v": 5,
+   "file": "Col.2.5.puck.mp3",
+   "d": 9.48,
+   "chars": 123,
+   "h": "sha256:2cb558c15b2f2f50"
+  },
+  "Col.2.6": {
+   "ref": "โคโลสี 2:6",
+   "osis": "Col",
+   "c": 2,
+   "v": 6,
+   "file": "Col.2.6.puck.mp3",
+   "d": 7.28,
+   "chars": 93,
+   "h": "sha256:2981b3f29fefc8fa"
+  },
+  "Col.2.7": {
+   "ref": "โคโลสี 2:7",
+   "osis": "Col",
+   "c": 2,
+   "v": 7,
+   "file": "Col.2.7.puck.mp3",
+   "d": 8.52,
+   "chars": 102,
+   "h": "sha256:f97bbfb8c065199a"
+  },
+  "Col.2.8": {
+   "ref": "โคโลสี 2:8",
+   "osis": "Col",
+   "c": 2,
+   "v": 8,
+   "file": "Col.2.8.puck.mp3",
+   "d": 11.6,
+   "chars": 144,
+   "h": "sha256:5caa59f00570f27f"
+  },
+  "Col.2.9": {
+   "ref": "โคโลสี 2:9",
+   "osis": "Col",
+   "c": 2,
+   "v": 9,
+   "file": "Col.2.9.puck.mp3",
+   "d": 4.4,
+   "chars": 70,
+   "h": "sha256:ab988a309f766dea"
+  },
+  "Col.2.10": {
+   "ref": "โคโลสี 2:10",
+   "osis": "Col",
+   "c": 2,
+   "v": 10,
+   "file": "Col.2.10.puck.mp3",
+   "d": 8.44,
+   "chars": 99,
+   "h": "sha256:4f30df85bb3b5f7e"
+  },
+  "Col.2.11": {
+   "ref": "โคโลสี 2:11",
+   "osis": "Col",
+   "c": 2,
+   "v": 11,
+   "file": "Col.2.11.puck.mp3",
+   "d": 9.96,
+   "chars": 139,
+   "h": "sha256:8ea719b18ff555e2"
+  },
+  "Col.2.12": {
+   "ref": "โคโลสี 2:12",
+   "osis": "Col",
+   "c": 2,
+   "v": 12,
+   "file": "Col.2.12.puck.mp3",
+   "d": 10.8,
+   "chars": 141,
+   "h": "sha256:a92969523db4aab8"
+  },
+  "Col.2.13": {
+   "ref": "โคโลสี 2:13",
+   "osis": "Col",
+   "c": 2,
+   "v": 13,
+   "file": "Col.2.13.puck.mp3",
+   "d": 8.48,
+   "chars": 126,
+   "h": "sha256:d412ef3c8866b59c"
+  },
+  "Col.2.14": {
+   "ref": "โคโลสี 2:14",
+   "osis": "Col",
+   "c": 2,
+   "v": 14,
+   "file": "Col.2.14.puck.mp3",
+   "d": 7.32,
+   "chars": 83,
+   "h": "sha256:db8740dbfc400566"
+  },
+  "Col.2.15": {
+   "ref": "โคโลสี 2:15",
+   "osis": "Col",
+   "c": 2,
+   "v": 15,
+   "file": "Col.2.15.puck.mp3",
+   "d": 9.32,
+   "chars": 101,
+   "h": "sha256:4ddfb8b8ceda17ea"
+  },
+  "Col.2.16": {
+   "ref": "โคโลสี 2:16",
+   "osis": "Col",
+   "c": 2,
+   "v": 16,
+   "file": "Col.2.16.puck.mp3",
+   "d": 10.16,
+   "chars": 118,
+   "h": "sha256:07ebfcfae087058d"
+  },
+  "Col.2.17": {
+   "ref": "โคโลสี 2:17",
+   "osis": "Col",
+   "c": 2,
+   "v": 17,
+   "file": "Col.2.17.puck.mp3",
+   "d": 5.04,
+   "chars": 71,
+   "h": "sha256:18030cdedf499def"
+  },
+  "Col.2.18": {
+   "ref": "โคโลสี 2:18",
+   "osis": "Col",
+   "c": 2,
+   "v": 18,
+   "file": "Col.2.18.puck.mp3",
+   "d": 11.8,
+   "chars": 143,
+   "h": "sha256:176d9270572110f4"
+  },
+  "Col.2.19": {
+   "ref": "โคโลสี 2:19",
+   "osis": "Col",
+   "c": 2,
+   "v": 19,
+   "file": "Col.2.19.puck.mp3",
+   "d": 12.6,
+   "chars": 171,
+   "h": "sha256:ddae26c1326a63a5"
+  },
+  "Col.2.20": {
+   "ref": "โคโลสี 2:20",
+   "osis": "Col",
+   "c": 2,
+   "v": 20,
+   "file": "Col.2.20.puck.mp3",
+   "d": 8.08,
+   "chars": 103,
+   "h": "sha256:5099bdfa44aae60f"
+  },
+  "Col.2.21": {
+   "ref": "โคโลสี 2:21",
+   "osis": "Col",
+   "c": 2,
+   "v": 21,
+   "file": "Col.2.21.puck.mp3",
+   "d": 3.36,
+   "chars": 38,
+   "h": "sha256:25df1a1cfeb0e0ba"
+  },
+  "Col.2.22": {
+   "ref": "โคโลสี 2:22",
+   "osis": "Col",
+   "c": 2,
+   "v": 22,
+   "file": "Col.2.22.puck.mp3",
+   "d": 7.72,
+   "chars": 84,
+   "h": "sha256:2bfe9c4b39279afa"
+  },
+  "Col.2.23": {
+   "ref": "โคโลสี 2:23",
+   "osis": "Col",
+   "c": 2,
+   "v": 23,
+   "file": "Col.2.23.puck.mp3",
+   "d": 13.64,
+   "chars": 154,
+   "h": "sha256:308550c970560baa"
+  },
+  "Col.3.1": {
+   "ref": "โคโลสี 3:1",
+   "osis": "Col",
+   "c": 3,
+   "v": 1,
+   "file": "Col.3.1.puck.mp3",
+   "d": 9.68,
+   "chars": 135,
+   "h": "sha256:2d22a88c50941b32"
+  },
+  "Col.3.2": {
+   "ref": "โคโลสี 3:2",
+   "osis": "Col",
+   "c": 3,
+   "v": 2,
+   "file": "Col.3.2.puck.mp3",
+   "d": 4.96,
+   "chars": 56,
+   "h": "sha256:47d297ac2f198898"
+  },
+  "Col.3.3": {
+   "ref": "โคโลสี 3:3",
+   "osis": "Col",
+   "c": 3,
+   "v": 3,
+   "file": "Col.3.3.puck.mp3",
+   "d": 5.36,
+   "chars": 70,
+   "h": "sha256:369d271582b0565d"
+  },
+  "Col.3.4": {
+   "ref": "โคโลสี 3:4",
+   "osis": "Col",
+   "c": 3,
+   "v": 4,
+   "file": "Col.3.4.puck.mp3",
+   "d": 7.12,
+   "chars": 90,
+   "h": "sha256:a0855f56e26498e2"
+  },
+  "Col.3.5": {
+   "ref": "โคโลสี 3:5",
+   "osis": "Col",
+   "c": 3,
+   "v": 5,
+   "file": "Col.3.5.puck.mp3",
+   "d": 11.76,
+   "chars": 122,
+   "h": "sha256:587f275668345b22"
+  },
+  "Col.3.6": {
+   "ref": "โคโลสี 3:6",
+   "osis": "Col",
+   "c": 3,
+   "v": 6,
+   "file": "Col.3.6.puck.mp3",
+   "d": 3.52,
+   "chars": 53,
+   "h": "sha256:bc34816bd5b59521"
+  },
+  "Col.3.7": {
+   "ref": "โคโลสี 3:7",
+   "osis": "Col",
+   "c": 3,
+   "v": 7,
+   "file": "Col.3.7.puck.mp3",
+   "d": 3.6,
+   "chars": 45,
+   "h": "sha256:2762f2f0d21dc825"
+  },
+  "Col.3.8": {
+   "ref": "โคโลสี 3:8",
+   "osis": "Col",
+   "c": 3,
+   "v": 8,
+   "file": "Col.3.8.puck.mp3",
+   "d": 11.2,
+   "chars": 121,
+   "h": "sha256:ea510303bf53a226"
+  },
+  "Col.3.9": {
+   "ref": "โคโลสี 3:9",
+   "osis": "Col",
+   "c": 3,
+   "v": 9,
+   "file": "Col.3.9.puck.mp3",
+   "d": 4.6,
+   "chars": 59,
+   "h": "sha256:e6c29190dced460a"
+  },
+  "Col.3.10": {
+   "ref": "โคโลสี 3:10",
+   "osis": "Col",
+   "c": 3,
+   "v": 10,
+   "file": "Col.3.10.puck.mp3",
+   "d": 7.24,
+   "chars": 99,
+   "h": "sha256:bd17dfdc1ecf658d"
+  },
+  "Col.3.11": {
+   "ref": "โคโลสี 3:11",
+   "osis": "Col",
+   "c": 3,
+   "v": 11,
+   "file": "Col.3.11.puck.mp3",
+   "d": 12.68,
+   "chars": 122,
+   "h": "sha256:9e76572c78906344"
+  },
+  "Col.3.12": {
+   "ref": "โคโลสี 3:12",
+   "osis": "Col",
+   "c": 3,
+   "v": 12,
+   "file": "Col.3.12.puck.mp3",
+   "d": 11.52,
+   "chars": 120,
+   "h": "sha256:55dd6076362611ad"
+  },
+  "Col.3.13": {
+   "ref": "โคโลสี 3:13",
+   "osis": "Col",
+   "c": 3,
+   "v": 13,
+   "file": "Col.3.13.puck.mp3",
+   "d": 8.2,
+   "chars": 95,
+   "h": "sha256:f29c8c9c3794943f"
+  },
+  "Col.3.14": {
+   "ref": "โคโลสี 3:14",
+   "osis": "Col",
+   "c": 3,
+   "v": 14,
+   "file": "Col.3.14.puck.mp3",
+   "d": 7.24,
+   "chars": 91,
+   "h": "sha256:e89ef7f1ec7151b9"
+  },
+  "Col.3.15": {
+   "ref": "โคโลสี 3:15",
+   "osis": "Col",
+   "c": 3,
+   "v": 15,
+   "file": "Col.3.15.puck.mp3",
+   "d": 10.0,
+   "chars": 121,
+   "h": "sha256:0537a8fa952ab9a0"
+  },
+  "Col.3.16": {
+   "ref": "โคโลสี 3:16",
+   "osis": "Col",
+   "c": 3,
+   "v": 16,
+   "file": "Col.3.16.puck.mp3",
+   "d": 16.16,
+   "chars": 197,
+   "h": "sha256:97cee06102ad0be1"
+  },
+  "Col.3.17": {
+   "ref": "โคโลสี 3:17",
+   "osis": "Col",
+   "c": 3,
+   "v": 17,
+   "file": "Col.3.17.puck.mp3",
+   "d": 10.6,
+   "chars": 130,
+   "h": "sha256:379c1c1272a222dc"
+  },
+  "Col.3.18": {
+   "ref": "โคโลสี 3:18",
+   "osis": "Col",
+   "c": 3,
+   "v": 18,
+   "file": "Col.3.18.puck.mp3",
+   "d": 5.84,
+   "chars": 80,
+   "h": "sha256:47d7bb7270a563d7"
+  },
+  "Col.3.19": {
+   "ref": "โคโลสี 3:19",
+   "osis": "Col",
+   "c": 3,
+   "v": 19,
+   "file": "Col.3.19.puck.mp3",
+   "d": 4.88,
+   "chars": 54,
+   "h": "sha256:4e1af2ffda59d295"
+  },
+  "Col.3.20": {
+   "ref": "โคโลสี 3:20",
+   "osis": "Col",
+   "c": 3,
+   "v": 20,
+   "file": "Col.3.20.puck.mp3",
+   "d": 6.28,
+   "chars": 84,
+   "h": "sha256:71eb8fccb8e35391"
+  },
+  "Col.3.21": {
+   "ref": "โคโลสี 3:21",
+   "osis": "Col",
+   "c": 3,
+   "v": 21,
+   "file": "Col.3.21.puck.mp3",
+   "d": 5.76,
+   "chars": 63,
+   "h": "sha256:2bfb05a62db4d36e"
+  },
+  "Col.3.22": {
+   "ref": "โคโลสี 3:22",
+   "osis": "Col",
+   "c": 3,
+   "v": 22,
+   "file": "Col.3.22.puck.mp3",
+   "d": 11.72,
+   "chars": 153,
+   "h": "sha256:4a0092526840f9be"
+  },
+  "Col.3.23": {
+   "ref": "โคโลสี 3:23",
+   "osis": "Col",
+   "c": 3,
+   "v": 23,
+   "file": "Col.3.23.puck.mp3",
+   "d": 7.88,
+   "chars": 98,
+   "h": "sha256:c8d18a732dd3fc65"
+  },
+  "Col.3.24": {
+   "ref": "โคโลสี 3:24",
+   "osis": "Col",
+   "c": 3,
+   "v": 24,
+   "file": "Col.3.24.puck.mp3",
+   "d": 9.52,
+   "chars": 128,
+   "h": "sha256:b3b8d520e2b89e60"
+  },
+  "Col.3.25": {
+   "ref": "โคโลสี 3:25",
+   "osis": "Col",
+   "c": 3,
+   "v": 25,
+   "file": "Col.3.25.puck.mp3",
+   "d": 5.72,
+   "chars": 63,
+   "h": "sha256:030aeb3f4d2639a5"
+  },
+  "Col.4.1": {
+   "ref": "โคโลสี 4:1",
+   "osis": "Col",
+   "c": 4,
+   "v": 1,
+   "file": "Col.4.1.puck.mp3",
+   "d": 9.2,
+   "chars": 120,
+   "h": "sha256:da7da2d0dc4a8a5a"
+  },
+  "Col.4.2": {
+   "ref": "โคโลสี 4:2",
+   "osis": "Col",
+   "c": 4,
+   "v": 2,
+   "file": "Col.4.2.puck.mp3",
+   "d": 4.28,
+   "chars": 46,
+   "h": "sha256:7e86a4d25e9648e4"
+  },
+  "Col.4.3": {
+   "ref": "โคโลสี 4:3",
+   "osis": "Col",
+   "c": 4,
+   "v": 3,
+   "file": "Col.4.3.puck.mp3",
+   "d": 10.28,
+   "chars": 136,
+   "h": "sha256:71738b4100734192"
+  },
+  "Col.4.4": {
+   "ref": "โคโลสี 4:4",
+   "osis": "Col",
+   "c": 4,
+   "v": 4,
+   "file": "Col.4.4.puck.mp3",
+   "d": 4.8,
+   "chars": 65,
+   "h": "sha256:4ba306b4b9907526"
+  },
+  "Col.4.5": {
+   "ref": "โคโลสี 4:5",
+   "osis": "Col",
+   "c": 4,
+   "v": 5,
+   "file": "Col.4.5.puck.mp3",
+   "d": 5.6,
+   "chars": 65,
+   "h": "sha256:c9ad87c73f37833f"
+  },
+  "Col.4.6": {
+   "ref": "โคโลสี 4:6",
+   "osis": "Col",
+   "c": 4,
+   "v": 6,
+   "file": "Col.4.6.puck.mp3",
+   "d": 9.04,
+   "chars": 99,
+   "h": "sha256:9d2db211e9cfd082"
+  },
+  "Col.4.7": {
+   "ref": "โคโลสี 4:7",
+   "osis": "Col",
+   "c": 4,
+   "v": 7,
+   "file": "Col.4.7.puck.mp3",
+   "d": 10.16,
+   "chars": 134,
+   "h": "sha256:2b5d41c8727b2d24"
+  },
+  "Col.4.8": {
+   "ref": "โคโลสี 4:8",
+   "osis": "Col",
+   "c": 4,
+   "v": 8,
+   "file": "Col.4.8.puck.mp3",
+   "d": 9.8,
+   "chars": 112,
+   "h": "sha256:daafa1a481b6421e"
+  },
+  "Col.4.9": {
+   "ref": "โคโลสี 4:9",
+   "osis": "Col",
+   "c": 4,
+   "v": 9,
+   "file": "Col.4.9.puck.mp3",
+   "d": 9.68,
+   "chars": 119,
+   "h": "sha256:62be37f3e433183b"
+  },
+  "Col.4.10": {
+   "ref": "โคโลสี 4:10",
+   "osis": "Col",
+   "c": 4,
+   "v": 10,
+   "file": "Col.4.10.puck.mp3",
+   "d": 12.2,
+   "chars": 150,
+   "h": "sha256:88b790f054b28166"
+  },
+  "Col.4.11": {
+   "ref": "โคโลสี 4:11",
+   "osis": "Col",
+   "c": 4,
+   "v": 11,
+   "file": "Col.4.11.puck.mp3",
+   "d": 13.56,
+   "chars": 160,
+   "h": "sha256:24f8823867a8f70c"
+  },
+  "Col.4.12": {
+   "ref": "โคโลสี 4:12",
+   "osis": "Col",
+   "c": 4,
+   "v": 12,
+   "file": "Col.4.12.puck.mp3",
+   "d": 15.92,
+   "chars": 187,
+   "h": "sha256:f0a334cbe8a6c19f"
+  },
+  "Col.4.13": {
+   "ref": "โคโลสี 4:13",
+   "osis": "Col",
+   "c": 4,
+   "v": 13,
+   "file": "Col.4.13.puck.mp3",
+   "d": 8.76,
+   "chars": 96,
+   "h": "sha256:aca387dba7dd420a"
+  },
+  "Col.4.14": {
+   "ref": "โคโลสี 4:14",
+   "osis": "Col",
+   "c": 4,
+   "v": 14,
+   "file": "Col.4.14.puck.mp3",
+   "d": 4.6,
+   "chars": 55,
+   "h": "sha256:cdcf6d1a17704e5a"
+  },
+  "Col.4.15": {
+   "ref": "โคโลสี 4:15",
+   "osis": "Col",
+   "c": 4,
+   "v": 15,
+   "file": "Col.4.15.puck.mp3",
+   "d": 7.84,
+   "chars": 83,
+   "h": "sha256:58529610eab23efc"
+  },
+  "Col.4.16": {
+   "ref": "โคโลสี 4:16",
+   "osis": "Col",
+   "c": 4,
+   "v": 16,
+   "file": "Col.4.16.puck.mp3",
+   "d": 9.56,
+   "chars": 109,
+   "h": "sha256:3ea9df4ff5a66b59"
+  },
+  "Col.4.17": {
+   "ref": "โคโลสี 4:17",
+   "osis": "Col",
+   "c": 4,
+   "v": 17,
+   "file": "Col.4.17.puck.mp3",
+   "d": 5.6,
+   "chars": 73,
+   "h": "sha256:eccdeee4d2081c83"
+  },
+  "Col.4.18": {
+   "ref": "โคโลสี 4:18",
+   "osis": "Col",
+   "c": 4,
+   "v": 18,
+   "file": "Col.4.18.puck.mp3",
+   "d": 8.12,
+   "chars": 98,
+   "h": "sha256:17ef8b2398e7986e"
+  },
+  "1Thess.1.1": {
+   "ref": "1 เธสะโลนิกา 1:1",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 1,
+   "file": "1Thess.1.1.puck.mp3",
+   "d": 13.8,
+   "chars": 143,
+   "h": "sha256:34975b9c8cc123fe"
+  },
+  "1Thess.1.2": {
+   "ref": "1 เธสะโลนิกา 1:2",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 2,
+   "file": "1Thess.1.2.puck.mp3",
+   "d": 5.44,
+   "chars": 75,
+   "h": "sha256:760834e2688e74db"
+  },
+  "1Thess.1.3": {
+   "ref": "1 เธสะโลนิกา 1:3",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 3,
+   "file": "1Thess.1.3.puck.mp3",
+   "d": 14.48,
+   "chars": 180,
+   "h": "sha256:0b2b27aecee69ad7"
+  },
+  "1Thess.1.4": {
+   "ref": "1 เธสะโลนิกา 1:4",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 4,
+   "file": "1Thess.1.4.puck.mp3",
+   "d": 6.28,
+   "chars": 62,
+   "h": "sha256:c3c0c6b4e49e4b80"
+  },
+  "1Thess.1.5": {
+   "ref": "1 เธสะโลนิกา 1:5",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 5,
+   "file": "1Thess.1.5.puck.mp3",
+   "d": 13.6,
+   "chars": 188,
+   "h": "sha256:c2f2654ea6dea246"
+  },
+  "1Thess.1.6": {
+   "ref": "1 เธสะโลนิกา 1:6",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 6,
+   "file": "1Thess.1.6.puck.mp3",
+   "d": 11.08,
+   "chars": 144,
+   "h": "sha256:39dee91481742876"
+  },
+  "1Thess.1.7": {
+   "ref": "1 เธสะโลนิกา 1:7",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 7,
+   "file": "1Thess.1.7.puck.mp3",
+   "d": 6.44,
+   "chars": 73,
+   "h": "sha256:2df01a5aea2e8dc9"
+  },
+  "1Thess.1.8": {
+   "ref": "1 เธสะโลนิกา 1:8",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 8,
+   "file": "1Thess.1.8.puck.mp3",
+   "d": 12.92,
+   "chars": 166,
+   "h": "sha256:0d633fd858a8b27b"
+  },
+  "1Thess.1.9": {
+   "ref": "1 เธสะโลนิกา 1:9",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 9,
+   "file": "1Thess.1.9.puck.mp3",
+   "d": 10.24,
+   "chars": 122,
+   "h": "sha256:8c7cb33541de2498"
+  },
+  "1Thess.1.10": {
+   "ref": "1 เธสะโลนิกา 1:10",
+   "osis": "1Thess",
+   "c": 1,
+   "v": 10,
+   "file": "1Thess.1.10.puck.mp3",
+   "d": 10.2,
+   "chars": 126,
+   "h": "sha256:5d862f84745009d2"
   }
  },
  "gaps": [
@@ -46353,6 +47633,18 @@
     "Phil.3"
    ],
    "chars": 244594
+  },
+  {
+   "date": "2026-12-02",
+   "chapters": [
+    "Phil.4",
+    "Col.1",
+    "Col.2",
+    "Col.3",
+    "Col.4",
+    "1Thess.1"
+   ],
+   "chars": 14189
   }
  ]
 }
