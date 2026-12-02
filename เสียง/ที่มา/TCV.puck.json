@@ -7,7 +7,7 @@
  "bitrate": "48k",
  "engine": "Google Cloud Text-to-Speech v1 text:synthesize",
  "generator": "tools/พ่นเสียงพระคำ.py TCV --คืนนี้",
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "dir": "",
  "source": {
   "name": "พระคริสตธรรมคัมภีร์ ฉบับ Thai Common Version 2025 (TCV)",
@@ -47364,6 +47364,1266 @@
    "d": 10.2,
    "chars": 126,
    "h": "sha256:5d862f84745009d2"
+  },
+  "1Thess.2.1": {
+   "ref": "1 เธสะโลนิกา 2:1",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 1,
+   "file": "1Thess.2.1.puck.mp3",
+   "d": 5.68,
+   "chars": 65,
+   "h": "sha256:f84b4ea96c8506ee"
+  },
+  "1Thess.2.2": {
+   "ref": "1 เธสะโลนิกา 2:2",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 2,
+   "file": "1Thess.2.2.puck.mp3",
+   "d": 13.48,
+   "chars": 185,
+   "h": "sha256:1b0d8e7570d9bd61"
+  },
+  "1Thess.2.3": {
+   "ref": "1 เธสะโลนิกา 2:3",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 3,
+   "file": "1Thess.2.3.puck.mp3",
+   "d": 7.24,
+   "chars": 95,
+   "h": "sha256:29b608627122fb96"
+  },
+  "1Thess.2.4": {
+   "ref": "1 เธสะโลนิกา 2:4",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 4,
+   "file": "1Thess.2.4.puck.mp3",
+   "d": 12.64,
+   "chars": 146,
+   "h": "sha256:056877e5a753d92b"
+  },
+  "1Thess.2.5": {
+   "ref": "1 เธสะโลนิกา 2:5",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 5,
+   "file": "1Thess.2.5.puck.mp3",
+   "d": 6.88,
+   "chars": 89,
+   "h": "sha256:7ea038efa9d4ee7d"
+  },
+  "1Thess.2.6": {
+   "ref": "1 เธสะโลนิกา 2:6",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 6,
+   "file": "1Thess.2.6.puck.mp3",
+   "d": 9.16,
+   "chars": 121,
+   "h": "sha256:85151d055362487b"
+  },
+  "1Thess.2.7": {
+   "ref": "1 เธสะโลนิกา 2:7",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 7,
+   "file": "1Thess.2.7.puck.mp3",
+   "d": 5.52,
+   "chars": 68,
+   "h": "sha256:1b887d81ff01a686"
+  },
+  "1Thess.2.8": {
+   "ref": "1 เธสะโลนิกา 2:8",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 8,
+   "file": "1Thess.2.8.puck.mp3",
+   "d": 11.32,
+   "chars": 136,
+   "h": "sha256:e827efab5cebfb60"
+  },
+  "1Thess.2.9": {
+   "ref": "1 เธสะโลนิกา 2:9",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 9,
+   "file": "1Thess.2.9.puck.mp3",
+   "d": 13.64,
+   "chars": 154,
+   "h": "sha256:cfa1742407b9a28d"
+  },
+  "1Thess.2.10": {
+   "ref": "1 เธสะโลนิกา 2:10",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 10,
+   "file": "1Thess.2.10.puck.mp3",
+   "d": 7.48,
+   "chars": 104,
+   "h": "sha256:270b4015da37a639"
+  },
+  "1Thess.2.11": {
+   "ref": "1 เธสะโลนิกา 2:11",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 11,
+   "file": "1Thess.2.11.puck.mp3",
+   "d": 5.08,
+   "chars": 68,
+   "h": "sha256:980d34cbb27942af"
+  },
+  "1Thess.2.12": {
+   "ref": "1 เธสะโลนิกา 2:12",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 12,
+   "file": "1Thess.2.12.puck.mp3",
+   "d": 9.6,
+   "chars": 116,
+   "h": "sha256:f0ea53ed40231c97"
+  },
+  "1Thess.2.13": {
+   "ref": "1 เธสะโลนิกา 2:13",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 13,
+   "file": "1Thess.2.13.puck.mp3",
+   "d": 15.36,
+   "chars": 201,
+   "h": "sha256:d519cd262a06f469"
+  },
+  "1Thess.2.14": {
+   "ref": "1 เธสะโลนิกา 2:14",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 14,
+   "file": "1Thess.2.14.puck.mp3",
+   "d": 13.72,
+   "chars": 175,
+   "h": "sha256:807b3eb048f80de8"
+  },
+  "1Thess.2.15": {
+   "ref": "1 เธสะโลนิกา 2:15",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 15,
+   "file": "1Thess.2.15.puck.mp3",
+   "d": 10.16,
+   "chars": 118,
+   "h": "sha256:e0401f90e6655db2"
+  },
+  "1Thess.2.16": {
+   "ref": "1 เธสะโลนิกา 2:16",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 16,
+   "file": "1Thess.2.16.puck.mp3",
+   "d": 13.56,
+   "chars": 169,
+   "h": "sha256:c72f75aecc3297d8"
+  },
+  "1Thess.2.17": {
+   "ref": "1 เธสะโลนิกา 2:17",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 17,
+   "file": "1Thess.2.17.puck.mp3",
+   "d": 12.64,
+   "chars": 165,
+   "h": "sha256:170fd576cc5ae3bc"
+  },
+  "1Thess.2.18": {
+   "ref": "1 เธสะโลนิกา 2:18",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 18,
+   "file": "1Thess.2.18.puck.mp3",
+   "d": 7.36,
+   "chars": 85,
+   "h": "sha256:f69e4cb238e21307"
+  },
+  "1Thess.2.19": {
+   "ref": "1 เธสะโลนิกา 2:19",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 19,
+   "file": "1Thess.2.19.puck.mp3",
+   "d": 11.64,
+   "chars": 139,
+   "h": "sha256:8ecceac064a7b0a1"
+  },
+  "1Thess.2.20": {
+   "ref": "1 เธสะโลนิกา 2:20",
+   "osis": "1Thess",
+   "c": 2,
+   "v": 20,
+   "file": "1Thess.2.20.puck.mp3",
+   "d": 4.76,
+   "chars": 59,
+   "h": "sha256:93ddbc3b953c29de"
+  },
+  "1Thess.3.1": {
+   "ref": "1 เธสะโลนิกา 3:1",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 1,
+   "file": "1Thess.3.1.puck.mp3",
+   "d": 6.32,
+   "chars": 75,
+   "h": "sha256:bcee963a5cf2c834"
+  },
+  "1Thess.3.2": {
+   "ref": "1 เธสะโลนิกา 3:2",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 2,
+   "file": "1Thess.3.2.puck.mp3",
+   "d": 9.64,
+   "chars": 137,
+   "h": "sha256:7fb67ad2202d7041"
+  },
+  "1Thess.3.3": {
+   "ref": "1 เธสะโลนิกา 3:3",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 3,
+   "file": "1Thess.3.3.puck.mp3",
+   "d": 7.44,
+   "chars": 94,
+   "h": "sha256:e3d6d1af4589c077"
+  },
+  "1Thess.3.4": {
+   "ref": "1 เธสะโลนิกา 3:4",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 4,
+   "file": "1Thess.3.4.puck.mp3",
+   "d": 9.76,
+   "chars": 111,
+   "h": "sha256:f13ad38d5a3806ef"
+  },
+  "1Thess.3.5": {
+   "ref": "1 เธสะโลนิกา 3:5",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 5,
+   "file": "1Thess.3.5.puck.mp3",
+   "d": 13.6,
+   "chars": 166,
+   "h": "sha256:e23c49e60b7030ac"
+  },
+  "1Thess.3.6": {
+   "ref": "1 เธสะโลนิกา 3:6",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 6,
+   "file": "1Thess.3.6.puck.mp3",
+   "d": 12.6,
+   "chars": 169,
+   "h": "sha256:1bceefa51139c985"
+  },
+  "1Thess.3.7": {
+   "ref": "1 เธสะโลนิกา 3:7",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 7,
+   "file": "1Thess.3.7.puck.mp3",
+   "d": 9.08,
+   "chars": 103,
+   "h": "sha256:2d1ecce3cd660f82"
+  },
+  "1Thess.3.8": {
+   "ref": "1 เธสะโลนิกา 3:8",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 8,
+   "file": "1Thess.3.8.puck.mp3",
+   "d": 6.72,
+   "chars": 77,
+   "h": "sha256:16f7b5a1868d6139"
+  },
+  "1Thess.3.9": {
+   "ref": "1 เธสะโลนิกา 3:9",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 9,
+   "file": "1Thess.3.9.puck.mp3",
+   "d": 6.64,
+   "chars": 95,
+   "h": "sha256:d71edb167a5b8430"
+  },
+  "1Thess.3.10": {
+   "ref": "1 เธสะโลนิกา 3:10",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 10,
+   "file": "1Thess.3.10.puck.mp3",
+   "d": 7.96,
+   "chars": 105,
+   "h": "sha256:6b1efd3366c665ed"
+  },
+  "1Thess.3.11": {
+   "ref": "1 เธสะโลนิกา 3:11",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 11,
+   "file": "1Thess.3.11.puck.mp3",
+   "d": 6.4,
+   "chars": 83,
+   "h": "sha256:aae2305f74b9d384"
+  },
+  "1Thess.3.12": {
+   "ref": "1 เธสะโลนิกา 3:12",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 12,
+   "file": "1Thess.3.12.puck.mp3",
+   "d": 9.4,
+   "chars": 109,
+   "h": "sha256:4aac1560178e7b6e"
+  },
+  "1Thess.3.13": {
+   "ref": "1 เธสะโลนิกา 3:13",
+   "osis": "1Thess",
+   "c": 3,
+   "v": 13,
+   "file": "1Thess.3.13.puck.mp3",
+   "d": 11.92,
+   "chars": 161,
+   "h": "sha256:5d419a356da82741"
+  },
+  "1Thess.4.1": {
+   "ref": "1 เธสะโลนิกา 4:1",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 1,
+   "file": "1Thess.4.1.puck.mp3",
+   "d": 13.48,
+   "chars": 178,
+   "h": "sha256:ed18a75043256310"
+  },
+  "1Thess.4.2": {
+   "ref": "1 เธสะโลนิกา 4:2",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 2,
+   "file": "1Thess.4.2.puck.mp3",
+   "d": 6.76,
+   "chars": 84,
+   "h": "sha256:f654ade0203aa02c"
+  },
+  "1Thess.4.3": {
+   "ref": "1 เธสะโลนิกา 4:3",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 3,
+   "file": "1Thess.4.3.puck.mp3",
+   "d": 5.68,
+   "chars": 79,
+   "h": "sha256:427d10d0d319e375"
+  },
+  "1Thess.4.4": {
+   "ref": "1 เธสะโลนิกา 4:4",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 4,
+   "file": "1Thess.4.4.puck.mp3",
+   "d": 5.04,
+   "chars": 65,
+   "h": "sha256:ee4923985e730e26"
+  },
+  "1Thess.4.5": {
+   "ref": "1 เธสะโลนิกา 4:5",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 5,
+   "file": "1Thess.4.5.puck.mp3",
+   "d": 4.24,
+   "chars": 50,
+   "h": "sha256:9311072567dafaff"
+  },
+  "1Thess.4.6": {
+   "ref": "1 เธสะโลนิกา 4:6",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 6,
+   "file": "1Thess.4.6.puck.mp3",
+   "d": 10.6,
+   "chars": 134,
+   "h": "sha256:14bdd7c37fbef97d"
+  },
+  "1Thess.4.7": {
+   "ref": "1 เธสะโลนิกา 4:7",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 7,
+   "file": "1Thess.4.7.puck.mp3",
+   "d": 4.72,
+   "chars": 66,
+   "h": "sha256:56f7273619950386"
+  },
+  "1Thess.4.8": {
+   "ref": "1 เธสะโลนิกา 4:8",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 8,
+   "file": "1Thess.4.8.puck.mp3",
+   "d": 8.56,
+   "chars": 95,
+   "h": "sha256:49965afe0891dca9"
+  },
+  "1Thess.4.9": {
+   "ref": "1 เธสะโลนิกา 4:9",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 9,
+   "file": "1Thess.4.9.puck.mp3",
+   "d": 6.6,
+   "chars": 94,
+   "h": "sha256:78ddbe57e87c295a"
+  },
+  "1Thess.4.10": {
+   "ref": "1 เธสะโลนิกา 4:10",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 10,
+   "file": "1Thess.4.10.puck.mp3",
+   "d": 9.52,
+   "chars": 120,
+   "h": "sha256:80897da188a732d9"
+  },
+  "1Thess.4.11": {
+   "ref": "1 เธสะโลนิกา 4:11",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 11,
+   "file": "1Thess.4.11.puck.mp3",
+   "d": 8.72,
+   "chars": 93,
+   "h": "sha256:6fae8134595278a1"
+  },
+  "1Thess.4.12": {
+   "ref": "1 เธสะโลนิกา 4:12",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 12,
+   "file": "1Thess.4.12.puck.mp3",
+   "d": 7.2,
+   "chars": 82,
+   "h": "sha256:f72731537e602122"
+  },
+  "1Thess.4.13": {
+   "ref": "1 เธสะโลนิกา 4:13",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 13,
+   "file": "1Thess.4.13.puck.mp3",
+   "d": 9.44,
+   "chars": 134,
+   "h": "sha256:bba0c28e27b44c45"
+  },
+  "1Thess.4.14": {
+   "ref": "1 เธสะโลนิกา 4:14",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 14,
+   "file": "1Thess.4.14.puck.mp3",
+   "d": 9.64,
+   "chars": 118,
+   "h": "sha256:9bd38e1e73cd3e11"
+  },
+  "1Thess.4.15": {
+   "ref": "1 เธสะโลนิกา 4:15",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 15,
+   "file": "1Thess.4.15.puck.mp3",
+   "d": 11.92,
+   "chars": 151,
+   "h": "sha256:fe5c35fb186d52b3"
+  },
+  "1Thess.4.16": {
+   "ref": "1 เธสะโลนิกา 4:16",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 16,
+   "file": "1Thess.4.16.puck.mp3",
+   "d": 11.12,
+   "chars": 145,
+   "h": "sha256:f1f8c1394e9e5541"
+  },
+  "1Thess.4.17": {
+   "ref": "1 เธสะโลนิกา 4:17",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 17,
+   "file": "1Thess.4.17.puck.mp3",
+   "d": 12.44,
+   "chars": 160,
+   "h": "sha256:7f6a4e9494001051"
+  },
+  "1Thess.4.18": {
+   "ref": "1 เธสะโลนิกา 4:18",
+   "osis": "1Thess",
+   "c": 4,
+   "v": 18,
+   "file": "1Thess.4.18.puck.mp3",
+   "d": 2.48,
+   "chars": 38,
+   "h": "sha256:07070f7522c092cc"
+  },
+  "1Thess.5.1": {
+   "ref": "1 เธสะโลนิกา 5:1",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 1,
+   "file": "1Thess.5.1.puck.mp3",
+   "d": 5.04,
+   "chars": 60,
+   "h": "sha256:6cfc7e6d4090e9ac"
+  },
+  "1Thess.5.2": {
+   "ref": "1 เธสะโลนิกา 5:2",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 2,
+   "file": "1Thess.5.2.puck.mp3",
+   "d": 5.8,
+   "chars": 71,
+   "h": "sha256:ee8360d4e0e86deb"
+  },
+  "1Thess.5.3": {
+   "ref": "1 เธสะโลนิกา 5:3",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 3,
+   "file": "1Thess.5.3.puck.mp3",
+   "d": 11.2,
+   "chars": 127,
+   "h": "sha256:aad3f58f16cb328a"
+  },
+  "1Thess.5.4": {
+   "ref": "1 เธสะโลนิกา 5:4",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 4,
+   "file": "1Thess.5.4.puck.mp3",
+   "d": 6.92,
+   "chars": 90,
+   "h": "sha256:451a2c80170f91a8"
+  },
+  "1Thess.5.5": {
+   "ref": "1 เธสะโลนิกา 5:5",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 5,
+   "file": "1Thess.5.5.puck.mp3",
+   "d": 8.08,
+   "chars": 86,
+   "h": "sha256:b6fb739c6f45032b"
+  },
+  "1Thess.5.6": {
+   "ref": "1 เธสะโลนิกา 5:6",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 6,
+   "file": "1Thess.5.6.puck.mp3",
+   "d": 5.52,
+   "chars": 55,
+   "h": "sha256:937656f418e7fa3d"
+  },
+  "1Thess.5.7": {
+   "ref": "1 เธสะโลนิกา 5:7",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 7,
+   "file": "1Thess.5.7.puck.mp3",
+   "d": 5.56,
+   "chars": 58,
+   "h": "sha256:ceecfde97cf7580f"
+  },
+  "1Thess.5.8": {
+   "ref": "1 เธสะโลนิกา 5:8",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 8,
+   "file": "1Thess.5.8.puck.mp3",
+   "d": 9.48,
+   "chars": 125,
+   "h": "sha256:7b07e873838ebef0"
+  },
+  "1Thess.5.9": {
+   "ref": "1 เธสะโลนิกา 5:9",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 9,
+   "file": "1Thess.5.9.puck.mp3",
+   "d": 8.44,
+   "chars": 117,
+   "h": "sha256:e72004d4bb18f43f"
+  },
+  "1Thess.5.10": {
+   "ref": "1 เธสะโลนิกา 5:10",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 10,
+   "file": "1Thess.5.10.puck.mp3",
+   "d": 5.68,
+   "chars": 69,
+   "h": "sha256:5d94bb65a0f78c48"
+  },
+  "1Thess.5.11": {
+   "ref": "1 เธสะโลนิกา 5:11",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 11,
+   "file": "1Thess.5.11.puck.mp3",
+   "d": 5.92,
+   "chars": 74,
+   "h": "sha256:776f4b88a146396c"
+  },
+  "1Thess.5.12": {
+   "ref": "1 เธสะโลนิกา 5:12",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 12,
+   "file": "1Thess.5.12.puck.mp3",
+   "d": 10.16,
+   "chars": 122,
+   "h": "sha256:072450cc7136aa8d"
+  },
+  "1Thess.5.13": {
+   "ref": "1 เธสะโลนิกา 5:13",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 13,
+   "file": "1Thess.5.13.puck.mp3",
+   "d": 7.52,
+   "chars": 80,
+   "h": "sha256:905904a2f2b36420"
+  },
+  "1Thess.5.14": {
+   "ref": "1 เธสะโลนิกา 5:14",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 14,
+   "file": "1Thess.5.14.puck.mp3",
+   "d": 9.32,
+   "chars": 105,
+   "h": "sha256:8dc138effb887a28"
+  },
+  "1Thess.5.15": {
+   "ref": "1 เธสะโลนิกา 5:15",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 15,
+   "file": "1Thess.5.15.puck.mp3",
+   "d": 8.56,
+   "chars": 84,
+   "h": "sha256:e7d674a73c82f99c"
+  },
+  "1Thess.5.16": {
+   "ref": "1 เธสะโลนิกา 5:16",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 16,
+   "file": "1Thess.5.16.puck.mp3",
+   "d": 2.92,
+   "chars": 21,
+   "h": "sha256:fdd1db02df2307d2"
+  },
+  "1Thess.5.17": {
+   "ref": "1 เธสะโลนิกา 5:17",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 17,
+   "file": "1Thess.5.17.puck.mp3",
+   "d": 2.12,
+   "chars": 17,
+   "h": "sha256:6eac3bbe06911aa4"
+  },
+  "1Thess.5.18": {
+   "ref": "1 เธสะโลนิกา 5:18",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 18,
+   "file": "1Thess.5.18.puck.mp3",
+   "d": 5.92,
+   "chars": 79,
+   "h": "sha256:4a22b420d67def77"
+  },
+  "1Thess.5.19": {
+   "ref": "1 เธสะโลนิกา 5:19",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 19,
+   "file": "1Thess.5.19.puck.mp3",
+   "d": 1.64,
+   "chars": 16,
+   "h": "sha256:e27c367c5eff9741"
+  },
+  "1Thess.5.20": {
+   "ref": "1 เธสะโลนิกา 5:20",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 20,
+   "file": "1Thess.5.20.puck.mp3",
+   "d": 2.16,
+   "chars": 22,
+   "h": "sha256:946a7e9dca63a3f7"
+  },
+  "1Thess.5.21": {
+   "ref": "1 เธสะโลนิกา 5:21",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 21,
+   "file": "1Thess.5.21.puck.mp3",
+   "d": 4.52,
+   "chars": 44,
+   "h": "sha256:f1e7117c175e2491"
+  },
+  "1Thess.5.22": {
+   "ref": "1 เธสะโลนิกา 5:22",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 22,
+   "file": "1Thess.5.22.puck.mp3",
+   "d": 2.32,
+   "chars": 22,
+   "h": "sha256:9f949044ca99b866"
+  },
+  "1Thess.5.23": {
+   "ref": "1 เธสะโลนิกา 5:23",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 23,
+   "file": "1Thess.5.23.puck.mp3",
+   "d": 12.88,
+   "chars": 167,
+   "h": "sha256:018e8618bd1e5036"
+  },
+  "1Thess.5.24": {
+   "ref": "1 เธสะโลนิกา 5:24",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 24,
+   "file": "1Thess.5.24.puck.mp3",
+   "d": 4.56,
+   "chars": 54,
+   "h": "sha256:6beaed4186e591ce"
+  },
+  "1Thess.5.25": {
+   "ref": "1 เธสะโลนิกา 5:25",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 25,
+   "file": "1Thess.5.25.puck.mp3",
+   "d": 2.28,
+   "chars": 38,
+   "h": "sha256:ffcb0799389a3642"
+  },
+  "1Thess.5.26": {
+   "ref": "1 เธสะโลนิกา 5:26",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 26,
+   "file": "1Thess.5.26.puck.mp3",
+   "d": 3.52,
+   "chars": 47,
+   "h": "sha256:1d64953b6501a670"
+  },
+  "1Thess.5.27": {
+   "ref": "1 เธสะโลนิกา 5:27",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 27,
+   "file": "1Thess.5.27.puck.mp3",
+   "d": 6.4,
+   "chars": 78,
+   "h": "sha256:0ef27dd70df74ca6"
+  },
+  "1Thess.5.28": {
+   "ref": "1 เธสะโลนิกา 5:28",
+   "osis": "1Thess",
+   "c": 5,
+   "v": 28,
+   "file": "1Thess.5.28.puck.mp3",
+   "d": 4.68,
+   "chars": 66,
+   "h": "sha256:c4a81572f80fdb7d"
+  },
+  "2Thess.1.1": {
+   "ref": "2 เธสะโลนิกา 1:1",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 1,
+   "file": "2Thess.1.1.puck.mp3",
+   "d": 10.88,
+   "chars": 117,
+   "h": "sha256:00142e0a6b40f8f3"
+  },
+  "2Thess.1.2": {
+   "ref": "2 เธสะโลนิกา 1:2",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 2,
+   "file": "2Thess.1.2.puck.mp3",
+   "d": 7.0,
+   "chars": 82,
+   "h": "sha256:9a7f0b7364231a50"
+  },
+  "2Thess.1.3": {
+   "ref": "2 เธสะโลนิกา 1:3",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 3,
+   "file": "2Thess.1.3.puck.mp3",
+   "d": 12.08,
+   "chars": 167,
+   "h": "sha256:e1db9e19a6f05673"
+  },
+  "2Thess.1.4": {
+   "ref": "2 เธสะโลนิกา 1:4",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 4,
+   "file": "2Thess.1.4.puck.mp3",
+   "d": 11.96,
+   "chars": 140,
+   "h": "sha256:195c433291849f86"
+  },
+  "2Thess.1.5": {
+   "ref": "2 เธสะโลนิกา 1:5",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 5,
+   "file": "2Thess.1.5.puck.mp3",
+   "d": 13.0,
+   "chars": 147,
+   "h": "sha256:ee52dacbbe5fffb7"
+  },
+  "2Thess.1.6": {
+   "ref": "2 เธสะโลนิกา 1:6",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 6,
+   "file": "2Thess.1.6.puck.mp3",
+   "d": 5.04,
+   "chars": 70,
+   "h": "sha256:ddb2bb8f2291ba21"
+  },
+  "2Thess.1.7": {
+   "ref": "2 เธสะโลนิกา 1:7",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 7,
+   "file": "2Thess.1.7.puck.mp3",
+   "d": 13.52,
+   "chars": 164,
+   "h": "sha256:06bb6ec42aee6a22"
+  },
+  "2Thess.1.8": {
+   "ref": "2 เธสะโลนิกา 1:8",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 8,
+   "file": "2Thess.1.8.puck.mp3",
+   "d": 8.2,
+   "chars": 99,
+   "h": "sha256:1e994dc8b2aed240"
+  },
+  "2Thess.1.9": {
+   "ref": "2 เธสะโลนิกา 1:9",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 9,
+   "file": "2Thess.1.9.puck.mp3",
+   "d": 10.72,
+   "chars": 133,
+   "h": "sha256:47855a588b15ba70"
+  },
+  "2Thess.1.10": {
+   "ref": "2 เธสะโลนิกา 1:10",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 10,
+   "file": "2Thess.1.10.puck.mp3",
+   "d": 12.44,
+   "chars": 157,
+   "h": "sha256:30950edc10156e32"
+  },
+  "2Thess.1.11": {
+   "ref": "2 เธสะโลนิกา 1:11",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 11,
+   "file": "2Thess.1.11.puck.mp3",
+   "d": 15.8,
+   "chars": 198,
+   "h": "sha256:6804a7c90ff83569"
+  },
+  "2Thess.1.12": {
+   "ref": "2 เธสะโลนิกา 1:12",
+   "osis": "2Thess",
+   "c": 1,
+   "v": 12,
+   "file": "2Thess.1.12.puck.mp3",
+   "d": 13.84,
+   "chars": 180,
+   "h": "sha256:2cc9ff58d6a7084b"
+  },
+  "2Thess.2.1": {
+   "ref": "2 เธสะโลนิกา 2:1",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 1,
+   "file": "2Thess.2.1.puck.mp3",
+   "d": 9.28,
+   "chars": 127,
+   "h": "sha256:e533892b85280bef"
+  },
+  "2Thess.2.2": {
+   "ref": "2 เธสะโลนิกา 2:2",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 2,
+   "file": "2Thess.2.2.puck.mp3",
+   "d": 13.72,
+   "chars": 158,
+   "h": "sha256:42c06328458aedb6"
+  },
+  "2Thess.2.3": {
+   "ref": "2 เธสะโลนิกา 2:3",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 3,
+   "file": "2Thess.2.3.puck.mp3",
+   "d": 10.36,
+   "chars": 131,
+   "h": "sha256:0a99996e5d0989f0"
+  },
+  "2Thess.2.4": {
+   "ref": "2 เธสะโลนิกา 2:4",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 4,
+   "file": "2Thess.2.4.puck.mp3",
+   "d": 12.28,
+   "chars": 151,
+   "h": "sha256:fe43125f7347834e"
+  },
+  "2Thess.2.5": {
+   "ref": "2 เธสะโลนิกา 2:5",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 5,
+   "file": "2Thess.2.5.puck.mp3",
+   "d": 5.68,
+   "chars": 78,
+   "h": "sha256:2ecec579bc938d3b"
+  },
+  "2Thess.2.6": {
+   "ref": "2 เธสะโลนิกา 2:6",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 6,
+   "file": "2Thess.2.6.puck.mp3",
+   "d": 6.68,
+   "chars": 77,
+   "h": "sha256:c28e46f45f857168"
+  },
+  "2Thess.2.7": {
+   "ref": "2 เธสะโลนิกา 2:7",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 7,
+   "file": "2Thess.2.7.puck.mp3",
+   "d": 10.52,
+   "chars": 131,
+   "h": "sha256:a527cb0e2e5626f1"
+  },
+  "2Thess.2.8": {
+   "ref": "2 เธสะโลนิกา 2:8",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 8,
+   "file": "2Thess.2.8.puck.mp3",
+   "d": 12.16,
+   "chars": 141,
+   "h": "sha256:50350f3fe1a1982b"
+  },
+  "2Thess.2.9": {
+   "ref": "2 เธสะโลนิกา 2:9",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 9,
+   "file": "2Thess.2.9.puck.mp3",
+   "d": 8.32,
+   "chars": 99,
+   "h": "sha256:92d94811ed15c70c"
+  },
+  "2Thess.2.10": {
+   "ref": "2 เธสะโลนิกา 2:10",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 10,
+   "file": "2Thess.2.10.puck.mp3",
+   "d": 8.88,
+   "chars": 107,
+   "h": "sha256:8c613bfe2163ea12"
+  },
+  "2Thess.2.11": {
+   "ref": "2 เธสะโลนิกา 2:11",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 11,
+   "file": "2Thess.2.11.puck.mp3",
+   "d": 5.28,
+   "chars": 67,
+   "h": "sha256:eed5f94731fce35c"
+  },
+  "2Thess.2.12": {
+   "ref": "2 เธสะโลนิกา 2:12",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 12,
+   "file": "2Thess.2.12.puck.mp3",
+   "d": 4.72,
+   "chars": 58,
+   "h": "sha256:21ccdda910e0285d"
+  },
+  "2Thess.2.13": {
+   "ref": "2 เธสะโลนิกา 2:13",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 13,
+   "file": "2Thess.2.13.puck.mp3",
+   "d": 16.76,
+   "chars": 214,
+   "h": "sha256:83510f2299ac827b"
+  },
+  "2Thess.2.14": {
+   "ref": "2 เธสะโลนิกา 2:14",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 14,
+   "file": "2Thess.2.14.puck.mp3",
+   "d": 8.8,
+   "chars": 124,
+   "h": "sha256:9af3b9799ba1cd30"
+  },
+  "2Thess.2.15": {
+   "ref": "2 เธสะโลนิกา 2:15",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 15,
+   "file": "2Thess.2.15.puck.mp3",
+   "d": 8.24,
+   "chars": 102,
+   "h": "sha256:eff7645bbffbc620"
+  },
+  "2Thess.2.16": {
+   "ref": "2 เธสะโลนิกา 2:16",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 16,
+   "file": "2Thess.2.16.puck.mp3",
+   "d": 10.48,
+   "chars": 127,
+   "h": "sha256:a0241be9c24245a3"
+  },
+  "2Thess.2.17": {
+   "ref": "2 เธสะโลนิกา 2:17",
+   "osis": "2Thess",
+   "c": 2,
+   "v": 17,
+   "file": "2Thess.2.17.puck.mp3",
+   "d": 6.56,
+   "chars": 76,
+   "h": "sha256:20f6378a9e4d088c"
+  },
+  "2Thess.3.1": {
+   "ref": "2 เธสะโลนิกา 3:1",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 1,
+   "file": "2Thess.3.1.puck.mp3",
+   "d": 12.92,
+   "chars": 159,
+   "h": "sha256:a7baafc9d9422019"
+  },
+  "2Thess.3.2": {
+   "ref": "2 เธสะโลนิกา 3:2",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 2,
+   "file": "2Thess.3.2.puck.mp3",
+   "d": 7.24,
+   "chars": 92,
+   "h": "sha256:fcc0018eac08003d"
+  },
+  "2Thess.3.3": {
+   "ref": "2 เธสะโลนิกา 3:3",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 3,
+   "file": "2Thess.3.3.puck.mp3",
+   "d": 8.64,
+   "chars": 101,
+   "h": "sha256:e7758c910a6ed4f1"
+  },
+  "2Thess.3.4": {
+   "ref": "2 เธสะโลนิกา 3:4",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 4,
+   "file": "2Thess.3.4.puck.mp3",
+   "d": 7.36,
+   "chars": 92,
+   "h": "sha256:5fcd28629e529181"
+  },
+  "2Thess.3.5": {
+   "ref": "2 เธสะโลนิกา 3:5",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 5,
+   "file": "2Thess.3.5.puck.mp3",
+   "d": 5.96,
+   "chars": 77,
+   "h": "sha256:5decfea8f5365691"
+  },
+  "2Thess.3.6": {
+   "ref": "2 เธสะโลนิกา 3:6",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 6,
+   "file": "2Thess.3.6.puck.mp3",
+   "d": 12.92,
+   "chars": 168,
+   "h": "sha256:fef4d699027e561b"
+  },
+  "2Thess.3.7": {
+   "ref": "2 เธสะโลนิกา 3:7",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 7,
+   "file": "2Thess.3.7.puck.mp3",
+   "d": 6.92,
+   "chars": 86,
+   "h": "sha256:9aecae51e5797229"
+  },
+  "2Thess.3.8": {
+   "ref": "2 เธสะโลนิกา 3:8",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 8,
+   "file": "2Thess.3.8.puck.mp3",
+   "d": 9.44,
+   "chars": 110,
+   "h": "sha256:9231e9c2200284a8"
+  },
+  "2Thess.3.9": {
+   "ref": "2 เธสะโลนิกา 3:9",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 9,
+   "file": "2Thess.3.9.puck.mp3",
+   "d": 8.08,
+   "chars": 89,
+   "h": "sha256:eaf945a8965aa742"
+  },
+  "2Thess.3.10": {
+   "ref": "2 เธสะโลนิกา 3:10",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 10,
+   "file": "2Thess.3.10.puck.mp3",
+   "d": 6.24,
+   "chars": 72,
+   "h": "sha256:5b9b315141108bea"
+  },
+  "2Thess.3.11": {
+   "ref": "2 เธสะโลนิกา 3:11",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 11,
+   "file": "2Thess.3.11.puck.mp3",
+   "d": 6.4,
+   "chars": 84,
+   "h": "sha256:25b6dd6414a6e691"
+  },
+  "2Thess.3.12": {
+   "ref": "2 เธสะโลนิกา 3:12",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 12,
+   "file": "2Thess.3.12.puck.mp3",
+   "d": 6.52,
+   "chars": 78,
+   "h": "sha256:42e9c792b82186fa"
+  },
+  "2Thess.3.13": {
+   "ref": "2 เธสะโลนิกา 3:13",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 13,
+   "file": "2Thess.3.13.puck.mp3",
+   "d": 3.88,
+   "chars": 52,
+   "h": "sha256:eb0a3384fe062c8d"
+  },
+  "2Thess.3.14": {
+   "ref": "2 เธสะโลนิกา 3:14",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 14,
+   "file": "2Thess.3.14.puck.mp3",
+   "d": 7.12,
+   "chars": 88,
+   "h": "sha256:08ab717a9d8dac45"
+  },
+  "2Thess.3.15": {
+   "ref": "2 เธสะโลนิกา 3:15",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 15,
+   "file": "2Thess.3.15.puck.mp3",
+   "d": 5.84,
+   "chars": 59,
+   "h": "sha256:07c374a7132c96f9"
+  },
+  "2Thess.3.16": {
+   "ref": "2 เธสะโลนิกา 3:16",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 16,
+   "file": "2Thess.3.16.puck.mp3",
+   "d": 9.04,
+   "chars": 108,
+   "h": "sha256:c957ea74cc5ce88a"
+  },
+  "2Thess.3.17": {
+   "ref": "2 เธสะโลนิกา 3:17",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 17,
+   "file": "2Thess.3.17.puck.mp3",
+   "d": 9.8,
+   "chars": 123,
+   "h": "sha256:5c1146bee416d8a5"
+  },
+  "2Thess.3.18": {
+   "ref": "2 เธสะโลนิกา 3:18",
+   "osis": "2Thess",
+   "c": 3,
+   "v": 18,
+   "file": "2Thess.3.18.puck.mp3",
+   "d": 5.04,
+   "chars": 71,
+   "h": "sha256:4853d6ac1448ce52"
   }
  },
  "gaps": [
@@ -47645,6 +48905,19 @@
     "1Thess.1"
    ],
    "chars": 14189
+  },
+  {
+   "date": "2026-12-03",
+   "chapters": [
+    "1Thess.2",
+    "1Thess.3",
+    "1Thess.4",
+    "1Thess.5",
+    "2Thess.1",
+    "2Thess.2",
+    "2Thess.3"
+   ],
+   "chars": 13154
   }
  ]
 }
