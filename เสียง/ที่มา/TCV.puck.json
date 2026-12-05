@@ -7,7 +7,7 @@
  "bitrate": "48k",
  "engine": "Google Cloud Text-to-Speech v1 text:synthesize",
  "generator": "tools/พ่นเสียงพระคำ.py TCV --คืนนี้",
- "generated": "2026-12-04",
+ "generated": "2026-12-06",
  "dir": "",
  "source": {
   "name": "พระคริสตธรรมคัมภีร์ ฉบับ Thai Common Version 2025 (TCV)",
@@ -49934,6 +49934,2656 @@
    "d": 11.08,
    "chars": 143,
    "h": "sha256:14af52d7dde34393"
+  },
+  "2Tim.2.1": {
+   "ref": "2 ทิโมธี 2:1",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 1,
+   "file": "2Tim.2.1.puck.mp3",
+   "d": 5.6,
+   "chars": 68,
+   "h": "sha256:43c99e3d2c17b8c6"
+  },
+  "2Tim.2.2": {
+   "ref": "2 ทิโมธี 2:2",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 2,
+   "file": "2Tim.2.2.puck.mp3",
+   "d": 8.8,
+   "chars": 122,
+   "h": "sha256:a8303991bd08afdb"
+  },
+  "2Tim.2.3": {
+   "ref": "2 ทิโมธี 2:3",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 3,
+   "file": "2Tim.2.3.puck.mp3",
+   "d": 4.16,
+   "chars": 50,
+   "h": "sha256:224c0da0778ccaff"
+  },
+  "2Tim.2.4": {
+   "ref": "2 ทิโมธี 2:4",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 4,
+   "file": "2Tim.2.4.puck.mp3",
+   "d": 8.56,
+   "chars": 91,
+   "h": "sha256:daaeecd016ff1491"
+  },
+  "2Tim.2.5": {
+   "ref": "2 ทิโมธี 2:5",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 5,
+   "file": "2Tim.2.5.puck.mp3",
+   "d": 6.56,
+   "chars": 64,
+   "h": "sha256:9299ec0e293d74c1"
+  },
+  "2Tim.2.6": {
+   "ref": "2 ทิโมธี 2:6",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 6,
+   "file": "2Tim.2.6.puck.mp3",
+   "d": 5.72,
+   "chars": 49,
+   "h": "sha256:2a1811413a9585ef"
+  },
+  "2Tim.2.7": {
+   "ref": "2 ทิโมธี 2:7",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 7,
+   "file": "2Tim.2.7.puck.mp3",
+   "d": 6.88,
+   "chars": 96,
+   "h": "sha256:a15ea12463f0d2d9"
+  },
+  "2Tim.2.8": {
+   "ref": "2 ทิโมธี 2:8",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 8,
+   "file": "2Tim.2.8.puck.mp3",
+   "d": 7.72,
+   "chars": 103,
+   "h": "sha256:3ca43ce7dd06b8ce"
+  },
+  "2Tim.2.9": {
+   "ref": "2 ทิโมธี 2:9",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 9,
+   "file": "2Tim.2.9.puck.mp3",
+   "d": 8.44,
+   "chars": 103,
+   "h": "sha256:c4aff9b6dd518c8e"
+  },
+  "2Tim.2.10": {
+   "ref": "2 ทิโมธี 2:10",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 10,
+   "file": "2Tim.2.10.puck.mp3",
+   "d": 9.96,
+   "chars": 136,
+   "h": "sha256:495803728b00956e"
+  },
+  "2Tim.2.11": {
+   "ref": "2 ทิโมธี 2:11",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 11,
+   "file": "2Tim.2.11.puck.mp3",
+   "d": 6.28,
+   "chars": 80,
+   "h": "sha256:a5aff5fe742b38ca"
+  },
+  "2Tim.2.12": {
+   "ref": "2 ทิโมธี 2:12",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 12,
+   "file": "2Tim.2.12.puck.mp3",
+   "d": 7.88,
+   "chars": 85,
+   "h": "sha256:11429d457a4afcd0"
+  },
+  "2Tim.2.13": {
+   "ref": "2 ทิโมธี 2:13",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 13,
+   "file": "2Tim.2.13.puck.mp3",
+   "d": 6.36,
+   "chars": 77,
+   "h": "sha256:95937e57c654562a"
+  },
+  "2Tim.2.14": {
+   "ref": "2 ทิโมธี 2:14",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 14,
+   "file": "2Tim.2.14.puck.mp3",
+   "d": 10.72,
+   "chars": 140,
+   "h": "sha256:1acd0c21daa2a298"
+  },
+  "2Tim.2.15": {
+   "ref": "2 ทิโมธี 2:15",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 15,
+   "file": "2Tim.2.15.puck.mp3",
+   "d": 10.12,
+   "chars": 130,
+   "h": "sha256:957283048649fbf1"
+  },
+  "2Tim.2.16": {
+   "ref": "2 ทิโมธี 2:16",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 16,
+   "file": "2Tim.2.16.puck.mp3",
+   "d": 7.96,
+   "chars": 100,
+   "h": "sha256:8472e00278a3898f"
+  },
+  "2Tim.2.17": {
+   "ref": "2 ทิโมธี 2:17",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 17,
+   "file": "2Tim.2.17.puck.mp3",
+   "d": 6.56,
+   "chars": 71,
+   "h": "sha256:48403d3261f25b93"
+  },
+  "2Tim.2.18": {
+   "ref": "2 ทิโมธี 2:18",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 18,
+   "file": "2Tim.2.18.puck.mp3",
+   "d": 8.64,
+   "chars": 105,
+   "h": "sha256:3b5fb99ffa4dcfc8"
+  },
+  "2Tim.2.19": {
+   "ref": "2 ทิโมธี 2:19",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 19,
+   "file": "2Tim.2.19.puck.mp3",
+   "d": 12.0,
+   "chars": 172,
+   "h": "sha256:84f1202fb9ca3280"
+  },
+  "2Tim.2.20": {
+   "ref": "2 ทิโมธี 2:20",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 20,
+   "file": "2Tim.2.20.puck.mp3",
+   "d": 9.6,
+   "chars": 113,
+   "h": "sha256:238f7054fc804a85"
+  },
+  "2Tim.2.21": {
+   "ref": "2 ทิโมธี 2:21",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 21,
+   "file": "2Tim.2.21.puck.mp3",
+   "d": 11.16,
+   "chars": 143,
+   "h": "sha256:52ce7afe60c8be7e"
+  },
+  "2Tim.2.22": {
+   "ref": "2 ทิโมธี 2:22",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 22,
+   "file": "2Tim.2.22.puck.mp3",
+   "d": 9.88,
+   "chars": 137,
+   "h": "sha256:627e45e457c9a67e"
+  },
+  "2Tim.2.23": {
+   "ref": "2 ทิโมธี 2:23",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 23,
+   "file": "2Tim.2.23.puck.mp3",
+   "d": 7.76,
+   "chars": 101,
+   "h": "sha256:42947b09f82ffad2"
+  },
+  "2Tim.2.24": {
+   "ref": "2 ทิโมธี 2:24",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 24,
+   "file": "2Tim.2.24.puck.mp3",
+   "d": 8.92,
+   "chars": 106,
+   "h": "sha256:c560c79ab73689af"
+  },
+  "2Tim.2.25": {
+   "ref": "2 ทิโมธี 2:25",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 25,
+   "file": "2Tim.2.25.puck.mp3",
+   "d": 8.16,
+   "chars": 100,
+   "h": "sha256:48a4bec186190195"
+  },
+  "2Tim.2.26": {
+   "ref": "2 ทิโมธี 2:26",
+   "osis": "2Tim",
+   "c": 2,
+   "v": 26,
+   "file": "2Tim.2.26.puck.mp3",
+   "d": 7.64,
+   "chars": 80,
+   "h": "sha256:ab2b45615bfd635a"
+  },
+  "2Tim.3.1": {
+   "ref": "2 ทิโมธี 3:1",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 1,
+   "file": "2Tim.3.1.puck.mp3",
+   "d": 4.72,
+   "chars": 52,
+   "h": "sha256:dd4f6940b66bf594"
+  },
+  "2Tim.3.2": {
+   "ref": "2 ทิโมธี 3:2",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 2,
+   "file": "2Tim.3.2.puck.mp3",
+   "d": 8.68,
+   "chars": 103,
+   "h": "sha256:d569d178b41a819e"
+  },
+  "2Tim.3.3": {
+   "ref": "2 ทิโมธี 3:3",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 3,
+   "file": "2Tim.3.3.puck.mp3",
+   "d": 7.44,
+   "chars": 68,
+   "h": "sha256:88f4e3b8d4f32e72"
+  },
+  "2Tim.3.4": {
+   "ref": "2 ทิโมธี 3:4",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 4,
+   "file": "2Tim.3.4.puck.mp3",
+   "d": 4.68,
+   "chars": 49,
+   "h": "sha256:f7116c7203d0da45"
+  },
+  "2Tim.3.5": {
+   "ref": "2 ทิโมธี 3:5",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 5,
+   "file": "2Tim.3.5.puck.mp3",
+   "d": 5.92,
+   "chars": 69,
+   "h": "sha256:e526d4ac24511cd5"
+  },
+  "2Tim.3.6": {
+   "ref": "2 ทิโมธี 3:6",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 6,
+   "file": "2Tim.3.6.puck.mp3",
+   "d": 11.32,
+   "chars": 108,
+   "h": "sha256:466704a74dd337c0"
+  },
+  "2Tim.3.7": {
+   "ref": "2 ทิโมธี 3:7",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 7,
+   "file": "2Tim.3.7.puck.mp3",
+   "d": 3.8,
+   "chars": 52,
+   "h": "sha256:71059450f3d86e07"
+  },
+  "2Tim.3.8": {
+   "ref": "2 ทิโมธี 3:8",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 8,
+   "file": "2Tim.3.8.puck.mp3",
+   "d": 10.92,
+   "chars": 133,
+   "h": "sha256:4c3c4e1c4cfc5bb8"
+  },
+  "2Tim.3.9": {
+   "ref": "2 ทิโมธี 3:9",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 9,
+   "file": "2Tim.3.9.puck.mp3",
+   "d": 7.08,
+   "chars": 79,
+   "h": "sha256:bdec2da2bf93e716"
+  },
+  "2Tim.3.10": {
+   "ref": "2 ทิโมธี 3:10",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 10,
+   "file": "2Tim.3.10.puck.mp3",
+   "d": 8.56,
+   "chars": 89,
+   "h": "sha256:792db26e8b70b87c"
+  },
+  "2Tim.3.11": {
+   "ref": "2 ทิโมธี 3:11",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 11,
+   "file": "2Tim.3.11.puck.mp3",
+   "d": 16.56,
+   "chars": 197,
+   "h": "sha256:63cf827c6ea2017d"
+  },
+  "2Tim.3.12": {
+   "ref": "2 ทิโมธี 3:12",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 12,
+   "file": "2Tim.3.12.puck.mp3",
+   "d": 5.84,
+   "chars": 73,
+   "h": "sha256:aff8d8008eb0f91b"
+  },
+  "2Tim.3.13": {
+   "ref": "2 ทิโมธี 3:13",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 13,
+   "file": "2Tim.3.13.puck.mp3",
+   "d": 6.88,
+   "chars": 68,
+   "h": "sha256:f16850a839d7cc30"
+  },
+  "2Tim.3.14": {
+   "ref": "2 ทิโมธี 3:14",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 14,
+   "file": "2Tim.3.14.puck.mp3",
+   "d": 7.92,
+   "chars": 104,
+   "h": "sha256:2a53d8086996ebe2"
+  },
+  "2Tim.3.15": {
+   "ref": "2 ทิโมธี 3:15",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 15,
+   "file": "2Tim.3.15.puck.mp3",
+   "d": 7.96,
+   "chars": 114,
+   "h": "sha256:5162c182a43566c9"
+  },
+  "2Tim.3.16": {
+   "ref": "2 ทิโมธี 3:16",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 16,
+   "file": "2Tim.3.16.puck.mp3",
+   "d": 9.96,
+   "chars": 122,
+   "h": "sha256:22fc9d148133fcb0"
+  },
+  "2Tim.3.17": {
+   "ref": "2 ทิโมธี 3:17",
+   "osis": "2Tim",
+   "c": 3,
+   "v": 17,
+   "file": "2Tim.3.17.puck.mp3",
+   "d": 4.28,
+   "chars": 59,
+   "h": "sha256:0b893c0e78135d01"
+  },
+  "2Tim.4.1": {
+   "ref": "2 ทิโมธี 4:1",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 1,
+   "file": "2Tim.4.1.puck.mp3",
+   "d": 11.84,
+   "chars": 129,
+   "h": "sha256:457e53438dc536b7"
+  },
+  "2Tim.4.2": {
+   "ref": "2 ทิโมธี 4:2",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 2,
+   "file": "2Tim.4.2.puck.mp3",
+   "d": 12.92,
+   "chars": 154,
+   "h": "sha256:504a2e1ad2906bc7"
+  },
+  "2Tim.4.3": {
+   "ref": "2 ทิโมธี 4:3",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 3,
+   "file": "2Tim.4.3.puck.mp3",
+   "d": 13.4,
+   "chars": 152,
+   "h": "sha256:5775c81d9f7b6c7c"
+  },
+  "2Tim.4.4": {
+   "ref": "2 ทิโมธี 4:4",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 4,
+   "file": "2Tim.4.4.puck.mp3",
+   "d": 4.12,
+   "chars": 46,
+   "h": "sha256:90f4f729ef508a69"
+  },
+  "2Tim.4.5": {
+   "ref": "2 ทิโมธี 4:5",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 5,
+   "file": "2Tim.4.5.puck.mp3",
+   "d": 10.92,
+   "chars": 139,
+   "h": "sha256:f173e97619e22cdc"
+  },
+  "2Tim.4.6": {
+   "ref": "2 ทิโมธี 4:6",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 6,
+   "file": "2Tim.4.6.puck.mp3",
+   "d": 7.72,
+   "chars": 89,
+   "h": "sha256:ce09b39b20692bae"
+  },
+  "2Tim.4.7": {
+   "ref": "2 ทิโมธี 4:7",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 7,
+   "file": "2Tim.4.7.puck.mp3",
+   "d": 6.6,
+   "chars": 77,
+   "h": "sha256:b86f8eb6b5c7fbe4"
+  },
+  "2Tim.4.8": {
+   "ref": "2 ทิโมธี 4:8",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 8,
+   "file": "2Tim.4.8.puck.mp3",
+   "d": 17.52,
+   "chars": 194,
+   "h": "sha256:e0f44299fc4657de"
+  },
+  "2Tim.4.9": {
+   "ref": "2 ทิโมธี 4:9",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 9,
+   "file": "2Tim.4.9.puck.mp3",
+   "d": 3.88,
+   "chars": 40,
+   "h": "sha256:bdf495b3c738e99c"
+  },
+  "2Tim.4.10": {
+   "ref": "2 ทิโมธี 4:10",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 10,
+   "file": "2Tim.4.10.puck.mp3",
+   "d": 11.12,
+   "chars": 129,
+   "h": "sha256:19570aed8ff59497"
+  },
+  "2Tim.4.11": {
+   "ref": "2 ทิโมธี 4:11",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 11,
+   "file": "2Tim.4.11.puck.mp3",
+   "d": 6.52,
+   "chars": 87,
+   "h": "sha256:99ea96849bad0112"
+  },
+  "2Tim.4.12": {
+   "ref": "2 ทิโมธี 4:12",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 12,
+   "file": "2Tim.4.12.puck.mp3",
+   "d": 4.12,
+   "chars": 38,
+   "h": "sha256:9cb809b39cc26252"
+  },
+  "2Tim.4.13": {
+   "ref": "2 ทิโมธี 4:13",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 13,
+   "file": "2Tim.4.13.puck.mp3",
+   "d": 9.6,
+   "chars": 137,
+   "h": "sha256:99da19567c0217f4"
+  },
+  "2Tim.4.14": {
+   "ref": "2 ทิโมธี 4:14",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 14,
+   "file": "2Tim.4.14.puck.mp3",
+   "d": 7.72,
+   "chars": 91,
+   "h": "sha256:80190add93b8a520"
+  },
+  "2Tim.4.15": {
+   "ref": "2 ทิโมธี 4:15",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 15,
+   "file": "2Tim.4.15.puck.mp3",
+   "d": 4.96,
+   "chars": 59,
+   "h": "sha256:a20d27ae4a76aa3c"
+  },
+  "2Tim.4.16": {
+   "ref": "2 ทิโมธี 4:16",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 16,
+   "file": "2Tim.4.16.puck.mp3",
+   "d": 8.8,
+   "chars": 107,
+   "h": "sha256:e38f68170bb2b44b"
+  },
+  "2Tim.4.17": {
+   "ref": "2 ทิโมธี 4:17",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 17,
+   "file": "2Tim.4.17.puck.mp3",
+   "d": 13.6,
+   "chars": 192,
+   "h": "sha256:0238b094738fba6b"
+  },
+  "2Tim.4.18": {
+   "ref": "2 ทิโมธี 4:18",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 18,
+   "file": "2Tim.4.18.puck.mp3",
+   "d": 13.8,
+   "chars": 172,
+   "h": "sha256:a297a025a7198cc9"
+  },
+  "2Tim.4.19": {
+   "ref": "2 ทิโมธี 4:19",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 19,
+   "file": "2Tim.4.19.puck.mp3",
+   "d": 7.32,
+   "chars": 74,
+   "h": "sha256:695521937c9779be"
+  },
+  "2Tim.4.20": {
+   "ref": "2 ทิโมธี 4:20",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 20,
+   "file": "2Tim.4.20.puck.mp3",
+   "d": 6.88,
+   "chars": 82,
+   "h": "sha256:a7b117f071029c8a"
+  },
+  "2Tim.4.21": {
+   "ref": "2 ทิโมธี 4:21",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 21,
+   "file": "2Tim.4.21.puck.mp3",
+   "d": 9.2,
+   "chars": 115,
+   "h": "sha256:9d69273106cce6a2"
+  },
+  "2Tim.4.22": {
+   "ref": "2 ทิโมธี 4:22",
+   "osis": "2Tim",
+   "c": 4,
+   "v": 22,
+   "file": "2Tim.4.22.puck.mp3",
+   "d": 5.32,
+   "chars": 68,
+   "h": "sha256:b8cfd360ebde1f2a"
+  },
+  "Titus.1.1": {
+   "ref": "ทิตัส 1:1",
+   "osis": "Titus",
+   "c": 1,
+   "v": 1,
+   "file": "Titus.1.1.puck.mp3",
+   "d": 11.6,
+   "chars": 148,
+   "h": "sha256:aaa3e8971c4c0e37"
+  },
+  "Titus.1.2": {
+   "ref": "ทิตัส 1:2",
+   "osis": "Titus",
+   "c": 1,
+   "v": 2,
+   "file": "Titus.1.2.puck.mp3",
+   "d": 5.6,
+   "chars": 90,
+   "h": "sha256:58801c958e272136"
+  },
+  "Titus.1.3": {
+   "ref": "ทิตัส 1:3",
+   "osis": "Titus",
+   "c": 1,
+   "v": 3,
+   "file": "Titus.1.3.puck.mp3",
+   "d": 11.44,
+   "chars": 139,
+   "h": "sha256:0c495c264437483b"
+  },
+  "Titus.1.4": {
+   "ref": "ทิตัส 1:4",
+   "osis": "Titus",
+   "c": 1,
+   "v": 4,
+   "file": "Titus.1.4.puck.mp3",
+   "d": 9.64,
+   "chars": 128,
+   "h": "sha256:48ab47963a673918"
+  },
+  "Titus.1.5": {
+   "ref": "ทิตัส 1:5",
+   "osis": "Titus",
+   "c": 1,
+   "v": 5,
+   "file": "Titus.1.5.puck.mp3",
+   "d": 9.68,
+   "chars": 143,
+   "h": "sha256:beec732332c7d521"
+  },
+  "Titus.1.6": {
+   "ref": "ทิตัส 1:6",
+   "osis": "Titus",
+   "c": 1,
+   "v": 6,
+   "file": "Titus.1.6.puck.mp3",
+   "d": 11.8,
+   "chars": 120,
+   "h": "sha256:1d158b34df3736db"
+  },
+  "Titus.1.7": {
+   "ref": "ทิตัส 1:7",
+   "osis": "Titus",
+   "c": 1,
+   "v": 7,
+   "file": "Titus.1.7.puck.mp3",
+   "d": 12.8,
+   "chars": 136,
+   "h": "sha256:f09e13b59285221c"
+  },
+  "Titus.1.8": {
+   "ref": "ทิตัส 1:8",
+   "osis": "Titus",
+   "c": 1,
+   "v": 8,
+   "file": "Titus.1.8.puck.mp3",
+   "d": 6.52,
+   "chars": 74,
+   "h": "sha256:655cc35d3727dd56"
+  },
+  "Titus.1.9": {
+   "ref": "ทิตัส 1:9",
+   "osis": "Titus",
+   "c": 1,
+   "v": 9,
+   "file": "Titus.1.9.puck.mp3",
+   "d": 10.56,
+   "chars": 130,
+   "h": "sha256:66307ac26f119488"
+  },
+  "Titus.1.10": {
+   "ref": "ทิตัส 1:10",
+   "osis": "Titus",
+   "c": 1,
+   "v": 10,
+   "file": "Titus.1.10.puck.mp3",
+   "d": 8.2,
+   "chars": 94,
+   "h": "sha256:850863edf3275ef9"
+  },
+  "Titus.1.11": {
+   "ref": "ทิตัส 1:11",
+   "osis": "Titus",
+   "c": 1,
+   "v": 11,
+   "file": "Titus.1.11.puck.mp3",
+   "d": 8.56,
+   "chars": 117,
+   "h": "sha256:3a482a1ff706f281"
+  },
+  "Titus.1.12": {
+   "ref": "ทิตัส 1:12",
+   "osis": "Titus",
+   "c": 1,
+   "v": 12,
+   "file": "Titus.1.12.puck.mp3",
+   "d": 9.6,
+   "chars": 112,
+   "h": "sha256:a2249d00e31c4a56"
+  },
+  "Titus.1.13": {
+   "ref": "ทิตัส 1:13",
+   "osis": "Titus",
+   "c": 1,
+   "v": 13,
+   "file": "Titus.1.13.puck.mp3",
+   "d": 7.32,
+   "chars": 86,
+   "h": "sha256:f2cbe00e5340d5b7"
+  },
+  "Titus.1.14": {
+   "ref": "ทิตัส 1:14",
+   "osis": "Titus",
+   "c": 1,
+   "v": 14,
+   "file": "Titus.1.14.puck.mp3",
+   "d": 5.16,
+   "chars": 64,
+   "h": "sha256:1940e680be322236"
+  },
+  "Titus.1.15": {
+   "ref": "ทิตัส 1:15",
+   "osis": "Titus",
+   "c": 1,
+   "v": 15,
+   "file": "Titus.1.15.puck.mp3",
+   "d": 11.48,
+   "chars": 149,
+   "h": "sha256:d0f6ac80bfd252ea"
+  },
+  "Titus.1.16": {
+   "ref": "ทิตัส 1:16",
+   "osis": "Titus",
+   "c": 1,
+   "v": 16,
+   "file": "Titus.1.16.puck.mp3",
+   "d": 9.4,
+   "chars": 107,
+   "h": "sha256:6f0ac8470462893a"
+  },
+  "Titus.2.1": {
+   "ref": "ทิตัส 2:1",
+   "osis": "Titus",
+   "c": 2,
+   "v": 1,
+   "file": "Titus.2.1.puck.mp3",
+   "d": 4.4,
+   "chars": 57,
+   "h": "sha256:df1792e39b08a110"
+  },
+  "Titus.2.2": {
+   "ref": "ทิตัส 2:2",
+   "osis": "Titus",
+   "c": 2,
+   "v": 2,
+   "file": "Titus.2.2.puck.mp3",
+   "d": 8.76,
+   "chars": 99,
+   "h": "sha256:d67a95c43f3cccd0"
+  },
+  "Titus.2.3": {
+   "ref": "ทิตัส 2:3",
+   "osis": "Titus",
+   "c": 2,
+   "v": 3,
+   "file": "Titus.2.3.puck.mp3",
+   "d": 9.32,
+   "chars": 97,
+   "h": "sha256:16cfc50fefe4b8c9"
+  },
+  "Titus.2.4": {
+   "ref": "ทิตัส 2:4",
+   "osis": "Titus",
+   "c": 2,
+   "v": 4,
+   "file": "Titus.2.4.puck.mp3",
+   "d": 4.44,
+   "chars": 44,
+   "h": "sha256:e06173185fb1a584"
+  },
+  "Titus.2.5": {
+   "ref": "ทิตัส 2:5",
+   "osis": "Titus",
+   "c": 2,
+   "v": 5,
+   "file": "Titus.2.5.puck.mp3",
+   "d": 11.0,
+   "chars": 125,
+   "h": "sha256:dc616f545a0f37c5"
+  },
+  "Titus.2.6": {
+   "ref": "ทิตัส 2:6",
+   "osis": "Titus",
+   "c": 2,
+   "v": 6,
+   "file": "Titus.2.6.puck.mp3",
+   "d": 4.6,
+   "chars": 53,
+   "h": "sha256:e8e0a3eaf6b7559c"
+  },
+  "Titus.2.7": {
+   "ref": "ทิตัส 2:7",
+   "osis": "Titus",
+   "c": 2,
+   "v": 7,
+   "file": "Titus.2.7.puck.mp3",
+   "d": 9.24,
+   "chars": 95,
+   "h": "sha256:701d8120b88c6c63"
+  },
+  "Titus.2.8": {
+   "ref": "ทิตัส 2:8",
+   "osis": "Titus",
+   "c": 2,
+   "v": 8,
+   "file": "Titus.2.8.puck.mp3",
+   "d": 8.16,
+   "chars": 105,
+   "h": "sha256:0ba3145faf4c99d0"
+  },
+  "Titus.2.9": {
+   "ref": "ทิตัส 2:9",
+   "osis": "Titus",
+   "c": 2,
+   "v": 9,
+   "file": "Titus.2.9.puck.mp3",
+   "d": 5.24,
+   "chars": 61,
+   "h": "sha256:aee69b12e78960f2"
+  },
+  "Titus.2.10": {
+   "ref": "ทิตัส 2:10",
+   "osis": "Titus",
+   "c": 2,
+   "v": 10,
+   "file": "Titus.2.10.puck.mp3",
+   "d": 11.36,
+   "chars": 142,
+   "h": "sha256:8e130cd5c777d745"
+  },
+  "Titus.2.11": {
+   "ref": "ทิตัส 2:11",
+   "osis": "Titus",
+   "c": 2,
+   "v": 11,
+   "file": "Titus.2.11.puck.mp3",
+   "d": 3.16,
+   "chars": 48,
+   "h": "sha256:99ac434bb9aa6ee7"
+  },
+  "Titus.2.12": {
+   "ref": "ทิตัส 2:12",
+   "osis": "Titus",
+   "c": 2,
+   "v": 12,
+   "file": "Titus.2.12.puck.mp3",
+   "d": 11.8,
+   "chars": 135,
+   "h": "sha256:d9cb1c622e2d5dce"
+  },
+  "Titus.2.13": {
+   "ref": "ทิตัส 2:13",
+   "osis": "Titus",
+   "c": 2,
+   "v": 13,
+   "file": "Titus.2.13.puck.mp3",
+   "d": 10.88,
+   "chars": 125,
+   "h": "sha256:5c955107baf64114"
+  },
+  "Titus.2.14": {
+   "ref": "ทิตัส 2:14",
+   "osis": "Titus",
+   "c": 2,
+   "v": 14,
+   "file": "Titus.2.14.puck.mp3",
+   "d": 10.92,
+   "chars": 129,
+   "h": "sha256:2ae8480d1fc5d649"
+  },
+  "Titus.2.15": {
+   "ref": "ทิตัส 2:15",
+   "osis": "Titus",
+   "c": 2,
+   "v": 15,
+   "file": "Titus.2.15.puck.mp3",
+   "d": 8.12,
+   "chars": 96,
+   "h": "sha256:1f28c116cd0f9904"
+  },
+  "Titus.3.1": {
+   "ref": "ทิตัส 3:1",
+   "osis": "Titus",
+   "c": 3,
+   "v": 1,
+   "file": "Titus.3.1.puck.mp3",
+   "d": 9.2,
+   "chars": 107,
+   "h": "sha256:37e8a720b3d804d4"
+  },
+  "Titus.3.2": {
+   "ref": "ทิตัส 3:2",
+   "osis": "Titus",
+   "c": 3,
+   "v": 2,
+   "file": "Titus.3.2.puck.mp3",
+   "d": 6.44,
+   "chars": 73,
+   "h": "sha256:451d3a228c2097c6"
+  },
+  "Titus.3.3": {
+   "ref": "ทิตัส 3:3",
+   "osis": "Titus",
+   "c": 3,
+   "v": 3,
+   "file": "Titus.3.3.puck.mp3",
+   "d": 10.0,
+   "chars": 138,
+   "h": "sha256:1db522feb8d9e9b2"
+  },
+  "Titus.3.4": {
+   "ref": "ทิตัส 3:4",
+   "osis": "Titus",
+   "c": 3,
+   "v": 4,
+   "file": "Titus.3.4.puck.mp3",
+   "d": 5.4,
+   "chars": 67,
+   "h": "sha256:3b7aaa1a07c59db2"
+  },
+  "Titus.3.5": {
+   "ref": "ทิตัส 3:5",
+   "osis": "Titus",
+   "c": 3,
+   "v": 5,
+   "file": "Titus.3.5.puck.mp3",
+   "d": 13.92,
+   "chars": 172,
+   "h": "sha256:2cd0868fc52fa5af"
+  },
+  "Titus.3.6": {
+   "ref": "ทิตัส 3:6",
+   "osis": "Titus",
+   "c": 3,
+   "v": 6,
+   "file": "Titus.3.6.puck.mp3",
+   "d": 7.72,
+   "chars": 93,
+   "h": "sha256:76a23178d2542c8b"
+  },
+  "Titus.3.7": {
+   "ref": "ทิตัส 3:7",
+   "osis": "Titus",
+   "c": 3,
+   "v": 7,
+   "file": "Titus.3.7.puck.mp3",
+   "d": 7.88,
+   "chars": 111,
+   "h": "sha256:3cc02b338679e55d"
+  },
+  "Titus.3.8": {
+   "ref": "ทิตัส 3:8",
+   "osis": "Titus",
+   "c": 3,
+   "v": 8,
+   "file": "Titus.3.8.puck.mp3",
+   "d": 11.76,
+   "chars": 161,
+   "h": "sha256:de10ec9ffe9bd7b1"
+  },
+  "Titus.3.9": {
+   "ref": "ทิตัส 3:9",
+   "osis": "Titus",
+   "c": 3,
+   "v": 9,
+   "file": "Titus.3.9.puck.mp3",
+   "d": 9.84,
+   "chars": 139,
+   "h": "sha256:f3704eb56db77376"
+  },
+  "Titus.3.10": {
+   "ref": "ทิตัส 3:10",
+   "osis": "Titus",
+   "c": 3,
+   "v": 10,
+   "file": "Titus.3.10.puck.mp3",
+   "d": 7.32,
+   "chars": 99,
+   "h": "sha256:8e0eac3478123f98"
+  },
+  "Titus.3.11": {
+   "ref": "ทิตัส 3:11",
+   "osis": "Titus",
+   "c": 3,
+   "v": 11,
+   "file": "Titus.3.11.puck.mp3",
+   "d": 7.56,
+   "chars": 68,
+   "h": "sha256:960ced8430fba29e"
+  },
+  "Titus.3.12": {
+   "ref": "ทิตัส 3:12",
+   "osis": "Titus",
+   "c": 3,
+   "v": 12,
+   "file": "Titus.3.12.puck.mp3",
+   "d": 13.72,
+   "chars": 150,
+   "h": "sha256:7b99c13f3e8f90b4"
+  },
+  "Titus.3.13": {
+   "ref": "ทิตัส 3:13",
+   "osis": "Titus",
+   "c": 3,
+   "v": 13,
+   "file": "Titus.3.13.puck.mp3",
+   "d": 8.56,
+   "chars": 116,
+   "h": "sha256:51dfb26f7e501e5f"
+  },
+  "Titus.3.14": {
+   "ref": "ทิตัส 3:14",
+   "osis": "Titus",
+   "c": 3,
+   "v": 14,
+   "file": "Titus.3.14.puck.mp3",
+   "d": 9.16,
+   "chars": 123,
+   "h": "sha256:7336aa5d7e941cad"
+  },
+  "Titus.3.15": {
+   "ref": "ทิตัส 3:15",
+   "osis": "Titus",
+   "c": 3,
+   "v": 15,
+   "file": "Titus.3.15.puck.mp3",
+   "d": 10.16,
+   "chars": 125,
+   "h": "sha256:604cab90d074b898"
+  },
+  "Phlm.1.1": {
+   "ref": "ฟีเลโมน 1:1",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 1,
+   "file": "Phlm.1.1.puck.mp3",
+   "d": 8.68,
+   "chars": 108,
+   "h": "sha256:8a3951629e5f452e"
+  },
+  "Phlm.1.2": {
+   "ref": "ฟีเลโมน 1:2",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 2,
+   "file": "Phlm.1.2.puck.mp3",
+   "d": 7.08,
+   "chars": 87,
+   "h": "sha256:12267bcb5f5dbe17"
+  },
+  "Phlm.1.3": {
+   "ref": "ฟีเลโมน 1:3",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 3,
+   "file": "Phlm.1.3.puck.mp3",
+   "d": 6.88,
+   "chars": 88,
+   "h": "sha256:eb3049bb29abbbf1"
+  },
+  "Phlm.1.4": {
+   "ref": "ฟีเลโมน 1:4",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 4,
+   "file": "Phlm.1.4.puck.mp3",
+   "d": 4.2,
+   "chars": 53,
+   "h": "sha256:9cef2437c1e9e79b"
+  },
+  "Phlm.1.5": {
+   "ref": "ฟีเลโมน 1:5",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 5,
+   "file": "Phlm.1.5.puck.mp3",
+   "d": 8.48,
+   "chars": 105,
+   "h": "sha256:a8f0fb884512454a"
+  },
+  "Phlm.1.6": {
+   "ref": "ฟีเลโมน 1:6",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 6,
+   "file": "Phlm.1.6.puck.mp3",
+   "d": 8.68,
+   "chars": 117,
+   "h": "sha256:adecd0f665751c92"
+  },
+  "Phlm.1.7": {
+   "ref": "ฟีเลโมน 1:7",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 7,
+   "file": "Phlm.1.7.puck.mp3",
+   "d": 8.76,
+   "chars": 95,
+   "h": "sha256:2fd41d1a1e0675e7"
+  },
+  "Phlm.1.8": {
+   "ref": "ฟีเลโมน 1:8",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 8,
+   "file": "Phlm.1.8.puck.mp3",
+   "d": 5.32,
+   "chars": 69,
+   "h": "sha256:2f404212f0f0c7a6"
+  },
+  "Phlm.1.9": {
+   "ref": "ฟีเลโมน 1:9",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 9,
+   "file": "Phlm.1.9.puck.mp3",
+   "d": 11.6,
+   "chars": 141,
+   "h": "sha256:b2fabe21dd831453"
+  },
+  "Phlm.1.10": {
+   "ref": "ฟีเลโมน 1:10",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 10,
+   "file": "Phlm.1.10.puck.mp3",
+   "d": 7.96,
+   "chars": 92,
+   "h": "sha256:56cd83c3662fdecf"
+  },
+  "Phlm.1.11": {
+   "ref": "ฟีเลโมน 1:11",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 11,
+   "file": "Phlm.1.11.puck.mp3",
+   "d": 5.96,
+   "chars": 84,
+   "h": "sha256:27a1b46c1eb67292"
+  },
+  "Phlm.1.12": {
+   "ref": "ฟีเลโมน 1:12",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 12,
+   "file": "Phlm.1.12.puck.mp3",
+   "d": 3.92,
+   "chars": 46,
+   "h": "sha256:ef34ac490b553fd7"
+  },
+  "Phlm.1.13": {
+   "ref": "ฟีเลโมน 1:13",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 13,
+   "file": "Phlm.1.13.puck.mp3",
+   "d": 7.96,
+   "chars": 101,
+   "h": "sha256:fa63c218b7d4f47b"
+  },
+  "Phlm.1.14": {
+   "ref": "ฟีเลโมน 1:14",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 14,
+   "file": "Phlm.1.14.puck.mp3",
+   "d": 9.28,
+   "chars": 117,
+   "h": "sha256:0386692d24894035"
+  },
+  "Phlm.1.15": {
+   "ref": "ฟีเลโมน 1:15",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 15,
+   "file": "Phlm.1.15.puck.mp3",
+   "d": 5.92,
+   "chars": 64,
+   "h": "sha256:0e202e070f72a85c"
+  },
+  "Phlm.1.16": {
+   "ref": "ฟีเลโมน 1:16",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 16,
+   "file": "Phlm.1.16.puck.mp3",
+   "d": 12.2,
+   "chars": 153,
+   "h": "sha256:4d0236549b21c05c"
+  },
+  "Phlm.1.17": {
+   "ref": "ฟีเลโมน 1:17",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 17,
+   "file": "Phlm.1.17.puck.mp3",
+   "d": 7.28,
+   "chars": 86,
+   "h": "sha256:9cb5fa4773844454"
+  },
+  "Phlm.1.18": {
+   "ref": "ฟีเลโมน 1:18",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 18,
+   "file": "Phlm.1.18.puck.mp3",
+   "d": 4.96,
+   "chars": 56,
+   "h": "sha256:c35468c05adca5cb"
+  },
+  "Phlm.1.19": {
+   "ref": "ฟีเลโมน 1:19",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 19,
+   "file": "Phlm.1.19.puck.mp3",
+   "d": 9.64,
+   "chars": 113,
+   "h": "sha256:0630ce17de7a5ff1"
+  },
+  "Phlm.1.20": {
+   "ref": "ฟีเลโมน 1:20",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 20,
+   "file": "Phlm.1.20.puck.mp3",
+   "d": 8.72,
+   "chars": 108,
+   "h": "sha256:94c73f13e74b8183"
+  },
+  "Phlm.1.21": {
+   "ref": "ฟีเลโมน 1:21",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 21,
+   "file": "Phlm.1.21.puck.mp3",
+   "d": 6.8,
+   "chars": 84,
+   "h": "sha256:88a148c56efd0ba4"
+  },
+  "Phlm.1.22": {
+   "ref": "ฟีเลโมน 1:22",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 22,
+   "file": "Phlm.1.22.puck.mp3",
+   "d": 8.24,
+   "chars": 105,
+   "h": "sha256:87f5f0a8bf2ee832"
+  },
+  "Phlm.1.23": {
+   "ref": "ฟีเลโมน 1:23",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 23,
+   "file": "Phlm.1.23.puck.mp3",
+   "d": 6.08,
+   "chars": 70,
+   "h": "sha256:4af2be652978acc3"
+  },
+  "Phlm.1.24": {
+   "ref": "ฟีเลโมน 1:24",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 24,
+   "file": "Phlm.1.24.puck.mp3",
+   "d": 7.32,
+   "chars": 78,
+   "h": "sha256:5b649c2f2c86a5f3"
+  },
+  "Phlm.1.25": {
+   "ref": "ฟีเลโมน 1:25",
+   "osis": "Phlm",
+   "c": 1,
+   "v": 25,
+   "file": "Phlm.1.25.puck.mp3",
+   "d": 6.2,
+   "chars": 68,
+   "h": "sha256:64544e27a782cdd2"
+  },
+  "Heb.1.1": {
+   "ref": "ฮีบรู 1:1",
+   "osis": "Heb",
+   "c": 1,
+   "v": 1,
+   "file": "Heb.1.1.puck.mp3",
+   "d": 7.32,
+   "chars": 71,
+   "h": "sha256:29e946d5e5297376"
+  },
+  "Heb.1.2": {
+   "ref": "ฮีบรู 1:2",
+   "osis": "Heb",
+   "c": 1,
+   "v": 2,
+   "file": "Heb.1.2.puck.mp3",
+   "d": 11.48,
+   "chars": 140,
+   "h": "sha256:86e07a7873ec87e7"
+  },
+  "Heb.1.3": {
+   "ref": "ฮีบรู 1:3",
+   "osis": "Heb",
+   "c": 1,
+   "v": 3,
+   "file": "Heb.1.3.puck.mp3",
+   "d": 16.48,
+   "chars": 211,
+   "h": "sha256:b29d553a24cef2d0"
+  },
+  "Heb.1.4": {
+   "ref": "ฮีบรู 1:4",
+   "osis": "Heb",
+   "c": 1,
+   "v": 4,
+   "file": "Heb.1.4.puck.mp3",
+   "d": 6.8,
+   "chars": 92,
+   "h": "sha256:8d5c984293ed5337"
+  },
+  "Heb.1.5": {
+   "ref": "ฮีบรู 1:5",
+   "osis": "Heb",
+   "c": 1,
+   "v": 5,
+   "file": "Heb.1.5.puck.mp3",
+   "d": 11.32,
+   "chars": 151,
+   "h": "sha256:d842fa3dddf42414"
+  },
+  "Heb.1.6": {
+   "ref": "ฮีบรู 1:6",
+   "osis": "Heb",
+   "c": 1,
+   "v": 6,
+   "file": "Heb.1.6.puck.mp3",
+   "d": 7.72,
+   "chars": 103,
+   "h": "sha256:d90201ef1f13e1e8"
+  },
+  "Heb.1.7": {
+   "ref": "ฮีบรู 1:7",
+   "osis": "Heb",
+   "c": 1,
+   "v": 7,
+   "file": "Heb.1.7.puck.mp3",
+   "d": 8.36,
+   "chars": 116,
+   "h": "sha256:640cfa7ee5e5957f"
+  },
+  "Heb.1.8": {
+   "ref": "ฮีบรู 1:8",
+   "osis": "Heb",
+   "c": 1,
+   "v": 8,
+   "file": "Heb.1.8.puck.mp3",
+   "d": 10.76,
+   "chars": 136,
+   "h": "sha256:18d18f6c87379588"
+  },
+  "Heb.1.9": {
+   "ref": "ฮีบรู 1:9",
+   "osis": "Heb",
+   "c": 1,
+   "v": 9,
+   "file": "Heb.1.9.puck.mp3",
+   "d": 12.08,
+   "chars": 153,
+   "h": "sha256:e06a17640ed10c86"
+  },
+  "Heb.1.10": {
+   "ref": "ฮีบรู 1:10",
+   "osis": "Heb",
+   "c": 1,
+   "v": 10,
+   "file": "Heb.1.10.puck.mp3",
+   "d": 9.0,
+   "chars": 111,
+   "h": "sha256:b2eb4b241350ea46"
+  },
+  "Heb.1.11": {
+   "ref": "ฮีบรู 1:11",
+   "osis": "Heb",
+   "c": 1,
+   "v": 11,
+   "file": "Heb.1.11.puck.mp3",
+   "d": 6.48,
+   "chars": 79,
+   "h": "sha256:8873a0f800b41bc5"
+  },
+  "Heb.1.12": {
+   "ref": "ฮีบรู 1:12",
+   "osis": "Heb",
+   "c": 1,
+   "v": 12,
+   "file": "Heb.1.12.puck.mp3",
+   "d": 9.4,
+   "chars": 139,
+   "h": "sha256:7430d989fd0beb16"
+  },
+  "Heb.1.13": {
+   "ref": "ฮีบรู 1:13",
+   "osis": "Heb",
+   "c": 1,
+   "v": 13,
+   "file": "Heb.1.13.puck.mp3",
+   "d": 9.6,
+   "chars": 114,
+   "h": "sha256:d86602e394b665d8"
+  },
+  "Heb.1.14": {
+   "ref": "ฮีบรู 1:14",
+   "osis": "Heb",
+   "c": 1,
+   "v": 14,
+   "file": "Heb.1.14.puck.mp3",
+   "d": 8.68,
+   "chars": 98,
+   "h": "sha256:c964d01d5753a630"
+  },
+  "Heb.2.1": {
+   "ref": "ฮีบรู 2:1",
+   "osis": "Heb",
+   "c": 2,
+   "v": 1,
+   "file": "Heb.2.1.puck.mp3",
+   "d": 5.48,
+   "chars": 74,
+   "h": "sha256:a1ab6efb910663ac"
+  },
+  "Heb.2.2": {
+   "ref": "ฮีบรู 2:2",
+   "osis": "Heb",
+   "c": 2,
+   "v": 2,
+   "file": "Heb.2.2.puck.mp3",
+   "d": 9.24,
+   "chars": 113,
+   "h": "sha256:0798c5c520d70cce"
+  },
+  "Heb.2.3": {
+   "ref": "ฮีบรู 2:3",
+   "osis": "Heb",
+   "c": 2,
+   "v": 3,
+   "file": "Heb.2.3.puck.mp3",
+   "d": 11.88,
+   "chars": 144,
+   "h": "sha256:6b62585aae00b663"
+  },
+  "Heb.2.4": {
+   "ref": "ฮีบรู 2:4",
+   "osis": "Heb",
+   "c": 2,
+   "v": 4,
+   "file": "Heb.2.4.puck.mp3",
+   "d": 9.16,
+   "chars": 125,
+   "h": "sha256:0013fa7f5a24f8a6"
+  },
+  "Heb.2.5": {
+   "ref": "ฮีบรู 2:5",
+   "osis": "Heb",
+   "c": 2,
+   "v": 5,
+   "file": "Heb.2.5.puck.mp3",
+   "d": 4.48,
+   "chars": 61,
+   "h": "sha256:ffc0b9561d7a2251"
+  },
+  "Heb.2.6": {
+   "ref": "ฮีบรู 2:6",
+   "osis": "Heb",
+   "c": 2,
+   "v": 6,
+   "file": "Heb.2.6.puck.mp3",
+   "d": 9.6,
+   "chars": 116,
+   "h": "sha256:e45c8d85b205a4af"
+  },
+  "Heb.2.7": {
+   "ref": "ฮีบรู 2:7",
+   "osis": "Heb",
+   "c": 2,
+   "v": 7,
+   "file": "Heb.2.7.puck.mp3",
+   "d": 7.64,
+   "chars": 98,
+   "h": "sha256:f664ab1c30eebf55"
+  },
+  "Heb.2.8": {
+   "ref": "ฮีบรู 2:8",
+   "osis": "Heb",
+   "c": 2,
+   "v": 8,
+   "file": "Heb.2.8.puck.mp3",
+   "d": 12.8,
+   "chars": 170,
+   "h": "sha256:39a932905ac276d2"
+  },
+  "Heb.2.9": {
+   "ref": "ฮีบรู 2:9",
+   "osis": "Heb",
+   "c": 2,
+   "v": 9,
+   "file": "Heb.2.9.puck.mp3",
+   "d": 16.32,
+   "chars": 205,
+   "h": "sha256:c094641fe9b8d0a5"
+  },
+  "Heb.2.10": {
+   "ref": "ฮีบรู 2:10",
+   "osis": "Heb",
+   "c": 2,
+   "v": 10,
+   "file": "Heb.2.10.puck.mp3",
+   "d": 15.24,
+   "chars": 191,
+   "h": "sha256:448183e8208b5bda"
+  },
+  "Heb.2.11": {
+   "ref": "ฮีบรู 2:11",
+   "osis": "Heb",
+   "c": 2,
+   "v": 11,
+   "file": "Heb.2.11.puck.mp3",
+   "d": 10.92,
+   "chars": 147,
+   "h": "sha256:9d04667f6d8e588e"
+  },
+  "Heb.2.12": {
+   "ref": "ฮีบรู 2:12",
+   "osis": "Heb",
+   "c": 2,
+   "v": 12,
+   "file": "Heb.2.12.puck.mp3",
+   "d": 7.84,
+   "chars": 95,
+   "h": "sha256:cae284f88e0d5a9c"
+  },
+  "Heb.2.13": {
+   "ref": "ฮีบรู 2:13",
+   "osis": "Heb",
+   "c": 2,
+   "v": 13,
+   "file": "Heb.2.13.puck.mp3",
+   "d": 10.2,
+   "chars": 119,
+   "h": "sha256:674d7d04cbfe9fe7"
+  },
+  "Heb.2.14": {
+   "ref": "ฮีบรู 2:14",
+   "osis": "Heb",
+   "c": 2,
+   "v": 14,
+   "file": "Heb.2.14.puck.mp3",
+   "d": 11.64,
+   "chars": 161,
+   "h": "sha256:e71abaef57bb01d6"
+  },
+  "Heb.2.15": {
+   "ref": "ฮีบรู 2:15",
+   "osis": "Heb",
+   "c": 2,
+   "v": 15,
+   "file": "Heb.2.15.puck.mp3",
+   "d": 4.48,
+   "chars": 58,
+   "h": "sha256:27060ccfe056304b"
+  },
+  "Heb.2.16": {
+   "ref": "ฮีบรู 2:16",
+   "osis": "Heb",
+   "c": 2,
+   "v": 16,
+   "file": "Heb.2.16.puck.mp3",
+   "d": 5.32,
+   "chars": 66,
+   "h": "sha256:50696ab2cb106efc"
+  },
+  "Heb.2.17": {
+   "ref": "ฮีบรู 2:17",
+   "osis": "Heb",
+   "c": 2,
+   "v": 17,
+   "file": "Heb.2.17.puck.mp3",
+   "d": 12.4,
+   "chars": 165,
+   "h": "sha256:2044f1fccbfae501"
+  },
+  "Heb.2.18": {
+   "ref": "ฮีบรู 2:18",
+   "osis": "Heb",
+   "c": 2,
+   "v": 18,
+   "file": "Heb.2.18.puck.mp3",
+   "d": 6.4,
+   "chars": 72,
+   "h": "sha256:7ee9cb78cf78f31a"
+  },
+  "Heb.3.1": {
+   "ref": "ฮีบรู 3:1",
+   "osis": "Heb",
+   "c": 3,
+   "v": 1,
+   "file": "Heb.3.1.puck.mp3",
+   "d": 11.88,
+   "chars": 144,
+   "h": "sha256:d4406fcbd3e06ead"
+  },
+  "Heb.3.2": {
+   "ref": "ฮีบรู 3:2",
+   "osis": "Heb",
+   "c": 3,
+   "v": 2,
+   "file": "Heb.3.2.puck.mp3",
+   "d": 7.24,
+   "chars": 96,
+   "h": "sha256:3fe86f0fd689ceb6"
+  },
+  "Heb.3.3": {
+   "ref": "ฮีบรู 3:3",
+   "osis": "Heb",
+   "c": 3,
+   "v": 3,
+   "file": "Heb.3.3.puck.mp3",
+   "d": 8.16,
+   "chars": 99,
+   "h": "sha256:d5666cbbc7302b52"
+  },
+  "Heb.3.4": {
+   "ref": "ฮีบรู 3:4",
+   "osis": "Heb",
+   "c": 3,
+   "v": 4,
+   "file": "Heb.3.4.puck.mp3",
+   "d": 4.16,
+   "chars": 59,
+   "h": "sha256:77b8f49d1ad26754"
+  },
+  "Heb.3.5": {
+   "ref": "ฮีบรู 3:5",
+   "osis": "Heb",
+   "c": 3,
+   "v": 5,
+   "file": "Heb.3.5.puck.mp3",
+   "d": 7.2,
+   "chars": 89,
+   "h": "sha256:c4a47a8d3c82bf9d"
+  },
+  "Heb.3.6": {
+   "ref": "ฮีบรู 3:6",
+   "osis": "Heb",
+   "c": 3,
+   "v": 6,
+   "file": "Heb.3.6.puck.mp3",
+   "d": 11.28,
+   "chars": 147,
+   "h": "sha256:d7882be96b581255"
+  },
+  "Heb.3.7": {
+   "ref": "ฮีบรู 3:7",
+   "osis": "Heb",
+   "c": 3,
+   "v": 7,
+   "file": "Heb.3.7.puck.mp3",
+   "d": 6.4,
+   "chars": 75,
+   "h": "sha256:3f43db9f98c22773"
+  },
+  "Heb.3.8": {
+   "ref": "ฮีบรู 3:8",
+   "osis": "Heb",
+   "c": 3,
+   "v": 8,
+   "file": "Heb.3.8.puck.mp3",
+   "d": 7.0,
+   "chars": 88,
+   "h": "sha256:e10170cc4cfe4a54"
+  },
+  "Heb.3.9": {
+   "ref": "ฮีบรู 3:9",
+   "osis": "Heb",
+   "c": 3,
+   "v": 9,
+   "file": "Heb.3.9.puck.mp3",
+   "d": 6.8,
+   "chars": 80,
+   "h": "sha256:a116069dc6c30a4c"
+  },
+  "Heb.3.10": {
+   "ref": "ฮีบรู 3:10",
+   "osis": "Heb",
+   "c": 3,
+   "v": 10,
+   "file": "Heb.3.10.puck.mp3",
+   "d": 9.48,
+   "chars": 105,
+   "h": "sha256:fa60109e1d26ecf0"
+  },
+  "Heb.3.11": {
+   "ref": "ฮีบรู 3:11",
+   "osis": "Heb",
+   "c": 3,
+   "v": 11,
+   "file": "Heb.3.11.puck.mp3",
+   "d": 7.4,
+   "chars": 79,
+   "h": "sha256:2a55d8062f982e22"
+  },
+  "Heb.3.12": {
+   "ref": "ฮีบรู 3:12",
+   "osis": "Heb",
+   "c": 3,
+   "v": 12,
+   "file": "Heb.3.12.puck.mp3",
+   "d": 8.76,
+   "chars": 95,
+   "h": "sha256:df3bcda444cda438"
+  },
+  "Heb.3.13": {
+   "ref": "ฮีบรู 3:13",
+   "osis": "Heb",
+   "c": 3,
+   "v": 13,
+   "file": "Heb.3.13.puck.mp3",
+   "d": 8.88,
+   "chars": 104,
+   "h": "sha256:299804c3d41fa1e5"
+  },
+  "Heb.3.14": {
+   "ref": "ฮีบรู 3:14",
+   "osis": "Heb",
+   "c": 3,
+   "v": 14,
+   "file": "Heb.3.14.puck.mp3",
+   "d": 7.08,
+   "chars": 91,
+   "h": "sha256:f64143c7a5a39e75"
+  },
+  "Heb.3.15": {
+   "ref": "ฮีบรู 3:15",
+   "osis": "Heb",
+   "c": 3,
+   "v": 15,
+   "file": "Heb.3.15.puck.mp3",
+   "d": 8.76,
+   "chars": 119,
+   "h": "sha256:683d8b6daf616023"
+  },
+  "Heb.3.16": {
+   "ref": "ฮีบรู 3:16",
+   "osis": "Heb",
+   "c": 3,
+   "v": 16,
+   "file": "Heb.3.16.puck.mp3",
+   "d": 6.28,
+   "chars": 71,
+   "h": "sha256:475be8bbb632fcec"
+  },
+  "Heb.3.17": {
+   "ref": "ฮีบรู 3:17",
+   "osis": "Heb",
+   "c": 3,
+   "v": 17,
+   "file": "Heb.3.17.puck.mp3",
+   "d": 8.8,
+   "chars": 91,
+   "h": "sha256:d3f8927e760cd667"
+  },
+  "Heb.3.18": {
+   "ref": "ฮีบรู 3:18",
+   "osis": "Heb",
+   "c": 3,
+   "v": 18,
+   "file": "Heb.3.18.puck.mp3",
+   "d": 7.56,
+   "chars": 91,
+   "h": "sha256:09c36dd432f0ac9c"
+  },
+  "Heb.3.19": {
+   "ref": "ฮีบรู 3:19",
+   "osis": "Heb",
+   "c": 3,
+   "v": 19,
+   "file": "Heb.3.19.puck.mp3",
+   "d": 4.8,
+   "chars": 53,
+   "h": "sha256:23ae4692fe7b3130"
+  },
+  "Heb.4.1": {
+   "ref": "ฮีบรู 4:1",
+   "osis": "Heb",
+   "c": 4,
+   "v": 1,
+   "file": "Heb.4.1.puck.mp3",
+   "d": 8.56,
+   "chars": 96,
+   "h": "sha256:f90e6dfdaf8ace4e"
+  },
+  "Heb.4.2": {
+   "ref": "ฮีบรู 4:2",
+   "osis": "Heb",
+   "c": 4,
+   "v": 2,
+   "file": "Heb.4.2.puck.mp3",
+   "d": 10.16,
+   "chars": 143,
+   "h": "sha256:9a8683013df5dc20"
+  },
+  "Heb.4.3": {
+   "ref": "ฮีบรู 4:3",
+   "osis": "Heb",
+   "c": 4,
+   "v": 3,
+   "file": "Heb.4.3.puck.mp3",
+   "d": 14.84,
+   "chars": 187,
+   "h": "sha256:5a0b936f3b10ead7"
+  },
+  "Heb.4.4": {
+   "ref": "ฮีบรู 4:4",
+   "osis": "Heb",
+   "c": 4,
+   "v": 4,
+   "file": "Heb.4.4.puck.mp3",
+   "d": 7.6,
+   "chars": 102,
+   "h": "sha256:2680464ed93a021a"
+  },
+  "Heb.4.5": {
+   "ref": "ฮีบรู 4:5",
+   "osis": "Heb",
+   "c": 4,
+   "v": 5,
+   "file": "Heb.4.5.puck.mp3",
+   "d": 6.16,
+   "chars": 77,
+   "h": "sha256:1b716f29f6793d04"
+  },
+  "Heb.4.6": {
+   "ref": "ฮีบรู 4:6",
+   "osis": "Heb",
+   "c": 4,
+   "v": 6,
+   "file": "Heb.4.6.puck.mp3",
+   "d": 9.2,
+   "chars": 107,
+   "h": "sha256:ce57e96adb1d6f05"
+  },
+  "Heb.4.7": {
+   "ref": "ฮีบรู 4:7",
+   "osis": "Heb",
+   "c": 4,
+   "v": 7,
+   "file": "Heb.4.7.puck.mp3",
+   "d": 13.96,
+   "chars": 164,
+   "h": "sha256:e43ae4cf87a15df4"
+  },
+  "Heb.4.8": {
+   "ref": "ฮีบรู 4:8",
+   "osis": "Heb",
+   "c": 4,
+   "v": 8,
+   "file": "Heb.4.8.puck.mp3",
+   "d": 6.4,
+   "chars": 81,
+   "h": "sha256:622f5bbc3f49aa3f"
+  },
+  "Heb.4.9": {
+   "ref": "ฮีบรู 4:9",
+   "osis": "Heb",
+   "c": 4,
+   "v": 9,
+   "file": "Heb.4.9.puck.mp3",
+   "d": 3.8,
+   "chars": 45,
+   "h": "sha256:a558a70a0c25534e"
+  },
+  "Heb.4.10": {
+   "ref": "ฮีบรู 4:10",
+   "osis": "Heb",
+   "c": 4,
+   "v": 10,
+   "file": "Heb.4.10.puck.mp3",
+   "d": 7.4,
+   "chars": 97,
+   "h": "sha256:73f8e5c34426edb5"
+  },
+  "Heb.4.11": {
+   "ref": "ฮีบรู 4:11",
+   "osis": "Heb",
+   "c": 4,
+   "v": 11,
+   "file": "Heb.4.11.puck.mp3",
+   "d": 8.8,
+   "chars": 107,
+   "h": "sha256:dcac8caad0b7a3a1"
+  },
+  "Heb.4.12": {
+   "ref": "ฮีบรู 4:12",
+   "osis": "Heb",
+   "c": 4,
+   "v": 12,
+   "file": "Heb.4.12.puck.mp3",
+   "d": 13.68,
+   "chars": 153,
+   "h": "sha256:5f0baa2dad8310e1"
+  },
+  "Heb.4.13": {
+   "ref": "ฮีบรู 4:13",
+   "osis": "Heb",
+   "c": 4,
+   "v": 13,
+   "file": "Heb.4.13.puck.mp3",
+   "d": 9.88,
+   "chars": 125,
+   "h": "sha256:43f20504611f6554"
+  },
+  "Heb.4.14": {
+   "ref": "ฮีบรู 4:14",
+   "osis": "Heb",
+   "c": 4,
+   "v": 14,
+   "file": "Heb.4.14.puck.mp3",
+   "d": 9.64,
+   "chars": 130,
+   "h": "sha256:0b986d5a65e29872"
+  },
+  "Heb.4.15": {
+   "ref": "ฮีบรู 4:15",
+   "osis": "Heb",
+   "c": 4,
+   "v": 15,
+   "file": "Heb.4.15.puck.mp3",
+   "d": 9.48,
+   "chars": 124,
+   "h": "sha256:02185198fdc3d692"
+  },
+  "Heb.4.16": {
+   "ref": "ฮีบรู 4:16",
+   "osis": "Heb",
+   "c": 4,
+   "v": 16,
+   "file": "Heb.4.16.puck.mp3",
+   "d": 10.8,
+   "chars": 121,
+   "h": "sha256:01e102729a896ac8"
+  },
+  "Heb.5.1": {
+   "ref": "ฮีบรู 5:1",
+   "osis": "Heb",
+   "c": 5,
+   "v": 1,
+   "file": "Heb.5.1.puck.mp3",
+   "d": 11.84,
+   "chars": 138,
+   "h": "sha256:5c32158c7e905081"
+  },
+  "Heb.5.2": {
+   "ref": "ฮีบรู 5:2",
+   "osis": "Heb",
+   "c": 5,
+   "v": 2,
+   "file": "Heb.5.2.puck.mp3",
+   "d": 7.4,
+   "chars": 81,
+   "h": "sha256:9cd26c2f1d88bc87"
+  },
+  "Heb.5.3": {
+   "ref": "ฮีบรู 5:3",
+   "osis": "Heb",
+   "c": 5,
+   "v": 3,
+   "file": "Heb.5.3.puck.mp3",
+   "d": 6.08,
+   "chars": 75,
+   "h": "sha256:ee4347c3786d4bf7"
+  },
+  "Heb.5.4": {
+   "ref": "ฮีบรู 5:4",
+   "osis": "Heb",
+   "c": 5,
+   "v": 4,
+   "file": "Heb.5.4.puck.mp3",
+   "d": 6.28,
+   "chars": 88,
+   "h": "sha256:57ae30c7bb237033"
+  },
+  "Heb.5.5": {
+   "ref": "ฮีบรู 5:5",
+   "osis": "Heb",
+   "c": 5,
+   "v": 5,
+   "file": "Heb.5.5.puck.mp3",
+   "d": 11.36,
+   "chars": 154,
+   "h": "sha256:56bf28523672ad28"
+  },
+  "Heb.5.6": {
+   "ref": "ฮีบรู 5:6",
+   "osis": "Heb",
+   "c": 5,
+   "v": 6,
+   "file": "Heb.5.6.puck.mp3",
+   "d": 6.28,
+   "chars": 77,
+   "h": "sha256:455c412521d950b3"
+  },
+  "Heb.5.7": {
+   "ref": "ฮีบรู 5:7",
+   "osis": "Heb",
+   "c": 5,
+   "v": 7,
+   "file": "Heb.5.7.puck.mp3",
+   "d": 13.4,
+   "chars": 163,
+   "h": "sha256:fb9dda76c04b5ff8"
+  },
+  "Heb.5.8": {
+   "ref": "ฮีบรู 5:8",
+   "osis": "Heb",
+   "c": 5,
+   "v": 8,
+   "file": "Heb.5.8.puck.mp3",
+   "d": 4.44,
+   "chars": 65,
+   "h": "sha256:5d9b81f306abd88e"
+  },
+  "Heb.5.9": {
+   "ref": "ฮีบรู 5:9",
+   "osis": "Heb",
+   "c": 5,
+   "v": 9,
+   "file": "Heb.5.9.puck.mp3",
+   "d": 7.0,
+   "chars": 111,
+   "h": "sha256:06f6b477b420804d"
+  },
+  "Heb.5.10": {
+   "ref": "ฮีบรู 5:10",
+   "osis": "Heb",
+   "c": 5,
+   "v": 10,
+   "file": "Heb.5.10.puck.mp3",
+   "d": 4.44,
+   "chars": 61,
+   "h": "sha256:83c09098b92001f1"
+  },
+  "Heb.5.11": {
+   "ref": "ฮีบรู 5:11",
+   "osis": "Heb",
+   "c": 5,
+   "v": 11,
+   "file": "Heb.5.11.puck.mp3",
+   "d": 6.64,
+   "chars": 90,
+   "h": "sha256:91c7fcbbaf6ff2b2"
+  },
+  "Heb.5.12": {
+   "ref": "ฮีบรู 5:12",
+   "osis": "Heb",
+   "c": 5,
+   "v": 12,
+   "file": "Heb.5.12.puck.mp3",
+   "d": 10.88,
+   "chars": 134,
+   "h": "sha256:454aaa4ed47574ba"
+  },
+  "Heb.5.13": {
+   "ref": "ฮีบรู 5:13",
+   "osis": "Heb",
+   "c": 5,
+   "v": 13,
+   "file": "Heb.5.13.puck.mp3",
+   "d": 4.96,
+   "chars": 60,
+   "h": "sha256:9473ba311bbea4ca"
+  },
+  "Heb.5.14": {
+   "ref": "ฮีบรู 5:14",
+   "osis": "Heb",
+   "c": 5,
+   "v": 14,
+   "file": "Heb.5.14.puck.mp3",
+   "d": 6.24,
+   "chars": 71,
+   "h": "sha256:802f0b1cc29fac5c"
+  },
+  "Heb.6.1": {
+   "ref": "ฮีบรู 6:1",
+   "osis": "Heb",
+   "c": 6,
+   "v": 1,
+   "file": "Heb.6.1.puck.mp3",
+   "d": 13.68,
+   "chars": 186,
+   "h": "sha256:7c39512246423474"
+  },
+  "Heb.6.2": {
+   "ref": "ฮีบรู 6:2",
+   "osis": "Heb",
+   "c": 6,
+   "v": 2,
+   "file": "Heb.6.2.puck.mp3",
+   "d": 7.72,
+   "chars": 83,
+   "h": "sha256:589ce1bc7edb8579"
+  },
+  "Heb.6.3": {
+   "ref": "ฮีบรู 6:3",
+   "osis": "Heb",
+   "c": 6,
+   "v": 3,
+   "file": "Heb.6.3.puck.mp3",
+   "d": 3.0,
+   "chars": 37,
+   "h": "sha256:f7000c324e859019"
+  },
+  "Heb.6.4": {
+   "ref": "ฮีบรู 6:4",
+   "osis": "Heb",
+   "c": 6,
+   "v": 4,
+   "file": "Heb.6.4.puck.mp3",
+   "d": 6.96,
+   "chars": 101,
+   "h": "sha256:f9bd0531127bf391"
+  },
+  "Heb.6.5": {
+   "ref": "ฮีบรู 6:5",
+   "osis": "Heb",
+   "c": 6,
+   "v": 5,
+   "file": "Heb.6.5.puck.mp3",
+   "d": 6.2,
+   "chars": 68,
+   "h": "sha256:34b08c9e56a2fff5"
+  },
+  "Heb.6.6": {
+   "ref": "ฮีบรู 6:6",
+   "osis": "Heb",
+   "c": 6,
+   "v": 6,
+   "file": "Heb.6.6.puck.mp3",
+   "d": 13.4,
+   "chars": 168,
+   "h": "sha256:180ee5c248c54429"
+  },
+  "Heb.6.7": {
+   "ref": "ฮีบรู 6:7",
+   "osis": "Heb",
+   "c": 6,
+   "v": 7,
+   "file": "Heb.6.7.puck.mp3",
+   "d": 7.6,
+   "chars": 91,
+   "h": "sha256:609ec41121953142"
+  },
+  "Heb.6.8": {
+   "ref": "ฮีบรู 6:8",
+   "osis": "Heb",
+   "c": 6,
+   "v": 8,
+   "file": "Heb.6.8.puck.mp3",
+   "d": 7.48,
+   "chars": 97,
+   "h": "sha256:e0d52c8fdabbd971"
+  },
+  "Heb.6.9": {
+   "ref": "ฮีบรู 6:9",
+   "osis": "Heb",
+   "c": 6,
+   "v": 9,
+   "file": "Heb.6.9.puck.mp3",
+   "d": 9.16,
+   "chars": 104,
+   "h": "sha256:d094b8eb9665b66b"
+  },
+  "Heb.6.10": {
+   "ref": "ฮีบรู 6:10",
+   "osis": "Heb",
+   "c": 6,
+   "v": 10,
+   "file": "Heb.6.10.puck.mp3",
+   "d": 9.88,
+   "chars": 127,
+   "h": "sha256:32c744673a84a3ad"
+  },
+  "Heb.6.11": {
+   "ref": "ฮีบรู 6:11",
+   "osis": "Heb",
+   "c": 6,
+   "v": 11,
+   "file": "Heb.6.11.puck.mp3",
+   "d": 6.8,
+   "chars": 85,
+   "h": "sha256:9f75b84e4c9de081"
+  },
+  "Heb.6.12": {
+   "ref": "ฮีบรู 6:12",
+   "osis": "Heb",
+   "c": 6,
+   "v": 12,
+   "file": "Heb.6.12.puck.mp3",
+   "d": 8.16,
+   "chars": 107,
+   "h": "sha256:bb99d871c86cec73"
+  },
+  "Heb.6.13": {
+   "ref": "ฮีบรู 6:13",
+   "osis": "Heb",
+   "c": 6,
+   "v": 13,
+   "file": "Heb.6.13.puck.mp3",
+   "d": 7.96,
+   "chars": 115,
+   "h": "sha256:33c2585491ca4924"
+  },
+  "Heb.6.14": {
+   "ref": "ฮีบรู 6:14",
+   "osis": "Heb",
+   "c": 6,
+   "v": 14,
+   "file": "Heb.6.14.puck.mp3",
+   "d": 4.96,
+   "chars": 60,
+   "h": "sha256:e7ca11d4dc9bf6c4"
+  },
+  "Heb.6.15": {
+   "ref": "ฮีบรู 6:15",
+   "osis": "Heb",
+   "c": 6,
+   "v": 15,
+   "file": "Heb.6.15.puck.mp3",
+   "d": 6.4,
+   "chars": 62,
+   "h": "sha256:40b395d52c971e09"
+  },
+  "Heb.6.16": {
+   "ref": "ฮีบรู 6:16",
+   "osis": "Heb",
+   "c": 6,
+   "v": 16,
+   "file": "Heb.6.16.puck.mp3",
+   "d": 7.36,
+   "chars": 89,
+   "h": "sha256:4ab2e5c43f96cfea"
+  },
+  "Heb.6.17": {
+   "ref": "ฮีบรู 6:17",
+   "osis": "Heb",
+   "c": 6,
+   "v": 17,
+   "file": "Heb.6.17.puck.mp3",
+   "d": 11.2,
+   "chars": 136,
+   "h": "sha256:284192b6d14ba2e1"
+  },
+  "Heb.6.18": {
+   "ref": "ฮีบรู 6:18",
+   "osis": "Heb",
+   "c": 6,
+   "v": 18,
+   "file": "Heb.6.18.puck.mp3",
+   "d": 12.96,
+   "chars": 161,
+   "h": "sha256:7866346c27094f35"
+  },
+  "Heb.6.19": {
+   "ref": "ฮีบรู 6:19",
+   "osis": "Heb",
+   "c": 6,
+   "v": 19,
+   "file": "Heb.6.19.puck.mp3",
+   "d": 8.84,
+   "chars": 102,
+   "h": "sha256:6cf2bf03aa40a154"
+  },
+  "Heb.6.20": {
+   "ref": "ฮีบรู 6:20",
+   "osis": "Heb",
+   "c": 6,
+   "v": 20,
+   "file": "Heb.6.20.puck.mp3",
+   "d": 8.08,
+   "chars": 94,
+   "h": "sha256:ed7c18901d85c527"
+  },
+  "Heb.7.1": {
+   "ref": "ฮีบรู 7:1",
+   "osis": "Heb",
+   "c": 7,
+   "v": 1,
+   "file": "Heb.7.1.puck.mp3",
+   "d": 9.64,
+   "chars": 128,
+   "h": "sha256:b981a638dccb79ba"
+  },
+  "Heb.7.2": {
+   "ref": "ฮีบรู 7:2",
+   "osis": "Heb",
+   "c": 7,
+   "v": 2,
+   "file": "Heb.7.2.puck.mp3",
+   "d": 14.88,
+   "chars": 172,
+   "h": "sha256:eb0c1fd49bc85f4c"
+  },
+  "Heb.7.3": {
+   "ref": "ฮีบรู 7:3",
+   "osis": "Heb",
+   "c": 7,
+   "v": 3,
+   "file": "Heb.7.3.puck.mp3",
+   "d": 12.64,
+   "chars": 152,
+   "h": "sha256:23eb3de9a43d309f"
+  },
+  "Heb.7.4": {
+   "ref": "ฮีบรู 7:4",
+   "osis": "Heb",
+   "c": 7,
+   "v": 4,
+   "file": "Heb.7.4.puck.mp3",
+   "d": 8.68,
+   "chars": 104,
+   "h": "sha256:c77b5419aeb31448"
+  },
+  "Heb.7.5": {
+   "ref": "ฮีบรู 7:5",
+   "osis": "Heb",
+   "c": 7,
+   "v": 5,
+   "file": "Heb.7.5.puck.mp3",
+   "d": 11.44,
+   "chars": 131,
+   "h": "sha256:9da6b8d2c5459459"
+  },
+  "Heb.7.6": {
+   "ref": "ฮีบรู 7:6",
+   "osis": "Heb",
+   "c": 7,
+   "v": 6,
+   "file": "Heb.7.6.puck.mp3",
+   "d": 8.92,
+   "chars": 101,
+   "h": "sha256:e542ae52c8ef6057"
+  },
+  "Heb.7.7": {
+   "ref": "ฮีบรู 7:7",
+   "osis": "Heb",
+   "c": 7,
+   "v": 7,
+   "file": "Heb.7.7.puck.mp3",
+   "d": 3.2,
+   "chars": 37,
+   "h": "sha256:7107f1c67f6c4d3d"
+  },
+  "Heb.7.8": {
+   "ref": "ฮีบรู 7:8",
+   "osis": "Heb",
+   "c": 7,
+   "v": 8,
+   "file": "Heb.7.8.puck.mp3",
+   "d": 9.32,
+   "chars": 100,
+   "h": "sha256:f73b8d894af12689"
+  },
+  "Heb.7.9": {
+   "ref": "ฮีบรู 7:9",
+   "osis": "Heb",
+   "c": 7,
+   "v": 9,
+   "file": "Heb.7.9.puck.mp3",
+   "d": 6.16,
+   "chars": 67,
+   "h": "sha256:95a30a435046bf86"
+  },
+  "Heb.7.10": {
+   "ref": "ฮีบรู 7:10",
+   "osis": "Heb",
+   "c": 7,
+   "v": 10,
+   "file": "Heb.7.10.puck.mp3",
+   "d": 7.0,
+   "chars": 85,
+   "h": "sha256:60edb88675bea57f"
+  },
+  "Heb.7.11": {
+   "ref": "ฮีบรู 7:11",
+   "osis": "Heb",
+   "c": 7,
+   "v": 11,
+   "file": "Heb.7.11.puck.mp3",
+   "d": 14.68,
+   "chars": 181,
+   "h": "sha256:b9155a0a1724f598"
+  },
+  "Heb.7.12": {
+   "ref": "ฮีบรู 7:12",
+   "osis": "Heb",
+   "c": 7,
+   "v": 12,
+   "file": "Heb.7.12.puck.mp3",
+   "d": 3.64,
+   "chars": 56,
+   "h": "sha256:0b0279fc82389fb3"
+  },
+  "Heb.7.13": {
+   "ref": "ฮีบรู 7:13",
+   "osis": "Heb",
+   "c": 7,
+   "v": 13,
+   "file": "Heb.7.13.puck.mp3",
+   "d": 6.56,
+   "chars": 82,
+   "h": "sha256:09583037e1b54ec2"
+  },
+  "Heb.7.14": {
+   "ref": "ฮีบรู 7:14",
+   "osis": "Heb",
+   "c": 7,
+   "v": 14,
+   "file": "Heb.7.14.puck.mp3",
+   "d": 8.76,
+   "chars": 121,
+   "h": "sha256:98e66a422eb48436"
+  },
+  "Heb.7.15": {
+   "ref": "ฮีบรู 7:15",
+   "osis": "Heb",
+   "c": 7,
+   "v": 15,
+   "file": "Heb.7.15.puck.mp3",
+   "d": 8.32,
+   "chars": 93,
+   "h": "sha256:292033b31ba659cd"
+  },
+  "Heb.7.16": {
+   "ref": "ฮีบรู 7:16",
+   "osis": "Heb",
+   "c": 7,
+   "v": 16,
+   "file": "Heb.7.16.puck.mp3",
+   "d": 7.96,
+   "chars": 98,
+   "h": "sha256:91d0b8c487f02d65"
+  },
+  "Heb.7.17": {
+   "ref": "ฮีบรู 7:17",
+   "osis": "Heb",
+   "c": 7,
+   "v": 17,
+   "file": "Heb.7.17.puck.mp3",
+   "d": 5.6,
+   "chars": 68,
+   "h": "sha256:2a70dee73f60cd1f"
+  },
+  "Heb.7.18": {
+   "ref": "ฮีบรู 7:18",
+   "osis": "Heb",
+   "c": 7,
+   "v": 18,
+   "file": "Heb.7.18.puck.mp3",
+   "d": 4.04,
+   "chars": 53,
+   "h": "sha256:be6f28ffc035abdf"
+  },
+  "Heb.7.19": {
+   "ref": "ฮีบรู 7:19",
+   "osis": "Heb",
+   "c": 7,
+   "v": 19,
+   "file": "Heb.7.19.puck.mp3",
+   "d": 7.72,
+   "chars": 103,
+   "h": "sha256:474a6d3ff0f21cea"
+  },
+  "Heb.7.20": {
+   "ref": "ฮีบรู 7:20",
+   "osis": "Heb",
+   "c": 7,
+   "v": 20,
+   "file": "Heb.7.20.puck.mp3",
+   "d": 7.24,
+   "chars": 80,
+   "h": "sha256:2454a22c22664d53"
+  },
+  "Heb.7.21": {
+   "ref": "ฮีบรู 7:21",
+   "osis": "Heb",
+   "c": 7,
+   "v": 21,
+   "file": "Heb.7.21.puck.mp3",
+   "d": 11.96,
+   "chars": 152,
+   "h": "sha256:03a059a23cdb5180"
+  },
+  "Heb.7.22": {
+   "ref": "ฮีบรู 7:22",
+   "osis": "Heb",
+   "c": 7,
+   "v": 22,
+   "file": "Heb.7.22.puck.mp3",
+   "d": 5.12,
+   "chars": 64,
+   "h": "sha256:22ea95335968fead"
+  },
+  "Heb.7.23": {
+   "ref": "ฮีบรู 7:23",
+   "osis": "Heb",
+   "c": 7,
+   "v": 23,
+   "file": "Heb.7.23.puck.mp3",
+   "d": 7.52,
+   "chars": 86,
+   "h": "sha256:025fe639317a260f"
+  },
+  "Heb.7.24": {
+   "ref": "ฮีบรู 7:24",
+   "osis": "Heb",
+   "c": 7,
+   "v": 24,
+   "file": "Heb.7.24.puck.mp3",
+   "d": 5.08,
+   "chars": 59,
+   "h": "sha256:d1c5b1b967d0c993"
+  },
+  "Heb.7.25": {
+   "ref": "ฮีบรู 7:25",
+   "osis": "Heb",
+   "c": 7,
+   "v": 25,
+   "file": "Heb.7.25.puck.mp3",
+   "d": 9.84,
+   "chars": 126,
+   "h": "sha256:9fd5c52711ea554c"
+  },
+  "Heb.7.26": {
+   "ref": "ฮีบรู 7:26",
+   "osis": "Heb",
+   "c": 7,
+   "v": 26,
+   "file": "Heb.7.26.puck.mp3",
+   "d": 10.68,
+   "chars": 120,
+   "h": "sha256:000ddb1e20f998f1"
+  },
+  "Heb.7.27": {
+   "ref": "ฮีบรู 7:27",
+   "osis": "Heb",
+   "c": 7,
+   "v": 27,
+   "file": "Heb.7.27.puck.mp3",
+   "d": 15.12,
+   "chars": 192,
+   "h": "sha256:5c18e760a91976a9"
+  },
+  "Heb.7.28": {
+   "ref": "ฮีบรู 7:28",
+   "osis": "Heb",
+   "c": 7,
+   "v": 28,
+   "file": "Heb.7.28.puck.mp3",
+   "d": 9.64,
+   "chars": 131,
+   "h": "sha256:a8758ff7505f1a01"
   }
  },
  "gaps": [
@@ -50241,6 +52891,26 @@
     "2Tim.1"
    ],
    "chars": 14237
+  },
+  {
+   "date": "2026-12-06",
+   "chapters": [
+    "2Tim.2",
+    "2Tim.3",
+    "2Tim.4",
+    "Titus.1",
+    "Titus.2",
+    "Titus.3",
+    "Phlm.1",
+    "Heb.1",
+    "Heb.2",
+    "Heb.3",
+    "Heb.4",
+    "Heb.5",
+    "Heb.6",
+    "Heb.7"
+   ],
+   "chars": 13912
   }
  ]
 }
