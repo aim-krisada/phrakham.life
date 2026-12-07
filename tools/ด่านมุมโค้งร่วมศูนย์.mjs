@@ -301,7 +301,7 @@ async function เปิดหน้า({ กว้าง, ขยาย, ทา�
       (อ่าน) => {
         if (!document.getElementById('__nuxt')?.__vue_app__) return false
         if (document.fonts.status !== 'loaded') return false
-        if (!อ่าน) return !!document.querySelector('.pk-ปุ่มหลัก')
+        if (!อ่าน) return !!document.querySelector('.pk-แผงในหน้า .pk-ปุ่มเลือก') // ⭐ หน้าแรกพร้อม = แผงในหน้ามีปุ่มเล่มแล้ว (ปุ่มสีน้ำตาลถูกถอด 7 ธ.ค. 2569)
         if (!document.querySelector('#บท-11')) return false
         if (/SBLGNT/.test(location.search) && !document.querySelector('.pk-ชั้นคำ .pk-คำ')) return false
         return (document.querySelector('.pk-ตัวบท')?.getAttribute('data-จัดแถว') ?? 'เสร็จ') === 'เสร็จ'
@@ -372,7 +372,7 @@ const สภาพ = {
     { ชื่อ: 'หน้าเปล่า' },
     {
       ชื่อ: 'แผงเลือกพระธรรม',
-      เปิด: (แท็บ) => กดแล้วรอ(แท็บ, แท็บ.locator('.pk-ปุ่มหลัก').first(), '.pk-กล่องเลือก'),
+      เปิด: (แท็บ) => กดแล้วรอ(แท็บ, แท็บ.locator('[data-ปุ่ม="ค้นหา"]').first(), '.pk-กล่องเลือก'),
       ปิด: (แท็บ) => ปิดกล่อง(แท็บ, '.pk-กล่องเลือก'),
     },
   ],
