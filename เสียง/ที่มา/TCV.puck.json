@@ -7,7 +7,7 @@
  "bitrate": "48k",
  "engine": "Google Cloud Text-to-Speech v1 text:synthesize",
  "generator": "tools/พ่นเสียงพระคำ.py TCV --คืนนี้",
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "dir": "",
  "source": {
   "name": "พระคริสตธรรมคัมภีร์ ฉบับ Thai Common Version 2025 (TCV)",
@@ -56454,6 +56454,1246 @@
    "d": 5.88,
    "chars": 77,
    "h": "sha256:893a398f476d184e"
+  },
+  "2Pet.1.1": {
+   "ref": "2 เปโตร 1:1",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 1,
+   "file": "2Pet.1.1.puck.mp3",
+   "d": 12.48,
+   "chars": 172,
+   "h": "sha256:21605635e4e25cd2"
+  },
+  "2Pet.1.2": {
+   "ref": "2 เปโตร 1:2",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 2,
+   "file": "2Pet.1.2.puck.mp3",
+   "d": 8.88,
+   "chars": 103,
+   "h": "sha256:20941b33551c248f"
+  },
+  "2Pet.1.3": {
+   "ref": "2 เปโตร 1:3",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 3,
+   "file": "2Pet.1.3.puck.mp3",
+   "d": 10.6,
+   "chars": 153,
+   "h": "sha256:befb4fc3a0af7a38"
+  },
+  "2Pet.1.4": {
+   "ref": "2 เปโตร 1:4",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 4,
+   "file": "2Pet.1.4.puck.mp3",
+   "d": 12.56,
+   "chars": 167,
+   "h": "sha256:593d312367d9febf"
+  },
+  "2Pet.1.5": {
+   "ref": "2 เปโตร 1:5",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 5,
+   "file": "2Pet.1.5.puck.mp3",
+   "d": 7.84,
+   "chars": 82,
+   "h": "sha256:f07e6bec28c712c5"
+  },
+  "2Pet.1.6": {
+   "ref": "2 เปโตร 1:6",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 6,
+   "file": "2Pet.1.6.puck.mp3",
+   "d": 8.12,
+   "chars": 91,
+   "h": "sha256:74a184f1e5448f36"
+  },
+  "2Pet.1.7": {
+   "ref": "2 เปโตร 1:7",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 7,
+   "file": "2Pet.1.7.puck.mp3",
+   "d": 7.4,
+   "chars": 88,
+   "h": "sha256:b75724aa6f9fe98d"
+  },
+  "2Pet.1.8": {
+   "ref": "2 เปโตร 1:8",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 8,
+   "file": "2Pet.1.8.puck.mp3",
+   "d": 9.64,
+   "chars": 137,
+   "h": "sha256:550eb6048227bdbc"
+  },
+  "2Pet.1.9": {
+   "ref": "2 เปโตร 1:9",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 9,
+   "file": "2Pet.1.9.puck.mp3",
+   "d": 6.92,
+   "chars": 83,
+   "h": "sha256:7ad722d64177e6b8"
+  },
+  "2Pet.1.10": {
+   "ref": "2 เปโตร 1:10",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 10,
+   "file": "2Pet.1.10.puck.mp3",
+   "d": 11.08,
+   "chars": 136,
+   "h": "sha256:a7de163c7f5ea7e6"
+  },
+  "2Pet.1.11": {
+   "ref": "2 เปโตร 1:11",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 11,
+   "file": "2Pet.1.11.puck.mp3",
+   "d": 9.6,
+   "chars": 119,
+   "h": "sha256:4ac8dce37709ffc6"
+  },
+  "2Pet.1.12": {
+   "ref": "2 เปโตร 1:12",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 12,
+   "file": "2Pet.1.12.puck.mp3",
+   "d": 7.64,
+   "chars": 96,
+   "h": "sha256:6764d502bed53aeb"
+  },
+  "2Pet.1.13": {
+   "ref": "2 เปโตร 1:13",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 13,
+   "file": "2Pet.1.13.puck.mp3",
+   "d": 6.88,
+   "chars": 82,
+   "h": "sha256:7f7acb0f44aa6cac"
+  },
+  "2Pet.1.14": {
+   "ref": "2 เปโตร 1:14",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 14,
+   "file": "2Pet.1.14.puck.mp3",
+   "d": 9.4,
+   "chars": 116,
+   "h": "sha256:b395070cf35ddaef"
+  },
+  "2Pet.1.15": {
+   "ref": "2 เปโตร 1:15",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 15,
+   "file": "2Pet.1.15.puck.mp3",
+   "d": 8.68,
+   "chars": 105,
+   "h": "sha256:dffe0a67f99dd0ad"
+  },
+  "2Pet.1.16": {
+   "ref": "2 เปโตร 1:16",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 16,
+   "file": "2Pet.1.16.puck.mp3",
+   "d": 12.6,
+   "chars": 174,
+   "h": "sha256:8369d39540c2f0bc"
+  },
+  "2Pet.1.17": {
+   "ref": "2 เปโตร 1:17",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 17,
+   "file": "2Pet.1.17.puck.mp3",
+   "d": 13.6,
+   "chars": 147,
+   "h": "sha256:e9ca3ff5e880eb96"
+  },
+  "2Pet.1.18": {
+   "ref": "2 เปโตร 1:18",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 18,
+   "file": "2Pet.1.18.puck.mp3",
+   "d": 4.88,
+   "chars": 71,
+   "h": "sha256:de26405a8fb86f2f"
+  },
+  "2Pet.1.19": {
+   "ref": "2 เปโตร 1:19",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 19,
+   "file": "2Pet.1.19.puck.mp3",
+   "d": 13.8,
+   "chars": 165,
+   "h": "sha256:fa81992df3855531"
+  },
+  "2Pet.1.20": {
+   "ref": "2 เปโตร 1:20",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 20,
+   "file": "2Pet.1.20.puck.mp3",
+   "d": 8.44,
+   "chars": 107,
+   "h": "sha256:caeb5715addf675f"
+  },
+  "2Pet.1.21": {
+   "ref": "2 เปโตร 1:21",
+   "osis": "2Pet",
+   "c": 1,
+   "v": 21,
+   "file": "2Pet.1.21.puck.mp3",
+   "d": 11.08,
+   "chars": 128,
+   "h": "sha256:09e5f0609361cd2e"
+  },
+  "2Pet.2.1": {
+   "ref": "2 เปโตร 2:1",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 1,
+   "file": "2Pet.2.1.puck.mp3",
+   "d": 16.44,
+   "chars": 213,
+   "h": "sha256:aed72a32a0518191"
+  },
+  "2Pet.2.2": {
+   "ref": "2 เปโตร 2:2",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 2,
+   "file": "2Pet.2.2.puck.mp3",
+   "d": 5.6,
+   "chars": 68,
+   "h": "sha256:26c77b414ede0f96"
+  },
+  "2Pet.2.3": {
+   "ref": "2 เปโตร 2:3",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 3,
+   "file": "2Pet.2.3.puck.mp3",
+   "d": 11.4,
+   "chars": 151,
+   "h": "sha256:d72a10674541d9d1"
+  },
+  "2Pet.2.4": {
+   "ref": "2 เปโตร 2:4",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 4,
+   "file": "2Pet.2.4.puck.mp3",
+   "d": 7.52,
+   "chars": 89,
+   "h": "sha256:cd4087cc4f32aa6e"
+  },
+  "2Pet.2.5": {
+   "ref": "2 เปโตร 2:5",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 5,
+   "file": "2Pet.2.5.puck.mp3",
+   "d": 9.64,
+   "chars": 112,
+   "h": "sha256:bdfb330004cf8339"
+  },
+  "2Pet.2.6": {
+   "ref": "2 เปโตร 2:6",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 6,
+   "file": "2Pet.2.6.puck.mp3",
+   "d": 7.24,
+   "chars": 94,
+   "h": "sha256:660fbb949d6bf23e"
+  },
+  "2Pet.2.7": {
+   "ref": "2 เปโตร 2:7",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 7,
+   "file": "2Pet.2.7.puck.mp3",
+   "d": 6.28,
+   "chars": 71,
+   "h": "sha256:f73ecec58e08d35d"
+  },
+  "2Pet.2.8": {
+   "ref": "2 เปโตร 2:8",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 8,
+   "file": "2Pet.2.8.puck.mp3",
+   "d": 11.44,
+   "chars": 122,
+   "h": "sha256:26cb111240e5e108"
+  },
+  "2Pet.2.9": {
+   "ref": "2 เปโตร 2:9",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 9,
+   "file": "2Pet.2.9.puck.mp3",
+   "d": 9.32,
+   "chars": 113,
+   "h": "sha256:8a1695b14b5f7b30"
+  },
+  "2Pet.2.10": {
+   "ref": "2 เปโตร 2:10",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 10,
+   "file": "2Pet.2.10.puck.mp3",
+   "d": 11.92,
+   "chars": 132,
+   "h": "sha256:88900b73fa1252c9"
+  },
+  "2Pet.2.11": {
+   "ref": "2 เปโตร 2:11",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 11,
+   "file": "2Pet.2.11.puck.mp3",
+   "d": 10.32,
+   "chars": 126,
+   "h": "sha256:99875394d9a7250a"
+  },
+  "2Pet.2.12": {
+   "ref": "2 เปโตร 2:12",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 12,
+   "file": "2Pet.2.12.puck.mp3",
+   "d": 12.84,
+   "chars": 168,
+   "h": "sha256:c3de204fdd34b3ae"
+  },
+  "2Pet.2.13": {
+   "ref": "2 เปโตร 2:13",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 13,
+   "file": "2Pet.2.13.puck.mp3",
+   "d": 16.88,
+   "chars": 173,
+   "h": "sha256:c13a7f53114ded0d"
+  },
+  "2Pet.2.14": {
+   "ref": "2 เปโตร 2:14",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 14,
+   "file": "2Pet.2.14.puck.mp3",
+   "d": 11.64,
+   "chars": 135,
+   "h": "sha256:4ab7698e523b7cd3"
+  },
+  "2Pet.2.15": {
+   "ref": "2 เปโตร 2:15",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 15,
+   "file": "2Pet.2.15.puck.mp3",
+   "d": 7.04,
+   "chars": 72,
+   "h": "sha256:ab499af6c213c20f"
+  },
+  "2Pet.2.16": {
+   "ref": "2 เปโตร 2:16",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 16,
+   "file": "2Pet.2.16.puck.mp3",
+   "d": 8.16,
+   "chars": 100,
+   "h": "sha256:4d41d1b56b362bb5"
+  },
+  "2Pet.2.17": {
+   "ref": "2 เปโตร 2:17",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 17,
+   "file": "2Pet.2.17.puck.mp3",
+   "d": 6.88,
+   "chars": 79,
+   "h": "sha256:144cf6642409369c"
+  },
+  "2Pet.2.18": {
+   "ref": "2 เปโตร 2:18",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 18,
+   "file": "2Pet.2.18.puck.mp3",
+   "d": 9.84,
+   "chars": 101,
+   "h": "sha256:375735eb2601e7e2"
+  },
+  "2Pet.2.19": {
+   "ref": "2 เปโตร 2:19",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 19,
+   "file": "2Pet.2.19.puck.mp3",
+   "d": 9.52,
+   "chars": 126,
+   "h": "sha256:2d97561623b538a1"
+  },
+  "2Pet.2.20": {
+   "ref": "2 เปโตร 2:20",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 20,
+   "file": "2Pet.2.20.puck.mp3",
+   "d": 14.44,
+   "chars": 172,
+   "h": "sha256:c8fabba89993b81e"
+  },
+  "2Pet.2.21": {
+   "ref": "2 เปโตร 2:21",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 21,
+   "file": "2Pet.2.21.puck.mp3",
+   "d": 8.68,
+   "chars": 112,
+   "h": "sha256:6911560794a00e94"
+  },
+  "2Pet.2.22": {
+   "ref": "2 เปโตร 2:22",
+   "osis": "2Pet",
+   "c": 2,
+   "v": 22,
+   "file": "2Pet.2.22.puck.mp3",
+   "d": 8.44,
+   "chars": 109,
+   "h": "sha256:5b6c54632782f100"
+  },
+  "2Pet.3.1": {
+   "ref": "2 เปโตร 3:1",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 1,
+   "file": "2Pet.3.1.puck.mp3",
+   "d": 9.28,
+   "chars": 122,
+   "h": "sha256:e799c568f4486836"
+  },
+  "2Pet.3.2": {
+   "ref": "2 เปโตร 3:2",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 2,
+   "file": "2Pet.3.2.puck.mp3",
+   "d": 14.04,
+   "chars": 181,
+   "h": "sha256:2b30a13b1ad6fb7c"
+  },
+  "2Pet.3.3": {
+   "ref": "2 เปโตร 3:3",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 3,
+   "file": "2Pet.3.3.puck.mp3",
+   "d": 8.8,
+   "chars": 104,
+   "h": "sha256:92c218fa4af959ea"
+  },
+  "2Pet.3.4": {
+   "ref": "2 เปโตร 3:4",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 4,
+   "file": "2Pet.3.4.puck.mp3",
+   "d": 10.96,
+   "chars": 137,
+   "h": "sha256:03c5515671e0a92f"
+  },
+  "2Pet.3.5": {
+   "ref": "2 เปโตร 3:5",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 5,
+   "file": "2Pet.3.5.puck.mp3",
+   "d": 11.8,
+   "chars": 115,
+   "h": "sha256:8b02a1f73f704fb6"
+  },
+  "2Pet.3.6": {
+   "ref": "2 เปโตร 3:6",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 6,
+   "file": "2Pet.3.6.puck.mp3",
+   "d": 3.8,
+   "chars": 43,
+   "h": "sha256:76a57d0aec241bab"
+  },
+  "2Pet.3.7": {
+   "ref": "2 เปโตร 3:7",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 7,
+   "file": "2Pet.3.7.puck.mp3",
+   "d": 9.28,
+   "chars": 114,
+   "h": "sha256:1b62fe4abfb75c8f"
+  },
+  "2Pet.3.8": {
+   "ref": "2 เปโตร 3:8",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 8,
+   "file": "2Pet.3.8.puck.mp3",
+   "d": 7.88,
+   "chars": 111,
+   "h": "sha256:959bcc365c64e526"
+  },
+  "2Pet.3.9": {
+   "ref": "2 เปโตร 3:9",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 9,
+   "file": "2Pet.3.9.puck.mp3",
+   "d": 10.56,
+   "chars": 138,
+   "h": "sha256:0ab3335bee69efb6"
+  },
+  "2Pet.3.10": {
+   "ref": "2 เปโตร 3:10",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 10,
+   "file": "2Pet.3.10.puck.mp3",
+   "d": 14.28,
+   "chars": 164,
+   "h": "sha256:647e3996421e0f3b"
+  },
+  "2Pet.3.11": {
+   "ref": "2 เปโตร 3:11",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 11,
+   "file": "2Pet.3.11.puck.mp3",
+   "d": 8.48,
+   "chars": 101,
+   "h": "sha256:78bce06043f9bfef"
+  },
+  "2Pet.3.12": {
+   "ref": "2 เปโตร 3:12",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 12,
+   "file": "2Pet.3.12.puck.mp3",
+   "d": 10.52,
+   "chars": 114,
+   "h": "sha256:041bd86a660c70b3"
+  },
+  "2Pet.3.13": {
+   "ref": "2 เปโตร 3:13",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 13,
+   "file": "2Pet.3.13.puck.mp3",
+   "d": 7.8,
+   "chars": 92,
+   "h": "sha256:59f9cddea1f50e9b"
+  },
+  "2Pet.3.14": {
+   "ref": "2 เปโตร 3:14",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 14,
+   "file": "2Pet.3.14.puck.mp3",
+   "d": 10.8,
+   "chars": 143,
+   "h": "sha256:2fee3d6585f93867"
+  },
+  "2Pet.3.15": {
+   "ref": "2 เปโตร 3:15",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 15,
+   "file": "2Pet.3.15.puck.mp3",
+   "d": 10.92,
+   "chars": 144,
+   "h": "sha256:fee947fdc14ca50b"
+  },
+  "2Pet.3.16": {
+   "ref": "2 เปโตร 3:16",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 16,
+   "file": "2Pet.3.16.puck.mp3",
+   "d": 16.72,
+   "chars": 199,
+   "h": "sha256:c2326e19c1396d66"
+  },
+  "2Pet.3.17": {
+   "ref": "2 เปโตร 3:17",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 17,
+   "file": "2Pet.3.17.puck.mp3",
+   "d": 11.6,
+   "chars": 156,
+   "h": "sha256:e1cb58945872ae20"
+  },
+  "2Pet.3.18": {
+   "ref": "2 เปโตร 3:18",
+   "osis": "2Pet",
+   "c": 3,
+   "v": 18,
+   "file": "2Pet.3.18.puck.mp3",
+   "d": 10.84,
+   "chars": 142,
+   "h": "sha256:fc42a1dbe8935a5a"
+  },
+  "1John.1.1": {
+   "ref": "1 ยอห์น 1:1",
+   "osis": "1John",
+   "c": 1,
+   "v": 1,
+   "file": "1John.1.1.puck.mp3",
+   "d": 9.92,
+   "chars": 123,
+   "h": "sha256:a1b55e08860bb9c5"
+  },
+  "1John.1.2": {
+   "ref": "1 ยอห์น 1:2",
+   "osis": "1John",
+   "c": 1,
+   "v": 2,
+   "file": "1John.1.2.puck.mp3",
+   "d": 11.6,
+   "chars": 124,
+   "h": "sha256:061ba606747dff80"
+  },
+  "1John.1.3": {
+   "ref": "1 ยอห์น 1:3",
+   "osis": "1John",
+   "c": 1,
+   "v": 3,
+   "file": "1John.1.3.puck.mp3",
+   "d": 11.24,
+   "chars": 149,
+   "h": "sha256:c0ad0ac67fc03e76"
+  },
+  "1John.1.4": {
+   "ref": "1 ยอห์น 1:4",
+   "osis": "1John",
+   "c": 1,
+   "v": 4,
+   "file": "1John.1.4.puck.mp3",
+   "d": 4.04,
+   "chars": 53,
+   "h": "sha256:3b5ed56f380005c7"
+  },
+  "1John.1.5": {
+   "ref": "1 ยอห์น 1:5",
+   "osis": "1John",
+   "c": 1,
+   "v": 5,
+   "file": "1John.1.5.puck.mp3",
+   "d": 7.8,
+   "chars": 104,
+   "h": "sha256:d2495f0b1d4e418f"
+  },
+  "1John.1.6": {
+   "ref": "1 ยอห์น 1:6",
+   "osis": "1John",
+   "c": 1,
+   "v": 6,
+   "file": "1John.1.6.puck.mp3",
+   "d": 7.6,
+   "chars": 96,
+   "h": "sha256:d4d379cda18c6247"
+  },
+  "1John.1.7": {
+   "ref": "1 ยอห์น 1:7",
+   "osis": "1John",
+   "c": 1,
+   "v": 7,
+   "file": "1John.1.7.puck.mp3",
+   "d": 11.44,
+   "chars": 137,
+   "h": "sha256:ddb59b3c77f115ba"
+  },
+  "1John.1.8": {
+   "ref": "1 ยอห์น 1:8",
+   "osis": "1John",
+   "c": 1,
+   "v": 8,
+   "file": "1John.1.8.puck.mp3",
+   "d": 4.96,
+   "chars": 66,
+   "h": "sha256:2860db1d64dab08c"
+  },
+  "1John.1.9": {
+   "ref": "1 ยอห์น 1:9",
+   "osis": "1John",
+   "c": 1,
+   "v": 9,
+   "file": "1John.1.9.puck.mp3",
+   "d": 9.08,
+   "chars": 103,
+   "h": "sha256:e977033be4716030"
+  },
+  "1John.1.10": {
+   "ref": "1 ยอห์น 1:10",
+   "osis": "1John",
+   "c": 1,
+   "v": 10,
+   "file": "1John.1.10.puck.mp3",
+   "d": 7.72,
+   "chars": 88,
+   "h": "sha256:306db116d5cf3d7e"
+  },
+  "1John.2.1": {
+   "ref": "1 ยอห์น 2:1",
+   "osis": "1John",
+   "c": 2,
+   "v": 1,
+   "file": "1John.2.1.puck.mp3",
+   "d": 9.88,
+   "chars": 118,
+   "h": "sha256:d9a032a04da5897d"
+  },
+  "1John.2.2": {
+   "ref": "1 ยอห์น 2:2",
+   "osis": "1John",
+   "c": 2,
+   "v": 2,
+   "file": "1John.2.2.puck.mp3",
+   "d": 6.6,
+   "chars": 86,
+   "h": "sha256:5ebe1fb89c78502d"
+  },
+  "1John.2.3": {
+   "ref": "1 ยอห์น 2:3",
+   "osis": "1John",
+   "c": 2,
+   "v": 3,
+   "file": "1John.2.3.puck.mp3",
+   "d": 5.2,
+   "chars": 59,
+   "h": "sha256:2fd0d3d1d197e203"
+  },
+  "1John.2.4": {
+   "ref": "1 ยอห์น 2:4",
+   "osis": "1John",
+   "c": 2,
+   "v": 4,
+   "file": "1John.2.4.puck.mp3",
+   "d": 8.16,
+   "chars": 97,
+   "h": "sha256:f8020c65bcc00a49"
+  },
+  "1John.2.5": {
+   "ref": "1 ยอห์น 2:5",
+   "osis": "1John",
+   "c": 2,
+   "v": 5,
+   "file": "1John.2.5.puck.mp3",
+   "d": 11.0,
+   "chars": 133,
+   "h": "sha256:6096525fdacf3fbd"
+  },
+  "1John.2.6": {
+   "ref": "1 ยอห์น 2:6",
+   "osis": "1John",
+   "c": 2,
+   "v": 6,
+   "file": "1John.2.6.puck.mp3",
+   "d": 3.72,
+   "chars": 51,
+   "h": "sha256:cd6c4a0a96737a15"
+  },
+  "1John.2.7": {
+   "ref": "1 ยอห์น 2:7",
+   "osis": "1John",
+   "c": 2,
+   "v": 7,
+   "file": "1John.2.7.puck.mp3",
+   "d": 8.8,
+   "chars": 127,
+   "h": "sha256:b4e7472120117c91"
+  },
+  "1John.2.8": {
+   "ref": "1 ยอห์น 2:8",
+   "osis": "1John",
+   "c": 2,
+   "v": 8,
+   "file": "1John.2.8.puck.mp3",
+   "d": 10.52,
+   "chars": 144,
+   "h": "sha256:20d28565ee8b1add"
+  },
+  "1John.2.9": {
+   "ref": "1 ยอห์น 2:9",
+   "osis": "1John",
+   "c": 2,
+   "v": 9,
+   "file": "1John.2.9.puck.mp3",
+   "d": 6.32,
+   "chars": 70,
+   "h": "sha256:10361c26d6237cd2"
+  },
+  "1John.2.10": {
+   "ref": "1 ยอห์น 2:10",
+   "osis": "1John",
+   "c": 2,
+   "v": 10,
+   "file": "1John.2.10.puck.mp3",
+   "d": 6.2,
+   "chars": 78,
+   "h": "sha256:56d9e8b9a1720a37"
+  },
+  "1John.2.11": {
+   "ref": "1 ยอห์น 2:11",
+   "osis": "1John",
+   "c": 2,
+   "v": 11,
+   "file": "1John.2.11.puck.mp3",
+   "d": 9.4,
+   "chars": 108,
+   "h": "sha256:46e8db654936d16c"
+  },
+  "1John.2.12": {
+   "ref": "1 ยอห์น 2:12",
+   "osis": "1John",
+   "c": 2,
+   "v": 12,
+   "file": "1John.2.12.puck.mp3",
+   "d": 6.52,
+   "chars": 86,
+   "h": "sha256:23385fc1847dabcd"
+  },
+  "1John.2.13": {
+   "ref": "1 ยอห์น 2:13",
+   "osis": "1John",
+   "c": 2,
+   "v": 13,
+   "file": "1John.2.13.puck.mp3",
+   "d": 11.32,
+   "chars": 143,
+   "h": "sha256:297203c0e0524eea"
+  },
+  "1John.2.14": {
+   "ref": "1 ยอห์น 2:14",
+   "osis": "1John",
+   "c": 2,
+   "v": 14,
+   "file": "1John.2.14.puck.mp3",
+   "d": 16.48,
+   "chars": 247,
+   "h": "sha256:22485d2085fa12cc"
+  },
+  "1John.2.15": {
+   "ref": "1 ยอห์น 2:15",
+   "osis": "1John",
+   "c": 2,
+   "v": 15,
+   "file": "1John.2.15.puck.mp3",
+   "d": 6.12,
+   "chars": 78,
+   "h": "sha256:58d0342090a9322e"
+  },
+  "1John.2.16": {
+   "ref": "1 ยอห์น 2:16",
+   "osis": "1John",
+   "c": 2,
+   "v": 16,
+   "file": "1John.2.16.puck.mp3",
+   "d": 9.04,
+   "chars": 112,
+   "h": "sha256:df0dddfa74519ee6"
+  },
+  "1John.2.17": {
+   "ref": "1 ยอห์น 2:17",
+   "osis": "1John",
+   "c": 2,
+   "v": 17,
+   "file": "1John.2.17.puck.mp3",
+   "d": 7.32,
+   "chars": 86,
+   "h": "sha256:e056788a05881868"
+  },
+  "1John.2.18": {
+   "ref": "1 ยอห์น 2:18",
+   "osis": "1John",
+   "c": 2,
+   "v": 18,
+   "file": "1John.2.18.puck.mp3",
+   "d": 14.24,
+   "chars": 171,
+   "h": "sha256:e9cbdbcda7e4a41b"
+  },
+  "1John.2.19": {
+   "ref": "1 ยอห์น 2:19",
+   "osis": "1John",
+   "c": 2,
+   "v": 19,
+   "file": "1John.2.19.puck.mp3",
+   "d": 12.68,
+   "chars": 147,
+   "h": "sha256:5fe76ffda5cd2b1f"
+  },
+  "1John.2.20": {
+   "ref": "1 ยอห์น 2:20",
+   "osis": "1John",
+   "c": 2,
+   "v": 20,
+   "file": "1John.2.20.puck.mp3",
+   "d": 5.76,
+   "chars": 69,
+   "h": "sha256:c40f837cd77171f5"
+  },
+  "1John.2.21": {
+   "ref": "1 ยอห์น 2:21",
+   "osis": "1John",
+   "c": 2,
+   "v": 21,
+   "file": "1John.2.21.puck.mp3",
+   "d": 7.52,
+   "chars": 104,
+   "h": "sha256:f711fd19bee00e68"
+  },
+  "1John.2.22": {
+   "ref": "1 ยอห์น 2:22",
+   "osis": "1John",
+   "c": 2,
+   "v": 22,
+   "file": "1John.2.22.puck.mp3",
+   "d": 10.04,
+   "chars": 114,
+   "h": "sha256:aa5d135d912b8deb"
+  },
+  "1John.2.23": {
+   "ref": "1 ยอห์น 2:23",
+   "osis": "1John",
+   "c": 2,
+   "v": 23,
+   "file": "1John.2.23.puck.mp3",
+   "d": 5.92,
+   "chars": 64,
+   "h": "sha256:0773f81371355e0b"
+  },
+  "1John.2.24": {
+   "ref": "1 ยอห์น 2:24",
+   "osis": "1John",
+   "c": 2,
+   "v": 24,
+   "file": "1John.2.24.puck.mp3",
+   "d": 8.68,
+   "chars": 109,
+   "h": "sha256:01ed6271bf8e900e"
+  },
+  "1John.2.25": {
+   "ref": "1 ยอห์น 2:25",
+   "osis": "1John",
+   "c": 2,
+   "v": 25,
+   "file": "1John.2.25.puck.mp3",
+   "d": 4.24,
+   "chars": 54,
+   "h": "sha256:db1318fb75fd2f99"
+  },
+  "1John.2.26": {
+   "ref": "1 ยอห์น 2:26",
+   "osis": "1John",
+   "c": 2,
+   "v": 26,
+   "file": "1John.2.26.puck.mp3",
+   "d": 6.04,
+   "chars": 77,
+   "h": "sha256:0dfeb655e626a4e1"
+  },
+  "1John.2.27": {
+   "ref": "1 ยอห์น 2:27",
+   "osis": "1John",
+   "c": 2,
+   "v": 27,
+   "file": "1John.2.27.puck.mp3",
+   "d": 15.08,
+   "chars": 197,
+   "h": "sha256:18da02f84af5137f"
+  },
+  "1John.2.28": {
+   "ref": "1 ยอห์น 2:28",
+   "osis": "1John",
+   "c": 2,
+   "v": 28,
+   "file": "1John.2.28.puck.mp3",
+   "d": 10.72,
+   "chars": 125,
+   "h": "sha256:3d6d55a383addacc"
+  },
+  "1John.2.29": {
+   "ref": "1 ยอห์น 2:29",
+   "osis": "1John",
+   "c": 2,
+   "v": 29,
+   "file": "1John.2.29.puck.mp3",
+   "d": 6.08,
+   "chars": 80,
+   "h": "sha256:c1f74915edb46fe8"
+  },
+  "1John.3.1": {
+   "ref": "1 ยอห์น 3:1",
+   "osis": "1John",
+   "c": 3,
+   "v": 1,
+   "file": "1John.3.1.puck.mp3",
+   "d": 11.08,
+   "chars": 147,
+   "h": "sha256:faa8d1f7680aa418"
+  },
+  "1John.3.2": {
+   "ref": "1 ยอห์น 3:2",
+   "osis": "1John",
+   "c": 3,
+   "v": 2,
+   "file": "1John.3.2.puck.mp3",
+   "d": 13.0,
+   "chars": 171,
+   "h": "sha256:26a090ec075a1aac"
+  },
+  "1John.3.3": {
+   "ref": "1 ยอห์น 3:3",
+   "osis": "1John",
+   "c": 3,
+   "v": 3,
+   "file": "1John.3.3.puck.mp3",
+   "d": 5.16,
+   "chars": 72,
+   "h": "sha256:555a829f24060475"
+  },
+  "1John.3.4": {
+   "ref": "1 ยอห์น 3:4",
+   "osis": "1John",
+   "c": 3,
+   "v": 4,
+   "file": "1John.3.4.puck.mp3",
+   "d": 5.84,
+   "chars": 55,
+   "h": "sha256:28f5ceb3c2ec9e48"
+  },
+  "1John.3.5": {
+   "ref": "1 ยอห์น 3:5",
+   "osis": "1John",
+   "c": 3,
+   "v": 5,
+   "file": "1John.3.5.puck.mp3",
+   "d": 5.44,
+   "chars": 66,
+   "h": "sha256:03fa8c3a4fe46806"
+  },
+  "1John.3.6": {
+   "ref": "1 ยอห์น 3:6",
+   "osis": "1John",
+   "c": 3,
+   "v": 6,
+   "file": "1John.3.6.puck.mp3",
+   "d": 6.8,
+   "chars": 84,
+   "h": "sha256:02e21bd87f474486"
+  },
+  "1John.3.7": {
+   "ref": "1 ยอห์น 3:7",
+   "osis": "1John",
+   "c": 3,
+   "v": 7,
+   "file": "1John.3.7.puck.mp3",
+   "d": 8.56,
+   "chars": 98,
+   "h": "sha256:2ded670f968896d5"
+  },
+  "1John.3.8": {
+   "ref": "1 ยอห์น 3:8",
+   "osis": "1John",
+   "c": 3,
+   "v": 8,
+   "file": "1John.3.8.puck.mp3",
+   "d": 8.96,
+   "chars": 101,
+   "h": "sha256:a0b34ffa0ebddb4b"
+  },
+  "1John.3.9": {
+   "ref": "1 ยอห์น 3:9",
+   "osis": "1John",
+   "c": 3,
+   "v": 9,
+   "file": "1John.3.9.puck.mp3",
+   "d": 9.52,
+   "chars": 121,
+   "h": "sha256:ae9b42763ebedf6f"
+  },
+  "1John.3.10": {
+   "ref": "1 ยอห์น 3:10",
+   "osis": "1John",
+   "c": 3,
+   "v": 10,
+   "file": "1John.3.10.puck.mp3",
+   "d": 12.52,
+   "chars": 132,
+   "h": "sha256:37ff24d0fa87ea62"
+  },
+  "1John.3.11": {
+   "ref": "1 ยอห์น 3:11",
+   "osis": "1John",
+   "c": 3,
+   "v": 11,
+   "file": "1John.3.11.puck.mp3",
+   "d": 4.96,
+   "chars": 62,
+   "h": "sha256:541a24df663f7e78"
+  },
+  "1John.3.12": {
+   "ref": "1 ยอห์น 3:12",
+   "osis": "1John",
+   "c": 3,
+   "v": 12,
+   "file": "1John.3.12.puck.mp3",
+   "d": 9.6,
+   "chars": 112,
+   "h": "sha256:f57f722f3b923b05"
+  },
+  "1John.3.13": {
+   "ref": "1 ยอห์น 3:13",
+   "osis": "1John",
+   "c": 3,
+   "v": 13,
+   "file": "1John.3.13.puck.mp3",
+   "d": 3.48,
+   "chars": 45,
+   "h": "sha256:fcd87c8863185b9e"
+  },
+  "1John.3.14": {
+   "ref": "1 ยอห์น 3:14",
+   "osis": "1John",
+   "c": 3,
+   "v": 14,
+   "file": "1John.3.14.puck.mp3",
+   "d": 7.48,
+   "chars": 86,
+   "h": "sha256:660187172523ce4b"
+  },
+  "1John.3.15": {
+   "ref": "1 ยอห์น 3:15",
+   "osis": "1John",
+   "c": 3,
+   "v": 15,
+   "file": "1John.3.15.puck.mp3",
+   "d": 7.6,
+   "chars": 83,
+   "h": "sha256:09cd57c8eb80f5e3"
+  },
+  "1John.3.16": {
+   "ref": "1 ยอห์น 3:16",
+   "osis": "1John",
+   "c": 3,
+   "v": 16,
+   "file": "1John.3.16.puck.mp3",
+   "d": 10.36,
+   "chars": 117,
+   "h": "sha256:de77e69e9a39507a"
+  },
+  "1John.3.17": {
+   "ref": "1 ยอห์น 3:17",
+   "osis": "1John",
+   "c": 3,
+   "v": 17,
+   "file": "1John.3.17.puck.mp3",
+   "d": 8.4,
+   "chars": 97,
+   "h": "sha256:29b7d6aecd2d0ba0"
+  },
+  "1John.3.18": {
+   "ref": "1 ยอห์น 3:18",
+   "osis": "1John",
+   "c": 3,
+   "v": 18,
+   "file": "1John.3.18.puck.mp3",
+   "d": 6.72,
+   "chars": 77,
+   "h": "sha256:3f514fcd307a9948"
+  },
+  "1John.3.19": {
+   "ref": "1 ยอห์น 3:19",
+   "osis": "1John",
+   "c": 3,
+   "v": 19,
+   "file": "1John.3.19.puck.mp3",
+   "d": 5.76,
+   "chars": 69,
+   "h": "sha256:702d50326b2b693b"
+  },
+  "1John.3.20": {
+   "ref": "1 ยอห์น 3:20",
+   "osis": "1John",
+   "c": 3,
+   "v": 20,
+   "file": "1John.3.20.puck.mp3",
+   "d": 6.64,
+   "chars": 78,
+   "h": "sha256:e1a443308f33ef20"
+  },
+  "1John.3.21": {
+   "ref": "1 ยอห์น 3:21",
+   "osis": "1John",
+   "c": 3,
+   "v": 21,
+   "file": "1John.3.21.puck.mp3",
+   "d": 5.52,
+   "chars": 64,
+   "h": "sha256:580368d2804c431a"
+  },
+  "1John.3.22": {
+   "ref": "1 ยอห์น 3:22",
+   "osis": "1John",
+   "c": 3,
+   "v": 22,
+   "file": "1John.3.22.puck.mp3",
+   "d": 5.76,
+   "chars": 75,
+   "h": "sha256:35b83c16e18c7ce8"
+  },
+  "1John.3.23": {
+   "ref": "1 ยอห์น 3:23",
+   "osis": "1John",
+   "c": 3,
+   "v": 23,
+   "file": "1John.3.23.puck.mp3",
+   "d": 7.12,
+   "chars": 95,
+   "h": "sha256:150cc34c86ed78fe"
+  },
+  "1John.3.24": {
+   "ref": "1 ยอห์น 3:24",
+   "osis": "1John",
+   "c": 3,
+   "v": 24,
+   "file": "1John.3.24.puck.mp3",
+   "d": 11.64,
+   "chars": 145,
+   "h": "sha256:8a29a4e4a1ba3c40"
   }
  },
  "gaps": [
@@ -56815,6 +58055,18 @@
     "1Pet.5"
    ],
    "chars": 14136
+  },
+  {
+   "date": "2026-12-10",
+   "chapters": [
+    "2Pet.1",
+    "2Pet.2",
+    "2Pet.3",
+    "1John.1",
+    "1John.2",
+    "1John.3"
+   ],
+   "chars": 13909
   }
  ]
 }
