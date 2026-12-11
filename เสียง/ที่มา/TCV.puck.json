@@ -7,7 +7,7 @@
  "bitrate": "48k",
  "engine": "Google Cloud Text-to-Speech v1 text:synthesize",
  "generator": "tools/พ่นเสียงพระคำ.py TCV --คืนนี้",
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "dir": "",
  "source": {
   "name": "พระคริสตธรรมคัมภีร์ ฉบับ Thai Common Version 2025 (TCV)",
@@ -58844,6 +58844,1106 @@
    "d": 13.76,
    "chars": 181,
    "h": "sha256:a36cd70db9182d87"
+  },
+  "Rev.2.1": {
+   "ref": "วิวรณ์ 2:1",
+   "osis": "Rev",
+   "c": 2,
+   "v": 1,
+   "file": "Rev.2.1.puck.mp3",
+   "d": 11.08,
+   "chars": 153,
+   "h": "sha256:8f4e3f2d79f652b7"
+  },
+  "Rev.2.2": {
+   "ref": "วิวรณ์ 2:2",
+   "osis": "Rev",
+   "c": 2,
+   "v": 2,
+   "file": "Rev.2.2.puck.mp3",
+   "d": 14.36,
+   "chars": 158,
+   "h": "sha256:4d8fcc77df8415f7"
+  },
+  "Rev.2.3": {
+   "ref": "วิวรณ์ 2:3",
+   "osis": "Rev",
+   "c": 2,
+   "v": 3,
+   "file": "Rev.2.3.puck.mp3",
+   "d": 6.6,
+   "chars": 76,
+   "h": "sha256:647e0239ee08d4f2"
+  },
+  "Rev.2.4": {
+   "ref": "วิวรณ์ 2:4",
+   "osis": "Rev",
+   "c": 2,
+   "v": 4,
+   "file": "Rev.2.4.puck.mp3",
+   "d": 5.32,
+   "chars": 63,
+   "h": "sha256:0c6dc0a9c755cb0d"
+  },
+  "Rev.2.5": {
+   "ref": "วิวรณ์ 2:5",
+   "osis": "Rev",
+   "c": 2,
+   "v": 5,
+   "file": "Rev.2.5.puck.mp3",
+   "d": 14.96,
+   "chars": 151,
+   "h": "sha256:bc184b6661b5b1c7"
+  },
+  "Rev.2.6": {
+   "ref": "วิวรณ์ 2:6",
+   "osis": "Rev",
+   "c": 2,
+   "v": 6,
+   "file": "Rev.2.6.puck.mp3",
+   "d": 8.08,
+   "chars": 88,
+   "h": "sha256:7947e012010abdf9"
+  },
+  "Rev.2.7": {
+   "ref": "วิวรณ์ 2:7",
+   "osis": "Rev",
+   "c": 2,
+   "v": 7,
+   "file": "Rev.2.7.puck.mp3",
+   "d": 12.4,
+   "chars": 136,
+   "h": "sha256:5962e156c005d9c3"
+  },
+  "Rev.2.8": {
+   "ref": "วิวรณ์ 2:8",
+   "osis": "Rev",
+   "c": 2,
+   "v": 8,
+   "file": "Rev.2.8.puck.mp3",
+   "d": 11.56,
+   "chars": 141,
+   "h": "sha256:5df09f3ded1c43eb"
+  },
+  "Rev.2.9": {
+   "ref": "วิวรณ์ 2:9",
+   "osis": "Rev",
+   "c": 2,
+   "v": 9,
+   "file": "Rev.2.9.puck.mp3",
+   "d": 10.72,
+   "chars": 141,
+   "h": "sha256:f7640066619f9601"
+  },
+  "Rev.2.10": {
+   "ref": "วิวรณ์ 2:10",
+   "osis": "Rev",
+   "c": 2,
+   "v": 10,
+   "file": "Rev.2.10.puck.mp3",
+   "d": 17.6,
+   "chars": 199,
+   "h": "sha256:07b13a6e4fb5628b"
+  },
+  "Rev.2.11": {
+   "ref": "วิวรณ์ 2:11",
+   "osis": "Rev",
+   "c": 2,
+   "v": 11,
+   "file": "Rev.2.11.puck.mp3",
+   "d": 8.88,
+   "chars": 107,
+   "h": "sha256:751dfadb264364c1"
+  },
+  "Rev.2.12": {
+   "ref": "วิวรณ์ 2:12",
+   "osis": "Rev",
+   "c": 2,
+   "v": 12,
+   "file": "Rev.2.12.puck.mp3",
+   "d": 8.52,
+   "chars": 97,
+   "h": "sha256:53924ff7b02ebcb2"
+  },
+  "Rev.2.13": {
+   "ref": "วิวรณ์ 2:13",
+   "osis": "Rev",
+   "c": 2,
+   "v": 13,
+   "file": "Rev.2.13.puck.mp3",
+   "d": 18.68,
+   "chars": 212,
+   "h": "sha256:8ee6378c1103dd90"
+  },
+  "Rev.2.14": {
+   "ref": "วิวรณ์ 2:14",
+   "osis": "Rev",
+   "c": 2,
+   "v": 14,
+   "file": "Rev.2.14.puck.mp3",
+   "d": 14.6,
+   "chars": 149,
+   "h": "sha256:92beb75366694fc4"
+  },
+  "Rev.2.15": {
+   "ref": "วิวรณ์ 2:15",
+   "osis": "Rev",
+   "c": 2,
+   "v": 15,
+   "file": "Rev.2.15.puck.mp3",
+   "d": 5.28,
+   "chars": 59,
+   "h": "sha256:be4225f808121f3c"
+  },
+  "Rev.2.16": {
+   "ref": "วิวรณ์ 2:16",
+   "osis": "Rev",
+   "c": 2,
+   "v": 16,
+   "file": "Rev.2.16.puck.mp3",
+   "d": 7.76,
+   "chars": 91,
+   "h": "sha256:822dc6c0c9942a66"
+  },
+  "Rev.2.17": {
+   "ref": "วิวรณ์ 2:17",
+   "osis": "Rev",
+   "c": 2,
+   "v": 17,
+   "file": "Rev.2.17.puck.mp3",
+   "d": 14.52,
+   "chars": 158,
+   "h": "sha256:faf0a276f41e2c29"
+  },
+  "Rev.2.18": {
+   "ref": "วิวรณ์ 2:18",
+   "osis": "Rev",
+   "c": 2,
+   "v": 18,
+   "file": "Rev.2.18.puck.mp3",
+   "d": 11.8,
+   "chars": 150,
+   "h": "sha256:39e1543cd7ff826b"
+  },
+  "Rev.2.19": {
+   "ref": "วิวรณ์ 2:19",
+   "osis": "Rev",
+   "c": 2,
+   "v": 19,
+   "file": "Rev.2.19.puck.mp3",
+   "d": 10.68,
+   "chars": 129,
+   "h": "sha256:d5a108a070f55723"
+  },
+  "Rev.2.20": {
+   "ref": "วิวรณ์ 2:20",
+   "osis": "Rev",
+   "c": 2,
+   "v": 20,
+   "file": "Rev.2.20.puck.mp3",
+   "d": 15.76,
+   "chars": 161,
+   "h": "sha256:7d1d23cd1c1a9db2"
+  },
+  "Rev.2.21": {
+   "ref": "วิวรณ์ 2:21",
+   "osis": "Rev",
+   "c": 2,
+   "v": 21,
+   "file": "Rev.2.21.puck.mp3",
+   "d": 4.52,
+   "chars": 53,
+   "h": "sha256:f9330026aecb9831"
+  },
+  "Rev.2.22": {
+   "ref": "วิวรณ์ 2:22",
+   "osis": "Rev",
+   "c": 2,
+   "v": 22,
+   "file": "Rev.2.22.puck.mp3",
+   "d": 10.52,
+   "chars": 125,
+   "h": "sha256:7bfef49b08296c95"
+  },
+  "Rev.2.23": {
+   "ref": "วิวรณ์ 2:23",
+   "osis": "Rev",
+   "c": 2,
+   "v": 23,
+   "file": "Rev.2.23.puck.mp3",
+   "d": 10.36,
+   "chars": 122,
+   "h": "sha256:ec7d787c75e6df51"
+  },
+  "Rev.2.24": {
+   "ref": "วิวรณ์ 2:24",
+   "osis": "Rev",
+   "c": 2,
+   "v": 24,
+   "file": "Rev.2.24.puck.mp3",
+   "d": 12.28,
+   "chars": 168,
+   "h": "sha256:7266e2dc9881de0d"
+  },
+  "Rev.2.25": {
+   "ref": "วิวรณ์ 2:25",
+   "osis": "Rev",
+   "c": 2,
+   "v": 25,
+   "file": "Rev.2.25.puck.mp3",
+   "d": 3.44,
+   "chars": 45,
+   "h": "sha256:c41fcd8736538b5b"
+  },
+  "Rev.2.26": {
+   "ref": "วิวรณ์ 2:26",
+   "osis": "Rev",
+   "c": 2,
+   "v": 26,
+   "file": "Rev.2.26.puck.mp3",
+   "d": 8.2,
+   "chars": 93,
+   "h": "sha256:cee8ab7be2e58473"
+  },
+  "Rev.2.27": {
+   "ref": "วิวรณ์ 2:27",
+   "osis": "Rev",
+   "c": 2,
+   "v": 27,
+   "file": "Rev.2.27.puck.mp3",
+   "d": 11.4,
+   "chars": 134,
+   "h": "sha256:c91bf440950e6f99"
+  },
+  "Rev.2.28": {
+   "ref": "วิวรณ์ 2:28",
+   "osis": "Rev",
+   "c": 2,
+   "v": 28,
+   "file": "Rev.2.28.puck.mp3",
+   "d": 2.44,
+   "chars": 33,
+   "h": "sha256:2f03f01391172fa0"
+  },
+  "Rev.2.29": {
+   "ref": "วิวรณ์ 2:29",
+   "osis": "Rev",
+   "c": 2,
+   "v": 29,
+   "file": "Rev.2.29.puck.mp3",
+   "d": 4.72,
+   "chars": 56,
+   "h": "sha256:2f63b8d2f6869c05"
+  },
+  "Rev.3.1": {
+   "ref": "วิวรณ์ 3:1",
+   "osis": "Rev",
+   "c": 3,
+   "v": 1,
+   "file": "Rev.3.1.puck.mp3",
+   "d": 15.16,
+   "chars": 192,
+   "h": "sha256:1a98a8a5c01b6ae9"
+  },
+  "Rev.3.2": {
+   "ref": "วิวรณ์ 3:2",
+   "osis": "Rev",
+   "c": 3,
+   "v": 2,
+   "file": "Rev.3.2.puck.mp3",
+   "d": 9.2,
+   "chars": 104,
+   "h": "sha256:20381ed9a1888f41"
+  },
+  "Rev.3.3": {
+   "ref": "วิวรณ์ 3:3",
+   "osis": "Rev",
+   "c": 3,
+   "v": 3,
+   "file": "Rev.3.3.puck.mp3",
+   "d": 12.36,
+   "chars": 149,
+   "h": "sha256:08e9eb5e5c2f898b"
+  },
+  "Rev.3.4": {
+   "ref": "วิวรณ์ 3:4",
+   "osis": "Rev",
+   "c": 3,
+   "v": 4,
+   "file": "Rev.3.4.puck.mp3",
+   "d": 12.08,
+   "chars": 133,
+   "h": "sha256:549430c0396cba9b"
+  },
+  "Rev.3.5": {
+   "ref": "วิวรณ์ 3:5",
+   "osis": "Rev",
+   "c": 3,
+   "v": 5,
+   "file": "Rev.3.5.puck.mp3",
+   "d": 13.84,
+   "chars": 158,
+   "h": "sha256:9a62f2fe025f29f3"
+  },
+  "Rev.3.6": {
+   "ref": "วิวรณ์ 3:6",
+   "osis": "Rev",
+   "c": 3,
+   "v": 6,
+   "file": "Rev.3.6.puck.mp3",
+   "d": 4.48,
+   "chars": 55,
+   "h": "sha256:296587c6cff412ed"
+  },
+  "Rev.3.7": {
+   "ref": "วิวรณ์ 3:7",
+   "osis": "Rev",
+   "c": 3,
+   "v": 7,
+   "file": "Rev.3.7.puck.mp3",
+   "d": 16.88,
+   "chars": 205,
+   "h": "sha256:a166660ad9e50c09"
+  },
+  "Rev.3.8": {
+   "ref": "วิวรณ์ 3:8",
+   "osis": "Rev",
+   "c": 3,
+   "v": 8,
+   "file": "Rev.3.8.puck.mp3",
+   "d": 13.12,
+   "chars": 158,
+   "h": "sha256:5a522150db55a72e"
+  },
+  "Rev.3.9": {
+   "ref": "วิวรณ์ 3:9",
+   "osis": "Rev",
+   "c": 3,
+   "v": 9,
+   "file": "Rev.3.9.puck.mp3",
+   "d": 12.48,
+   "chars": 145,
+   "h": "sha256:f2bcbda976f0ccce"
+  },
+  "Rev.3.10": {
+   "ref": "วิวรณ์ 3:10",
+   "osis": "Rev",
+   "c": 3,
+   "v": 10,
+   "file": "Rev.3.10.puck.mp3",
+   "d": 10.76,
+   "chars": 129,
+   "h": "sha256:261c4ecf7dacbb38"
+  },
+  "Rev.3.11": {
+   "ref": "วิวรณ์ 3:11",
+   "osis": "Rev",
+   "c": 3,
+   "v": 11,
+   "file": "Rev.3.11.puck.mp3",
+   "d": 6.44,
+   "chars": 77,
+   "h": "sha256:d2ba0392e401be07"
+  },
+  "Rev.3.12": {
+   "ref": "วิวรณ์ 3:12",
+   "osis": "Rev",
+   "c": 3,
+   "v": 12,
+   "file": "Rev.3.12.puck.mp3",
+   "d": 22.68,
+   "chars": 248,
+   "h": "sha256:58bc7e3545af39e1"
+  },
+  "Rev.3.13": {
+   "ref": "วิวรณ์ 3:13",
+   "osis": "Rev",
+   "c": 3,
+   "v": 13,
+   "file": "Rev.3.13.puck.mp3",
+   "d": 4.48,
+   "chars": 55,
+   "h": "sha256:296587c6cff412ed"
+  },
+  "Rev.3.14": {
+   "ref": "วิวรณ์ 3:14",
+   "osis": "Rev",
+   "c": 3,
+   "v": 14,
+   "file": "Rev.3.14.puck.mp3",
+   "d": 14.48,
+   "chars": 177,
+   "h": "sha256:842219a2d4382cfe"
+  },
+  "Rev.3.15": {
+   "ref": "วิวรณ์ 3:15",
+   "osis": "Rev",
+   "c": 3,
+   "v": 15,
+   "file": "Rev.3.15.puck.mp3",
+   "d": 6.76,
+   "chars": 87,
+   "h": "sha256:6692a3f4f3e80166"
+  },
+  "Rev.3.16": {
+   "ref": "วิวรณ์ 3:16",
+   "osis": "Rev",
+   "c": 3,
+   "v": 16,
+   "file": "Rev.3.16.puck.mp3",
+   "d": 6.2,
+   "chars": 61,
+   "h": "sha256:bcc10ea2dc7238bc"
+  },
+  "Rev.3.17": {
+   "ref": "วิวรณ์ 3:17",
+   "osis": "Rev",
+   "c": 3,
+   "v": 17,
+   "file": "Rev.3.17.puck.mp3",
+   "d": 13.24,
+   "chars": 139,
+   "h": "sha256:2bfb9ac3a8d6c9b9"
+  },
+  "Rev.3.18": {
+   "ref": "วิวรณ์ 3:18",
+   "osis": "Rev",
+   "c": 3,
+   "v": 18,
+   "file": "Rev.3.18.puck.mp3",
+   "d": 13.08,
+   "chars": 166,
+   "h": "sha256:50abb76bba71122b"
+  },
+  "Rev.3.19": {
+   "ref": "วิวรณ์ 3:19",
+   "osis": "Rev",
+   "c": 3,
+   "v": 19,
+   "file": "Rev.3.19.puck.mp3",
+   "d": 6.84,
+   "chars": 69,
+   "h": "sha256:be834727fd11f101"
+  },
+  "Rev.3.20": {
+   "ref": "วิวรณ์ 3:20",
+   "osis": "Rev",
+   "c": 3,
+   "v": 20,
+   "file": "Rev.3.20.puck.mp3",
+   "d": 10.64,
+   "chars": 136,
+   "h": "sha256:1f1bb7eeea9db71b"
+  },
+  "Rev.3.21": {
+   "ref": "วิวรณ์ 3:21",
+   "osis": "Rev",
+   "c": 3,
+   "v": 21,
+   "file": "Rev.3.21.puck.mp3",
+   "d": 9.36,
+   "chars": 123,
+   "h": "sha256:3eb2f2dfa3ee74a7"
+  },
+  "Rev.3.22": {
+   "ref": "วิวรณ์ 3:22",
+   "osis": "Rev",
+   "c": 3,
+   "v": 22,
+   "file": "Rev.3.22.puck.mp3",
+   "d": 4.72,
+   "chars": 56,
+   "h": "sha256:2f63b8d2f6869c05"
+  },
+  "Rev.4.1": {
+   "ref": "วิวรณ์ 4:1",
+   "osis": "Rev",
+   "c": 4,
+   "v": 1,
+   "file": "Rev.4.1.puck.mp3",
+   "d": 15.68,
+   "chars": 213,
+   "h": "sha256:203359c3a85d0b71"
+  },
+  "Rev.4.2": {
+   "ref": "วิวรณ์ 4:2",
+   "osis": "Rev",
+   "c": 4,
+   "v": 2,
+   "file": "Rev.4.2.puck.mp3",
+   "d": 8.52,
+   "chars": 107,
+   "h": "sha256:85eb0b59192f6c45"
+  },
+  "Rev.4.3": {
+   "ref": "วิวรณ์ 4:3",
+   "osis": "Rev",
+   "c": 4,
+   "v": 3,
+   "file": "Rev.4.3.puck.mp3",
+   "d": 8.64,
+   "chars": 78,
+   "h": "sha256:a1204096c081b37c"
+  },
+  "Rev.4.4": {
+   "ref": "วิวรณ์ 4:4",
+   "osis": "Rev",
+   "c": 4,
+   "v": 4,
+   "file": "Rev.4.4.puck.mp3",
+   "d": 10.04,
+   "chars": 113,
+   "h": "sha256:ced5485d3fd73e63"
+  },
+  "Rev.4.5": {
+   "ref": "วิวรณ์ 4:5",
+   "osis": "Rev",
+   "c": 4,
+   "v": 5,
+   "file": "Rev.4.5.puck.mp3",
+   "d": 9.08,
+   "chars": 114,
+   "h": "sha256:1d1e251e1d7e16c5"
+  },
+  "Rev.4.6": {
+   "ref": "วิวรณ์ 4:6",
+   "osis": "Rev",
+   "c": 4,
+   "v": 6,
+   "file": "Rev.4.6.puck.mp3",
+   "d": 14.04,
+   "chars": 158,
+   "h": "sha256:baf6fab346073ca2"
+  },
+  "Rev.4.7": {
+   "ref": "วิวรณ์ 4:7",
+   "osis": "Rev",
+   "c": 4,
+   "v": 7,
+   "file": "Rev.4.7.puck.mp3",
+   "d": 9.08,
+   "chars": 86,
+   "h": "sha256:e51925c0c68769fe"
+  },
+  "Rev.4.8": {
+   "ref": "วิวรณ์ 4:8",
+   "osis": "Rev",
+   "c": 4,
+   "v": 8,
+   "file": "Rev.4.8.puck.mp3",
+   "d": 20.4,
+   "chars": 225,
+   "h": "sha256:13ca0cf8297579f1"
+  },
+  "Rev.4.9": {
+   "ref": "วิวรณ์ 4:9",
+   "osis": "Rev",
+   "c": 4,
+   "v": 9,
+   "file": "Rev.4.9.puck.mp3",
+   "d": 10.16,
+   "chars": 110,
+   "h": "sha256:f8ecc5f6a3ccc412"
+  },
+  "Rev.4.10": {
+   "ref": "วิวรณ์ 4:10",
+   "osis": "Rev",
+   "c": 4,
+   "v": 10,
+   "file": "Rev.4.10.puck.mp3",
+   "d": 12.28,
+   "chars": 149,
+   "h": "sha256:2960a3d89ecbd1de"
+  },
+  "Rev.4.11": {
+   "ref": "วิวรณ์ 4:11",
+   "osis": "Rev",
+   "c": 4,
+   "v": 11,
+   "file": "Rev.4.11.puck.mp3",
+   "d": 14.4,
+   "chars": 176,
+   "h": "sha256:7303302d2e1998ba"
+  },
+  "Rev.5.1": {
+   "ref": "วิวรณ์ 5:1",
+   "osis": "Rev",
+   "c": 5,
+   "v": 1,
+   "file": "Rev.5.1.puck.mp3",
+   "d": 9.4,
+   "chars": 122,
+   "h": "sha256:d5bf92b3c72173ef"
+  },
+  "Rev.5.2": {
+   "ref": "วิวรณ์ 5:2",
+   "osis": "Rev",
+   "c": 5,
+   "v": 2,
+   "file": "Rev.5.2.puck.mp3",
+   "d": 8.2,
+   "chars": 108,
+   "h": "sha256:33df481ef1db6e21"
+  },
+  "Rev.5.3": {
+   "ref": "วิวรณ์ 5:3",
+   "osis": "Rev",
+   "c": 5,
+   "v": 3,
+   "file": "Rev.5.3.puck.mp3",
+   "d": 8.24,
+   "chars": 102,
+   "h": "sha256:17fa265f4c1fead2"
+  },
+  "Rev.5.4": {
+   "ref": "วิวรณ์ 5:4",
+   "osis": "Rev",
+   "c": 5,
+   "v": 4,
+   "file": "Rev.5.4.puck.mp3",
+   "d": 6.6,
+   "chars": 76,
+   "h": "sha256:8dba4d71cb9a0239"
+  },
+  "Rev.5.5": {
+   "ref": "วิวรณ์ 5:5",
+   "osis": "Rev",
+   "c": 5,
+   "v": 5,
+   "file": "Rev.5.5.puck.mp3",
+   "d": 14.48,
+   "chars": 168,
+   "h": "sha256:6fdf7c0827f1a726"
+  },
+  "Rev.5.6": {
+   "ref": "วิวรณ์ 5:6",
+   "osis": "Rev",
+   "c": 5,
+   "v": 6,
+   "file": "Rev.5.6.puck.mp3",
+   "d": 18.36,
+   "chars": 228,
+   "h": "sha256:434f0efd260e34ea"
+  },
+  "Rev.5.7": {
+   "ref": "วิวรณ์ 5:7",
+   "osis": "Rev",
+   "c": 5,
+   "v": 7,
+   "file": "Rev.5.7.puck.mp3",
+   "d": 6.04,
+   "chars": 72,
+   "h": "sha256:44ddb08398110ac1"
+  },
+  "Rev.5.8": {
+   "ref": "วิวรณ์ 5:8",
+   "osis": "Rev",
+   "c": 5,
+   "v": 8,
+   "file": "Rev.5.8.puck.mp3",
+   "d": 17.32,
+   "chars": 187,
+   "h": "sha256:2be05a988fe5c857"
+  },
+  "Rev.5.9": {
+   "ref": "วิวรณ์ 5:9",
+   "osis": "Rev",
+   "c": 5,
+   "v": 9,
+   "file": "Rev.5.9.puck.mp3",
+   "d": 17.76,
+   "chars": 193,
+   "h": "sha256:1d72f1545e58172f"
+  },
+  "Rev.5.10": {
+   "ref": "วิวรณ์ 5:10",
+   "osis": "Rev",
+   "c": 5,
+   "v": 10,
+   "file": "Rev.5.10.puck.mp3",
+   "d": 7.36,
+   "chars": 87,
+   "h": "sha256:35fc3bd2d54ed8a2"
+  },
+  "Rev.5.11": {
+   "ref": "วิวรณ์ 5:11",
+   "osis": "Rev",
+   "c": 5,
+   "v": 11,
+   "file": "Rev.5.11.puck.mp3",
+   "d": 9.32,
+   "chars": 123,
+   "h": "sha256:1b5306597f6c01b2"
+  },
+  "Rev.5.12": {
+   "ref": "วิวรณ์ 5:12",
+   "osis": "Rev",
+   "c": 5,
+   "v": 12,
+   "file": "Rev.5.12.puck.mp3",
+   "d": 10.44,
+   "chars": 130,
+   "h": "sha256:7d6444257eea585f"
+  },
+  "Rev.5.13": {
+   "ref": "วิวรณ์ 5:13",
+   "osis": "Rev",
+   "c": 5,
+   "v": 13,
+   "file": "Rev.5.13.puck.mp3",
+   "d": 19.0,
+   "chars": 229,
+   "h": "sha256:7850529fa47b9a9e"
+  },
+  "Rev.5.14": {
+   "ref": "วิวรณ์ 5:14",
+   "osis": "Rev",
+   "c": 5,
+   "v": 14,
+   "file": "Rev.5.14.puck.mp3",
+   "d": 6.12,
+   "chars": 68,
+   "h": "sha256:00f00f67c31fc6a4"
+  },
+  "Rev.6.1": {
+   "ref": "วิวรณ์ 6:1",
+   "osis": "Rev",
+   "c": 6,
+   "v": 1,
+   "file": "Rev.6.1.puck.mp3",
+   "d": 11.92,
+   "chars": 140,
+   "h": "sha256:5c2f77d0a4bdce8b"
+  },
+  "Rev.6.2": {
+   "ref": "วิวรณ์ 6:2",
+   "osis": "Rev",
+   "c": 6,
+   "v": 2,
+   "file": "Rev.6.2.puck.mp3",
+   "d": 12.32,
+   "chars": 117,
+   "h": "sha256:b841ea447e7c85b7"
+  },
+  "Rev.6.3": {
+   "ref": "วิวรณ์ 6:3",
+   "osis": "Rev",
+   "c": 6,
+   "v": 3,
+   "file": "Rev.6.3.puck.mp3",
+   "d": 7.56,
+   "chars": 92,
+   "h": "sha256:80c44fd21a854d89"
+  },
+  "Rev.6.4": {
+   "ref": "วิวรณ์ 6:4",
+   "osis": "Rev",
+   "c": 6,
+   "v": 4,
+   "file": "Rev.6.4.puck.mp3",
+   "d": 11.24,
+   "chars": 133,
+   "h": "sha256:66ea16a7cef35c6c"
+  },
+  "Rev.6.5": {
+   "ref": "วิวรณ์ 6:5",
+   "osis": "Rev",
+   "c": 6,
+   "v": 5,
+   "file": "Rev.6.5.puck.mp3",
+   "d": 15.16,
+   "chars": 162,
+   "h": "sha256:af48e4e24a633590"
+  },
+  "Rev.6.6": {
+   "ref": "วิวรณ์ 6:6",
+   "osis": "Rev",
+   "c": 6,
+   "v": 6,
+   "file": "Rev.6.6.puck.mp3",
+   "d": 14.2,
+   "chars": 178,
+   "h": "sha256:27e5a9cd7b37688f"
+  },
+  "Rev.6.7": {
+   "ref": "วิวรณ์ 6:7",
+   "osis": "Rev",
+   "c": 6,
+   "v": 7,
+   "file": "Rev.6.7.puck.mp3",
+   "d": 7.16,
+   "chars": 88,
+   "h": "sha256:62b20449f7f410dc"
+  },
+  "Rev.6.8": {
+   "ref": "วิวรณ์ 6:8",
+   "osis": "Rev",
+   "c": 6,
+   "v": 8,
+   "file": "Rev.6.8.puck.mp3",
+   "d": 20.52,
+   "chars": 214,
+   "h": "sha256:d89864e76ef3bc17"
+  },
+  "Rev.6.9": {
+   "ref": "วิวรณ์ 6:9",
+   "osis": "Rev",
+   "c": 6,
+   "v": 9,
+   "file": "Rev.6.9.puck.mp3",
+   "d": 12.0,
+   "chars": 133,
+   "h": "sha256:75e69f9653d1913a"
+  },
+  "Rev.6.10": {
+   "ref": "วิวรณ์ 6:10",
+   "osis": "Rev",
+   "c": 6,
+   "v": 10,
+   "file": "Rev.6.10.puck.mp3",
+   "d": 12.88,
+   "chars": 151,
+   "h": "sha256:75b31b5c8f2d4fd0"
+  },
+  "Rev.6.11": {
+   "ref": "วิวรณ์ 6:11",
+   "osis": "Rev",
+   "c": 6,
+   "v": 11,
+   "file": "Rev.6.11.puck.mp3",
+   "d": 10.4,
+   "chars": 130,
+   "h": "sha256:be54bb580bf76652"
+  },
+  "Rev.6.12": {
+   "ref": "วิวรณ์ 6:12",
+   "osis": "Rev",
+   "c": 6,
+   "v": 12,
+   "file": "Rev.6.12.puck.mp3",
+   "d": 13.76,
+   "chars": 138,
+   "h": "sha256:3b2004a6f22c61ba"
+  },
+  "Rev.6.13": {
+   "ref": "วิวรณ์ 6:13",
+   "osis": "Rev",
+   "c": 6,
+   "v": 13,
+   "file": "Rev.6.13.puck.mp3",
+   "d": 6.72,
+   "chars": 74,
+   "h": "sha256:523f0df9243c92d4"
+  },
+  "Rev.6.14": {
+   "ref": "วิวรณ์ 6:14",
+   "osis": "Rev",
+   "c": 6,
+   "v": 14,
+   "file": "Rev.6.14.puck.mp3",
+   "d": 7.48,
+   "chars": 80,
+   "h": "sha256:509bcf93a1798d5b"
+  },
+  "Rev.6.15": {
+   "ref": "วิวรณ์ 6:15",
+   "osis": "Rev",
+   "c": 6,
+   "v": 15,
+   "file": "Rev.6.15.puck.mp3",
+   "d": 10.96,
+   "chars": 121,
+   "h": "sha256:db72c38dd0d42c68"
+  },
+  "Rev.6.16": {
+   "ref": "วิวรณ์ 6:16",
+   "osis": "Rev",
+   "c": 6,
+   "v": 16,
+   "file": "Rev.6.16.puck.mp3",
+   "d": 11.4,
+   "chars": 125,
+   "h": "sha256:f3431b03c2c89eae"
+  },
+  "Rev.6.17": {
+   "ref": "วิวรณ์ 6:17",
+   "osis": "Rev",
+   "c": 6,
+   "v": 17,
+   "file": "Rev.6.17.puck.mp3",
+   "d": 5.68,
+   "chars": 73,
+   "h": "sha256:a8c566df069635ab"
+  },
+  "Rev.7.1": {
+   "ref": "วิวรณ์ 7:1",
+   "osis": "Rev",
+   "c": 7,
+   "v": 1,
+   "file": "Rev.7.1.puck.mp3",
+   "d": 10.16,
+   "chars": 111,
+   "h": "sha256:090d4a9c2a07ffff"
+  },
+  "Rev.7.2": {
+   "ref": "วิวรณ์ 7:2",
+   "osis": "Rev",
+   "c": 7,
+   "v": 2,
+   "file": "Rev.7.2.puck.mp3",
+   "d": 13.88,
+   "chars": 177,
+   "h": "sha256:13de6674e072830f"
+  },
+  "Rev.7.3": {
+   "ref": "วิวรณ์ 7:3",
+   "osis": "Rev",
+   "c": 7,
+   "v": 3,
+   "file": "Rev.7.3.puck.mp3",
+   "d": 8.48,
+   "chars": 101,
+   "h": "sha256:e4f55e42309556e3"
+  },
+  "Rev.7.4": {
+   "ref": "วิวรณ์ 7:4",
+   "osis": "Rev",
+   "c": 7,
+   "v": 4,
+   "file": "Rev.7.4.puck.mp3",
+   "d": 7.72,
+   "chars": 77,
+   "h": "sha256:23f136ef8e5324e5"
+  },
+  "Rev.7.5": {
+   "ref": "วิวรณ์ 7:5",
+   "osis": "Rev",
+   "c": 7,
+   "v": 5,
+   "file": "Rev.7.5.puck.mp3",
+   "d": 9.96,
+   "chars": 77,
+   "h": "sha256:98a9637340b9ba02"
+  },
+  "Rev.7.6": {
+   "ref": "วิวรณ์ 7:6",
+   "osis": "Rev",
+   "c": 7,
+   "v": 6,
+   "file": "Rev.7.6.puck.mp3",
+   "d": 8.32,
+   "chars": 63,
+   "h": "sha256:a9ac66c24a911911"
+  },
+  "Rev.7.7": {
+   "ref": "วิวรณ์ 7:7",
+   "osis": "Rev",
+   "c": 7,
+   "v": 7,
+   "file": "Rev.7.7.puck.mp3",
+   "d": 9.28,
+   "chars": 61,
+   "h": "sha256:9c9e7af87d24eeb7"
+  },
+  "Rev.7.8": {
+   "ref": "วิวรณ์ 7:8",
+   "osis": "Rev",
+   "c": 7,
+   "v": 8,
+   "file": "Rev.7.8.puck.mp3",
+   "d": 9.2,
+   "chars": 64,
+   "h": "sha256:3978441f3bb6efc0"
+  },
+  "Rev.7.9": {
+   "ref": "วิวรณ์ 7:9",
+   "osis": "Rev",
+   "c": 7,
+   "v": 9,
+   "file": "Rev.7.9.puck.mp3",
+   "d": 15.96,
+   "chars": 187,
+   "h": "sha256:18079bac3bcf1219"
+  },
+  "Rev.7.10": {
+   "ref": "วิวรณ์ 7:10",
+   "osis": "Rev",
+   "c": 7,
+   "v": 10,
+   "file": "Rev.7.10.puck.mp3",
+   "d": 7.8,
+   "chars": 95,
+   "h": "sha256:a6e2cdb01d13dda7"
+  },
+  "Rev.7.11": {
+   "ref": "วิวรณ์ 7:11",
+   "osis": "Rev",
+   "c": 7,
+   "v": 11,
+   "file": "Rev.7.11.puck.mp3",
+   "d": 11.84,
+   "chars": 132,
+   "h": "sha256:f3a9842fd9a6bf51"
+  },
+  "Rev.7.12": {
+   "ref": "วิวรณ์ 7:12",
+   "osis": "Rev",
+   "c": 7,
+   "v": 12,
+   "file": "Rev.7.12.puck.mp3",
+   "d": 12.8,
+   "chars": 125,
+   "h": "sha256:ae498192046e25dc"
+  },
+  "Rev.7.13": {
+   "ref": "วิวรณ์ 7:13",
+   "osis": "Rev",
+   "c": 7,
+   "v": 13,
+   "file": "Rev.7.13.puck.mp3",
+   "d": 8.68,
+   "chars": 88,
+   "h": "sha256:5f923f7c2f622ebb"
+  },
+  "Rev.7.14": {
+   "ref": "วิวรณ์ 7:14",
+   "osis": "Rev",
+   "c": 7,
+   "v": 14,
+   "file": "Rev.7.14.puck.mp3",
+   "d": 14.68,
+   "chars": 169,
+   "h": "sha256:ee081335998522a0"
+  },
+  "Rev.7.15": {
+   "ref": "วิวรณ์ 7:15",
+   "osis": "Rev",
+   "c": 7,
+   "v": 15,
+   "file": "Rev.7.15.puck.mp3",
+   "d": 11.44,
+   "chars": 157,
+   "h": "sha256:eaef00b6dd273de0"
+  },
+  "Rev.7.16": {
+   "ref": "วิวรณ์ 7:16",
+   "osis": "Rev",
+   "c": 7,
+   "v": 16,
+   "file": "Rev.7.16.puck.mp3",
+   "d": 8.52,
+   "chars": 93,
+   "h": "sha256:b1f7bc6ef897817b"
+  },
+  "Rev.7.17": {
+   "ref": "วิวรณ์ 7:17",
+   "osis": "Rev",
+   "c": 7,
+   "v": 17,
+   "file": "Rev.7.17.puck.mp3",
+   "d": 11.4,
+   "chars": 151,
+   "h": "sha256:6ec022f15c3b00f7"
   }
  },
  "gaps": [
@@ -59229,6 +60329,18 @@
     "Rev.1"
    ],
    "chars": 12955
+  },
+  {
+   "date": "2026-12-12",
+   "chapters": [
+    "Rev.2",
+    "Rev.3",
+    "Rev.4",
+    "Rev.5",
+    "Rev.6",
+    "Rev.7"
+   ],
+   "chars": 13769
   }
  ]
 }
