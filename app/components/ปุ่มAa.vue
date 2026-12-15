@@ -16,6 +16,7 @@ import { Button } from '~/components/ui/button'
 import กล่องเด้ง from '~/components/กล่องเด้ง.vue'
 import { ใช้ขนาดตัวอักษร } from '~/composables/ขนาดตัวอักษร'
 import { ใช้แบบตัวอักษรไทย } from '~/composables/แบบตัวอักษรไทย'
+import { ใช้เลื่อนจอตามเสียง } from '~/composables/เลื่อนจอตามเสียง'
 import { ถ้อยคำแผงAa } from '~/utils/ถ้อยคำแผงAa'
 import type { แบบตัวอักษร as แบบตัวอักษรที่เลือก } from '~/utils/แบบตัวอักษรไทย'
 
@@ -58,6 +59,19 @@ function กดลูกศรหนา(e: KeyboardEvent) {
   const ค่าใหม่ = !แบบตัวอักษร.หนา.value
   แบบตัวอักษร.เลือกหนา(ค่าใหม่)
   ;(e.currentTarget as HTMLElement).querySelector<HTMLElement>(`[data-หนา="${ค่าใหม่ ? 'หนา' : 'ปกติ'}"]`)?.focus()
+}
+/** ⭐ ตัวเลือกเลื่อนจอตามเสียง (15 ธ.ค. 2569) ⇒ เลื่อนตามซ้าย (ค่าเริ่มต้น) ไม่เลื่อนขวา */
+const เลื่อน = ใช้เลื่อนจอตามเสียง()
+const ตัวเลือกเลื่อน = [
+  { ค่า: true, ชื่อ: ถ้อยคำแผงAa.เลื่อนตาม, ป้าย: 'เลื่อนตาม' },
+  { ค่า: false, ชื่อ: ถ้อยคำแผงAa.ไม่เลื่อน, ป้าย: 'ไม่เลื่อน' },
+]
+function กดลูกศรเลื่อน(e: KeyboardEvent) {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
+  e.preventDefault()
+  const ค่าใหม่ = !เลื่อน.เลื่อนตาม.value
+  เลื่อน.เลือกเลื่อนตาม(ค่าใหม่)
+  ;(e.currentTarget as HTMLElement).querySelector<HTMLElement>(`[data-เลื่อน="${ค่าใหม่ ? 'เลื่อนตาม' : 'ไม่เลื่อน'}"]`)?.focus()
 }
 </script>
 
@@ -141,6 +155,22 @@ function กดลูกศรหนา(e: KeyboardEvent) {
           @click="แบบตัวอักษร.เลือกหนา(ตัว.ค่า)"
         >
           <span class="pk-ตัวอย่างแบบ" :class="{ 'pk-ตัวอย่างหนา': ตัว.ค่า }" aria-hidden="true">{{ ถ้อยคำแผงAa.ตัวอย่างตัวอักษร }}</span>
+          {{ ตัว.ชื่อ }}
+        </Button>
+      </div>
+      <!-- ⭐⭐ **เลื่อนจอตามเสียง** (15 ธ.ค. 2569 ⇒ พี่เอมขอ) ⇒ ทรงเดียวกับกลุ่มความหนา ⇒ กติกาอยู่ที่ `app/composables/เลื่อนจอตามเสียง.ts` -->
+      <p id="pk-หัวเลื่อนตาม" class="pk-หัวเมนู">{{ ถ้อยคำแผงAa.หัวเลื่อนตาม }}</p>
+      <div class="pk-แบบตัวอักษร" role="radiogroup" aria-labelledby="pk-หัวเลื่อนตาม" @keydown="กดลูกศรเลื่อน">
+        <Button
+          v-for="ตัว in ตัวเลือกเลื่อน"
+          :key="ตัว.ป้าย"
+          type="button"
+          role="radio"
+          :data-เลื่อน="ตัว.ป้าย"
+          :aria-checked="เลื่อน.เลื่อนตาม.value === ตัว.ค่า"
+          :tabindex="เลื่อน.เลื่อนตาม.value === ตัว.ค่า ? 0 : -1"
+          @click="เลื่อน.เลือกเลื่อนตาม(ตัว.ค่า)"
+        >
           {{ ตัว.ชื่อ }}
         </Button>
       </div>
