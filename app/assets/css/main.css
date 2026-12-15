@@ -5896,3 +5896,26 @@ body:has(.pk-แผ่นเนื้อความ) {
   border-bottom: 1px solid var(--color-pk-edge);
   margin-bottom: 0.6rem;
 }
+
+/* ⭐ ศัพท์ในแถวรูปผันที่กดดูคำอธิบายได้ (16 ธ.ค. 2569) ⇒ หน้าตาเป็นตัวหนังสือในบรรทัด + เส้นประใต้คำ
+   ⇒ กล่องกดสูงไม่ต่ำกว่า 24 จุด (SC 2.5.8 ⇒ ข้อยกเว้นของข้อความในบรรทัด) ⇒ กางแล้วเส้นทึบ + สีเน้น */
+.pk-ปุ่มศัพท์รูปผัน {
+  display: inline;
+  min-height: 24px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.pk-ปุ่มศัพท์รูปผัน[aria-expanded='true'] {
+  color: var(--color-pk-accent);
+  text-decoration-style: solid;
+}
+.pk-ปุ่มศัพท์รูปผัน:focus-visible {
+  outline: 2px solid var(--color-pk-accent);
+  outline-offset: 2px;
+}

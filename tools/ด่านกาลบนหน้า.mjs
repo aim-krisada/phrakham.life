@@ -391,8 +391,11 @@ async function ตรวจกรีก(พัง = null) {
     const เป้า = แท็บ.locator(`${ก้อนของบท(บทกรีก.บท)} .pk-ข้อคำ[data-ข้อเดิม="${บทกรีก.บท}:11"] .pk-คำ`).nth(3)
     await เป้า.scrollIntoViewIfNeeded()
     await เป้า.click()
+    // ⭐ 16 ธ.ค. 2569 ⇒ ความหมายของกาลซ่อนไว้ก่อน ⇒ กดชื่อกาลในแถวรูปผันแล้วกาง ⇒ ท่าเดียวกับคนอ่าน
     const การ์ดขึ้น = await แท็บ
-      .waitForSelector('[data-การ์ดคำ] [data-กาลในการ์ด] [data-ความหมาย]', { timeout: รอนานสุด })
+      .waitForSelector('[data-การ์ดคำ] [data-ปุ่มศัพท์รูปผัน="กาล"]', { timeout: รอนานสุด })
+      .then((b) => b.click())
+      .then(() => แท็บ.waitForSelector('[data-การ์ดคำ] [data-กาลในการ์ด] [data-ความหมาย]', { timeout: 5000 }))
       .then(() => true)
       .catch(() => false)
     if (พัง === 'การ์ดไม่มีกาล') await แท็บ.evaluate(() => document.querySelector('[data-การ์ดคำ] [data-กาลในการ์ด]')?.remove())
