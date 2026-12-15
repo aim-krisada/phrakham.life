@@ -180,6 +180,8 @@ async function ข้อความที่ควรเป็น(แท็บ,
     let รูปผันข้อความ = null
     if (รูปผัน) {
       const c = รูปผัน.cloneNode(true)
+      // ⭐ 16 ธ.ค. 2569 ⇒ ⓘ กับที่มา MACULA ย้ายมาท้ายแถวนี้ ⇒ ที่มาเป็นของซ่อน ⛔ ใช่ตัวแถว ⇒ ตัดออกก่อนอ่าน
+      for (const x of c.querySelectorAll('[data-ปุ่มที่มาMACULA], [data-ที่มาMACULA]')) x.remove()
       const รหัส = c.querySelector('.pk-รหัสรูปผัน')
       const รหัสข้อความ = รหัส ? ยุบ(รหัส.textContent) : ''
       รหัส?.remove()
@@ -198,6 +200,7 @@ async function ข้อความที่ควรเป็น(แท็บ,
         ? [...เน้น.querySelectorAll('.pk-เน้นในการ์ด:not(.pk-ที่มาในการ์ด)')].map((x) => {
             const c = x.cloneNode(true)
             c.querySelector('.pk-หน้าตาในการ์ด')?.remove()
+            c.querySelector('[data-ปุ่มที่มาเน้น]')?.remove() // ⭐ ⓘ ของที่มา LGNTDF ท้ายตัวสุดท้าย ⛔ ใช่ตัวหนังสือของเครื่องหมาย
             return ยุบ(c.textContent)
           })
         : [],
