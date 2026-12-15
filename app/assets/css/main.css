@@ -5886,3 +5886,13 @@ body:has(.pk-แผ่นเนื้อความ) {
 .pk-ก้อนที่มาแหล่ง > p {
   margin: 0.1rem 0 0.4rem;
 }
+
+/* ⭐ ความหมายในข้อนี้อยู่บนสุดของการ์ด (16 ธ.ค. 2569) ⇒ ⛔ เส้นคั่นด้านบน เพราะต่อจากหัวการ์ดเลย ⇒ เส้นคั่นย้ายไปใต้ก้อน */
+.pk-แหล่งบนสุด {
+  margin-top: 0.2rem;
+  padding-top: 0;
+  border-top: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-pk-edge);
+  margin-bottom: 0.6rem;
+}
