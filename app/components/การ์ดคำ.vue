@@ -144,6 +144,17 @@ const ตารางแหล่ง: Record<string, Partial<Record<'grc' | 'hbo
       ไฟล์: 'abbott-smith',
     },
   },
+  // ⭐ 16 ธ.ค. 2569 ⇒ ตัวเล่ม 1889 สาธารณสมบัติ ⇒ ฉบับดิจิทัลของ Every Promise ประกาศ CC0 ⇒ เหตุผลและที่สุ่มเทียบอยู่หัว `tools/สร้างพจนานุกรม.py`
+  thayer: {
+    grc: {
+      ชื่อ: 'Thayer',
+      สัญญา: 'CC0',
+      ลิงก์สัญญา: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      หมุด: 'thayer',
+      ไฟล์: 'thayer',
+      หมายเหตุ: 'ฉบับดิจิทัลที่ Every Promise ถอดไว้ ⇒ บางจุดพิมพ์ต่างจากเล่มจริงปี 1889 ⇒ เลขบทสดุดีเป็นแบบฉบับกรีกเดิม',
+    },
+  },
   bdb: {
     hbo: {
       ชื่อ: 'BDB (Brown, Driver, Briggs)',
@@ -960,7 +971,7 @@ defineExpose({ แผ่น })
                   ><template v-else-if="ช้[0] === 'ตอน'"
                     ><br /><span class="pk-ป้ายตอนพจนานุกรม">{{ ชื่อตอน[ช้[1]] ?? ช้[1] }}:</span>
                   </template
-                  ><template v-else-if="ช้[0] === 'ข้อ'"><br /><b>{{ ช้[1] }}</b>{{ ' ' }}</template
+                  ><br v-else-if="ช้[0] === 'ย่อหน้า'" /><template v-else-if="ช้[0] === 'ข้อ'"><br /><b>{{ ช้[1] }}</b>{{ ' ' }}</template
                   ><b v-else-if="ช้[0] === 'คำ' || ช้[0] === 'หัว'" :lang="ภาษา">{{ ช้[1] }}</b
                   ><i v-else-if="ช้[0] === 'อ่าน'">{{ ` ${ช้[1]} ` }}</i
                   ><span v-else-if="ช้[0] === 'เสียง'" class="pk-เสียงอ่าน"> [{{ ช้[1] }}] </span

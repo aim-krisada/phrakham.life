@@ -39,6 +39,8 @@ OB = "https://openbible-api-1.biblica.com/artifactContent/{}"
     ("15", "LSV (USX)",        OB.format("64bff5e9fc80f074487a4e79"),                            "lsv-rev32-release.zip",             True),
     # ⭐ ใบงาน https://aimgit.aimagin.com/v3/phrakham/-/issues/169 ⇒ ฉบับ KJV อังกฤษ ⇒ ตัวพ่นคือ `tools/สร้างฉบับเพิ่ม.py`
     ("16", "KJV (usfx)",       "https://ebible.org/Scriptures/eng-kjv2006_usfx.zip",             "eng-kjv2006_usfx.zip",              True),
+    # ⭐ 16 ธ.ค. 2569 ⇒ พจนานุกรม Thayer (1889 สาธารณสมบัติ · ฉบับดิจิทัล CC0) ⇒ ตัวพ่นคือ `tools/สร้างพจนานุกรม.py`
+    ("17", "Thayer",           GH.format("imbennyhim/Every-Promise-Thayers", "main"),            "Every-Promise-Thayers-main.zip",    False),
 ]
 
 
