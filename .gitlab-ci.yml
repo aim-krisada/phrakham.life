@@ -295,6 +295,7 @@ stages:
         - source/strongs-dictionary-xml-master.zip
         - source/HebrewLexicon-master.zip
         - source/Abbott-Smith-master.zip
+        - source/ubs-open-license-main.zip
         # ⭐⭐ **คำเน้นจาก Levinsohn** (ใบงาน https://aimgit.aimagin.com/v3/phrakham/-/issues/111) ⇒ เหตุผลเดียวกับพจนานุกรมข้างบน
         #   ⇒ งาน `พ่นคำเน้น` พ่นสดจาก zip ทุกท่อ ⇒ แก้ตัวพ่น บัญชีคำที่จับไม่ได้ หรือเปลี่ยน zip = **เครื่องหมายบนคอลัมน์กรีกเปลี่ยน** (ใบ #146 ครบ 33 ชนิด)
         - tools/สร้างคำเน้น.py
@@ -773,6 +774,7 @@ stages:
 # ---------------------------------------------------------------------------
 # พ่น **พจนานุกรม 4 แหล่ง** ของการ์ดความหมายคำ (ใบงาน https://aimgit.aimagin.com/v3/phrakham/-/issues/103)
 #   ⇒ Strong กรีก · Strong ฮีบรู · BDB · Abbott-Smith ⇒ UBS ⛔ ไม่ต้องพ่น เพราะอยู่ใน `_data/ความหมาย/` แล้ว
+#   ⇒ ⭐ ยกเว้นเชิงอรรถของ UBS (16 ธ.ค. 2569) ⇒ คลังไม่มี ⇒ พ่นจาก `ubs-open-license-main.zip` อีก 1 zip (83.5 เมกะไบต์)
 #
 # ⛔⛔ **ซองนี้ ⛔ ไม่คอมมิต ⇒ พ่นสดทุกรอบ** ⇒ เหตุผลเหมือน `พ่นคำพระเยซู` ทุกบรรทัด
 #
@@ -793,7 +795,7 @@ stages:
   needs: []
   script:
     - apk add --no-cache git git-lfs
-    - git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip"
+    - git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/ubs-open-license-main.zip"
     - python3 tools/สร้างพจนานุกรม.py
   artifacts:
     paths:
@@ -2744,6 +2746,29 @@ pages:
     - node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
     - node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
     - node tools/ด่านศัพท์ในการ์ด.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+
+# ---------------------------------------------------------------------------
+# ด่าน — รหัสในตัวหนังสือของ UBS บนการ์ดคำ ⇒ เชิงอรรถกดดูได้ · ข้อพระคัมภีร์เป็นลิงก์ · ⛔ รหัสดิบค้าง (พี่เอมสั่ง 16 ธ.ค. 2569)
+#   ⇒ **รายการที่ด่านนี้ตัดสิน อยู่ที่หัวไฟล์ของด่าน** ⛔ ไม่จดซ้ำที่นี่
+# ---------------------------------------------------------------------------
+ด่านเชิงอรรถUBS:
+  stage: ตรวจ
+  <<: [*browser, *ui_changed]
+  needs: ['สร้างเว็บ']
+  script:
+    - node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+    - node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+    - node tools/ด่านเชิงอรรถUBS.mjs http://127.0.0.1:5396/phrakham
+
+# ⇒ ฝาแฝด ⇒ ของพัง 5 ท่า ⇒ รหัสดิบกลับมา · ตัวหนังสือหาย · ปุ่มกลายเป็นตัวหนังสือ · เชิงอรรถกางแต่แรก · ลิงก์ผิดข้อ
+ด่านเชิงอรรถUBSยังจับได้:
+  stage: ตรวจ
+  <<: [*browser, *ui_changed]
+  needs: ['สร้างเว็บ']
+  script:
+    - node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+    - node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+    - node tools/ด่านเชิงอรรถUBS.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
 
 # ---------------------------------------------------------------------------
 # ด่าน — การ์ดคำ แถวคำอธิบายยาว หัวอยู่บน ข้อความอยู่ล่างเต็มความกว้างการ์ด แถวสั้นยังวางซ้ายขวา บนหน้าจริง
