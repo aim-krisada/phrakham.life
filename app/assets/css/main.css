@@ -5894,6 +5894,6 @@ body:has(.pk-แผ่นเนื้อความ) {
 }
 @media (hover: hover) and (pointer: fine) {
   .pk-แถบข้อที่เลือก > .pk-ปุ่มคัดลอกข้อ {
-    display: inline-flex;
+    display: inline-block; /* ⭐ แบบเดียวกับปุ่มอื่นในแถบ ⇒ ตัวหนังสืออยู่กลางปุ่มเท่ากันทุกปุ่ม ⛔ flex ทำให้ลอยขึ้นบน */
   }
 }
