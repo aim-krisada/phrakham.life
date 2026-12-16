@@ -17,6 +17,7 @@
 
 ⭐ **UBS Dictionary ⛔ ไม่ได้พ่นที่นี่** ⇒ ความหมายของ UBS อยู่ที่ `_data/ความหมาย/คลัง-*.json.gz` แล้ว
   (ใบ #84 พ่นและตรึงลายนิ้วมือไว้) ⇒ หลังบ้านอ่านจากที่นั่นตรง ๆ ⇒ ⛔ ไม่มีสำเนาที่สอง
+  ⇒ ⭐ ยกเว้น **เชิงอรรถ** ⇒ คลังไม่มี ⇒ พ่นที่นี่เป็น `_พ่น/พจนานุกรม/ubs-เชิงอรรถ.json.gz` ⇒ ต้องมีไบต์จริงของ `ubs-open-license-main.zip` ด้วย
 
 ## ⛔⛔ ข้อความต้องตรงต้นทางทุกตัวอักษร (เกณฑ์ข้อ 10 ของใบ)
 
@@ -318,6 +319,40 @@ def แบ่งก้อน(ตาม):
     return ก้อน
 
 
+# ---------------------------------------------------------------- เชิงอรรถของ UBS
+# ⭐ พี่เอมสั่ง 16 ธ.ค. 2569 ⇒ คำนิยามของ UBS มีรหัส `{N:001}` ⇒ คือเชิงอรรถ ⇒ อยากกดดูได้
+#   ⇒ ข้อความเชิงอรรถ ⛔ อยู่ใน `_data/ความหมาย/คลัง-*.json.gz` ⇒ อยู่ใน JSON ต้นทางที่ระดับหัวคำ (`Notes` ⇒ `Caller` · `Content`)
+#   ⇒ `{N:001}` ในความหมายย่อยของหัวคำไหน ⇒ ชี้ไป `Caller` 1 ของหัวคำนั้น
+#   ⇒ พ่นเฉพาะเชิงอรรถ ⇒ ⛔ ไม่แตะตัวหนังสือ ⇒ หลังบ้าน (`server/utils/การ์ดคำ.mjs`) แปะให้ความหมายที่อ้างถึง
+#   ⇒ ⭐ ด่าน `tools/ด่านความหมายตรงต้นทาง.py` เปิด JSON ต้นทางเองแล้วเทียบเชิงอรรถที่การ์ดได้ทุกตัวอักษร
+ไฟล์UBS = {
+    "ubs-grc": ("ubs-open-license-main.zip", "ubs-open-license-main/dictionaries/greek/JSON/UBSGreekNTDic-v1.1-en.JSON"),
+    "ubs-hbo": ("ubs-open-license-main.zip", "ubs-open-license-main/dictionaries/hebrew/JSON/UBSHebrewDic-v0.9.2-en.JSON"),
+}
+
+
+def พ่นเชิงอรรถUBS():
+    """คืน `{แหล่ง: {<เลขหัวคำ 6 หลัก>: {"<Caller>": Content}}}` ⇒ เฉพาะหัวคำที่มีเชิงอรรถ"""
+    ผล = {}
+    for แหล่ง, (zip_, ไฟล์) in ไฟล์UBS.items():
+        ทาง = กองต้นทาง / zip_
+        if b"git-lfs" in (ทาง.read_bytes()[:40] if ทาง.exists() else b"git-lfs"):
+            ตาย(f"{ทาง} ยังเป็นตัวชี้ของ Git LFS ⇒ สั่ง  git -c lfs.fetchexclude= lfs pull -I \"source/{zip_}\"")
+        with zipfile.ZipFile(ทาง) as z:
+            หัวคำ = json.loads(z.read(ไฟล์).decode("utf-8-sig"))
+        ของ = {}
+        for e in หัวคำ:
+            if not e.get("Notes"):
+                continue
+            เลข = e["MainId"][:6]
+            ของ[เลข] = {str(n["Caller"]): n["Content"] for n in e["Notes"]}
+        if not ของ:
+            ตาย(f"{แหล่ง} ได้เชิงอรรถ 0 หัวคำ ⇒ อ่านต้นทางผิดที่")
+        ผล[แหล่ง] = ของ
+        print(f"✅ เชิงอรรถ {แหล่ง} ⇒ {len(ของ):,} หัวคำ · {sum(len(v) for v in ของ.values()):,} เชิงอรรถ")
+    return ผล
+
+
 def main():
     ป = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ป.add_argument("--แหล่ง", nargs="*", default=list(ไฟล์ของแหล่ง))
@@ -332,6 +367,7 @@ def main():
         (ปลายทาง / f"{แหล่ง}.json.gz").write_bytes(ไบต์)
         รายการ = sum(len(v) for v in ตาม.values())
         print(f"✅ {แหล่ง} ⇒ {len(ตาม):,} กุญแจ · {รายการ:,} รายการ · {len(ซอง['ก้อน'])} ก้อน · บีบแล้ว {len(ไบต์) / 1048576:.2f} เมกะไบต์")
+    (ปลายทาง / "ubs-เชิงอรรถ.json.gz").write_bytes(ห่อ(พ่นเชิงอรรถUBS()))
 
 
 if __name__ == "__main__":

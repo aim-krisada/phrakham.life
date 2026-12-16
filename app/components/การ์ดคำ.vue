@@ -31,6 +31,7 @@ import { กาลจากรูปผัน, ความหมายคำส
 import { อธิบายศัพท์ } from '~/utils/ศัพท์ไวยากรณ์'
 import รูปกาล from '~/components/รูปกาล.vue'
 import ท่อนกาล from '~/components/ท่อนกาล.vue'
+import เนื้อUBS from '~/components/ความหมายUBS.vue'
 import คำอ่านไทย from '~/components/คำอ่านไทย.vue'
 import { ที่มาคำอ่าน, อ่านกรีก } from '~/utils/คำอ่านกรีก'
 import { อ่านรหัส, หัวแถวการ์ด, บอกป้ายเรา } from '~/utils/คำเน้น'
@@ -76,6 +77,8 @@ interface ความหมายUBS {
   ม?: string[]
   ย?: string[]
   LN?: string
+  /** ⭐ 16 ธ.ค. 2569 ⇒ เชิงอรรถที่คำนิยามอ้าง `{N:00n}` ⇒ เลข ⇒ ข้อความ ⇒ หลังบ้านแปะให้ (`server/utils/การ์ดคำ.mjs`) */
+  ช?: Record<string, string>
 }
 interface ข้อมูลการ์ด {
   บท: number
@@ -645,14 +648,8 @@ defineExpose({ แผ่น })
             โหลด {{ แหล่งบนสุด.ชื่อ }} ไม่สำเร็จ ⇒ ลองกดคำอีกครั้ง
           </p>
           <p v-else-if="ผล.สถานะ === 'ไม่มี'" class="pk-ไม่มีในแหล่ง" data-ไม่มี>{{ ผล.เหตุ }}</p>
-          <div v-else-if="ผล.สถานะ === 'UBS'" class="pk-เนื้อพจนานุกรม" lang="en" data-เนื้อ>
-            <p v-if="ผล.ของ.ก.length"><b>{{ ผล.ของ.ก.join('; ') }}</b></p>
-            <p>{{ ผล.ของ.น }}</p>
-            <p v-if="ผล.ของ.ม" class="pk-หมวดความหมาย">
-              {{ ผล.ของ.ม.join(', ') }}<template v-if="ผล.ของ.ย"> › {{ ผล.ของ.ย.join(', ') }}</template>
-              <template v-if="ผล.ของ.LN"> · Louw-Nida {{ ผล.ของ.LN }}</template>
-            </p>
-          </div>
+          <!-- ⭐ 16 ธ.ค. 2569 ⇒ รหัสในตัวหนังสือของ UBS ⇒ เชิงอรรถกดดูได้ · ข้อพระคัมภีร์เป็นลิงก์ ⇒ เหตุผลอยู่หัว `ความหมายUBS.vue` -->
+          <component :is="เนื้อUBS" v-else-if="ผล.สถานะ === 'UBS'" :ของ="ผล.ของ" :รหัส="`pk-ubs-${แหล่งบนสุด?.id ?? 'ubs'}`" />
         </template>
       </section>
       <!-- ① ข้อมูลของคำ ⇒ มาจาก MACULA ทั้งก้อน ⇒ บอกที่มาใต้ตาราง -->
@@ -934,14 +931,7 @@ defineExpose({ แผ่น })
             โหลด {{ แ.ชื่อ }} ไม่สำเร็จ ⇒ ลองกดคำอีกครั้ง
           </p>
           <p v-else-if="ผล.สถานะ === 'ไม่มี'" class="pk-ไม่มีในแหล่ง" data-ไม่มี>{{ ผล.เหตุ }}</p>
-          <div v-else-if="ผล.สถานะ === 'UBS'" class="pk-เนื้อพจนานุกรม" lang="en" data-เนื้อ>
-            <p v-if="ผล.ของ.ก.length"><b>{{ ผล.ของ.ก.join('; ') }}</b></p>
-            <p>{{ ผล.ของ.น }}</p>
-            <p v-if="ผล.ของ.ม" class="pk-หมวดความหมาย">
-              {{ ผล.ของ.ม.join(', ') }}<template v-if="ผล.ของ.ย"> › {{ ผล.ของ.ย.join(', ') }}</template>
-              <template v-if="ผล.ของ.LN"> · Louw-Nida {{ ผล.ของ.LN }}</template>
-            </p>
-          </div>
+          <component :is="เนื้อUBS" v-else-if="ผล.สถานะ === 'UBS'" :ของ="ผล.ของ" :รหัส="`pk-ubs-${แ.id}`" />
           <template v-else-if="ผล.สถานะ === 'รายการ'">
             <template v-for="ช of ผล.ของ" :key="ช.รหัส">
               <div v-for="(ร, i) of ช.รายการ" :key="`${ช.รหัส}-${i}`" class="pk-เนื้อพจนานุกรม" lang="en" data-เนื้อ>

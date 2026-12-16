@@ -5922,3 +5922,42 @@ body:has(.pk-แผ่นเนื้อความ) {
   outline: 2px solid var(--color-pk-accent);
   outline-offset: 2px;
 }
+
+/* ⭐ 16 ธ.ค. 2569 ⇒ เชิงอรรถของ UBS บนการ์ดคำ (`ความหมายUBS.vue`) ⇒ เลขยกเป็นปุ่ม ⇒ กดแล้วกางข้อความใต้คำนิยาม
+     ⇒ ปุ่มในบรรทัด ⇒ อย่างน้อย 24 จุด (WCAG 2.2 SC 2.5.8) ⇒ ⛔ ดันบรรทัดให้ห่าง ⇒ ขยายที่กดด้วยระยะในตัวปุ่ม */
+.pk-ปุ่มเชิงอรรถUBS {
+  display: inline-block;
+  min-width: 1.1em; /* ⭐ ชิดคำข้างหน้าเหมือนเลขเชิงอรรถในหนังสือ ⇒ เป้าเล็กกว่า 24 ได้เพราะรอบตัวไม่มีเป้าอื่น (ข้อยกเว้นระยะห่างของ SC 2.5.8) */
+  min-height: 24px;
+  margin: -6px 0;
+  padding: 0 1px;
+  text-align: start;
+  font: inherit;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--color-pk-accent);
+  vertical-align: baseline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pk-ปุ่มเชิงอรรถUBS sup {
+  font-size: 0.75em;
+}
+.pk-ปุ่มเชิงอรรถUBS[aria-expanded='true'] {
+  text-decoration: underline;
+}
+.pk-ปุ่มเชิงอรรถUBS:focus-visible {
+  outline: 2px solid var(--color-pk-accent);
+  outline-offset: 1px;
+}
+.pk-เชิงอรรถUBS {
+  margin: 0.3rem 0 0.5rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--color-pk-edge);
+  font-size: 0.95em;
+}
+.pk-หัวเชิงอรรถUBS {
+  margin-inline-end: 0.4em;
+  font-weight: 700;
+}
