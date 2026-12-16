@@ -306,7 +306,7 @@ async function ตรวจกรีก(พัง = {}) {
     const ก้อน = await ขอไฟล์(`api/lex/strong-grc/${Math.floor(Number(กุญแจ) / 100)}.json`)
     const ชิ้น = ก้อน?.คำ?.[กุญแจ]?.[0]?.ชิ้น ?? []
     const ข้อความ = ชิ้น
-      .map((c) => (typeof c === 'string' ? c : ['เลข', 'นิยาม', 'หัว', 'นับ'].includes(c[0]) ? c[1] : ''))
+      .map((c) => (typeof c === 'string' ? c : ['เลข', 'นิยาม', 'หัว', 'นับ', 'อ้างข้อ'].includes(c[0]) ? c[1] : ''))
       .map(ปกติ)
       .filter(Boolean)
     const บนการ์ด = ปกติ(
