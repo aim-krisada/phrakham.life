@@ -185,6 +185,29 @@ const จำลองเปิดเป็นแอป = () => {
   const ปลอม = (q) => ({ matches: true, media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false })
   window.matchMedia = (q) => (/display-mode:\s*standalone/.test(q) ? ปลอม(q) : เดิม(q))
 }
+/**
+ * ⭐ จดการลงทะเบียนตัวช่วย ⇒ หน้าเรียก `register` เมื่อไร · ได้หรือพังเพราะอะไร (16 ธ.ค. 2569)
+ *   **ทำไม** ⇒ ข้อ ① เคยรอ 20 วินาทีนับจากเปิดหน้า ⇒ ใน CI ล้มสุ่ม 3 ครั้งในวันเดียว ทุกครั้งเป็นฉากแรกหลังเปิดเบราว์เซอร์เย็น ๆ
+ *     ⇒ ฉากถัดไปในเครื่องเดียวกันผ่านหมด ⇒ ในเครื่องลงทะเบียนเสร็จใน 0.2 วินาที ⇒ กดรันซ้ำผ่านทุกครั้ง
+ *   ⇒ เว็บเรียก `register` หลังหน้าพร้อม (`onNuxtReady` ⇒ รอเบราว์เซอร์ว่าง) ⇒ เบราว์เซอร์เย็นใน CI ว่างช้า ⇒ เวลาไปหมดก่อนตัวช่วยได้เริ่ม
+ *   ⇒ จึงแยก 2 ช่วง ⇒ รอหน้าเรียก `register` (นานได้) ⇒ แล้วนับ 20 วินาทีจากตอนเรียก ⇒ `register` พัง ⇒ แดงทันทีพร้อมเหตุ ⛔ ต้องรอหมดเวลา
+ */
+const จดลงทะเบียน = () => {
+  window.__ด่านลงทะเบียน = {}
+  const sw = navigator.serviceWorker
+  if (!sw) return
+  const จริง = sw.register.bind(sw)
+  sw.register = (...ก) => {
+    const จด = window.__ด่านลงทะเบียน
+    จด.เรียก = performance.now()
+    const ส = จริง(...ก)
+    ส.then(
+      () => (จด.ได้ = performance.now()),
+      (e) => (จด.พัง = String(e?.message || e)),
+    )
+    return ส
+  }
+}
 /** ⭐ นับการขอที่เก็บถาวร ⇒ ตอบ *ยอม* แบบ Chrome กับแอปที่ติดตั้งแล้ว (บริบทของ Playwright ตอบ *ไม่ยอม* เสมอ) */
 const นับขอถาวร = () => {
   window.__นับขอถาวร = 0
@@ -200,6 +223,7 @@ const นับขอถาวร = () => {
 async function บริบท(ตัวกลาง, { แอป, พัง }) {
   const ctx = await เบราว์เซอร์.newContext({ viewport: { width: 412, height: 900 }, hasTouch: true })
   await ctx.addInitScript(นับขอถาวร)
+  await ctx.addInitScript(จดลงทะเบียน)
   if (แอป) await ctx.addInitScript(จำลองเปิดเป็นแอป)
   if (พัง?.ก่อนโหลด) await ctx.addInitScript(พัง.ก่อนโหลด)
   ตัวกลาง.สภาพ.พัง = พัง || null
@@ -298,19 +322,34 @@ async function ฉากแท็บ(พัง) {
     const แท็บ = await ctx.newPage()
     await แท็บ.goto(ตัวกลาง.ที่ + '/')
     // ① ลงทะเบียน
-    const ทะเบียน = await แท็บ
+    // ⭐ 2 ช่วง (เหตุผลอยู่ที่ `จดลงทะเบียน`) ⇒ รอหน้าเรียก register ไม่เกิน 60 วินาที ⇒ แล้วตัวช่วยต้องทำงานภายใน 20 วินาทีจากตอนเรียก
+    const ผลรอ = await แท็บ
       .evaluate(async () => {
-        for (let i = 0; i < 80; i++) {
+        const จด = window.__ด่านลงทะเบียน || {}
+        const เริ่ม = performance.now()
+        while (true) {
           const r = (await navigator.serviceWorker.getRegistrations()).find((x) => x.active)
-          if (r) return { ขอบเขต: r.scope, ไฟล์: r.active.scriptURL }
+          if (r) return { ทะเบียน: { ขอบเขต: r.scope, ไฟล์: r.active.scriptURL }, จด }
+          if (จด.พัง) return { จด }
+          if (จด.เรียก === undefined ? performance.now() - เริ่ม > 60000 : performance.now() - จด.เรียก > 20000) return { จด }
           await new Promise((ok) => setTimeout(ok, 250))
         }
-        return null
       })
-      .catch(() => null)
+      .catch((e) => ({ ล้ม: String(e?.message || e).split('\n')[0] }))
+    const ทะเบียน = ผลรอ.ทะเบียน
     const ฐานตัวกลาง = ตัวกลาง.ที่ + '/'
-    if (!ทะเบียน) ตก.push(`① ⛔ มีตัวช่วยออฟไลน์ที่ทำงานภายใน 20 วินาที ⇒ ${ฐานตัวกลาง}sw.js ลงทะเบียนไม่ได้`)
-    else {
+    if (!ทะเบียน) {
+      const จด = ผลรอ.จด || {}
+      const ขอsw = ตัวกลาง.สภาพ.บันทึก.filter((x) => x.includes('/sw.js')).length
+      const เหตุ = ผลรอ.ล้ม
+        ? `ด่านอ่านหน้าไม่ได้ ⇒ ${ผลรอ.ล้ม}`
+        : จด.พัง
+          ? `register พัง ⇒ ${จด.พัง}`
+          : จด.เรียก === undefined
+            ? 'หน้า ⛔ เรียก register ภายใน 60 วินาที'
+            : `เรียก register ที่ ${(จด.เรียก / 1000).toFixed(1)} วินาที แต่ตัวช่วย ⛔ ทำงานภายใน 20 วินาทีจากนั้น`
+      ตก.push(`① ⛔ ตัวช่วยออฟไลน์ ${ฐานตัวกลาง}sw.js ลงทะเบียนไม่ได้ ⇒ ${เหตุ} · ตัวกลางเห็นคำขอ sw.js ${ขอsw} ครั้ง`)
+    } else {
       if (ทะเบียน.ขอบเขต !== ฐานตัวกลาง) ตก.push(`① ขอบเขต ${ทะเบียน.ขอบเขต} ⇒ ต้องเป็นฐานของเว็บ ${ฐานตัวกลาง}`)
       if (!ทะเบียน.ไฟล์.startsWith(ฐานตัวกลาง + 'sw.js')) ตก.push(`① ไฟล์ตัวช่วย ${ทะเบียน.ไฟล์} ⛔ อยู่ใต้ฐาน`)
       await แท็บ.reload()
