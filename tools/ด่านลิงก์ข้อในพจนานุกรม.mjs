@@ -5,7 +5,7 @@
 // ⭐ กติกาของลิงก์อยู่หัว `app/utils/ข้อในพจนานุกรม.ts` ⇒ ด่านนี้ **คิดลิงก์ที่ควรเป็นเองจากไฟล์ที่เว็บส่ง** ⛔ ไม่ใช้โค้ดของเว็บ
 //   ⇒ ชื่อเล่ม OSIS ⇒ ลำดับสารบบ ⇒ รหัสเล่มจาก `api/books.json` ⇒ บทกับข้อต้องมีจริงตาม `ข้อสุดท้าย`
 //
-// **ตรวจ 4 ข้อ ⇒ กดคำจริงบนหน้าที่สร้างเสร็จ แล้วติ๊กแหล่ง Abbott-Smith**
+// **ตรวจ 4 ข้อ ⇒ กดคำจริงบนหน้าที่สร้างเสร็จ แล้วติ๊กแหล่ง Abbott-Smith (คำกรีก) หรือ BDB (คำฮีบรู)**
 //   ① **ลิงก์ครบและตรงข้อ** ⇒ ลิงก์บนการ์ดเรียงตรงกับลิงก์ที่คิดเอง ⇒ ตัวหนังสือของลิงก์ตรงต้นทาง และไปเล่ม บท ข้อ ที่ถูก
 //   ② **เลขที่ตามมาก็เป็นลิงก์** ⇒ *Mt 4:24, 14:1* ⇒ 14:1 เป็นลิงก์ ⇒ ⛔ แต่ *Ac 7:51, 2 Co* ⇒ เลข 2 ⛔ เป็นลิงก์
 //   ③ **⛔ ลิงก์ไปที่ที่ไม่มี** ⇒ หนังสือนอกสารบบ · LXX เล่มที่เลขบทต่าง · ข้อที่ต้นทางพิมพ์ผิด (*Ja 22:25*) ⇒ ⛔ เป็นลิงก์
@@ -23,11 +23,16 @@ const ทดสอบตัวเอง = process.argv.includes('--ทดสอ�
 const รอนานสุด = 30000
 
 /** คำที่กด ⇒ เลือกจากข้อมูลจริง 16 ธ.ค. 2569 ⇒ แต่ละคำมีกรณีพิเศษที่ต้องการ ⇒ ด่านตรวจซ้ำว่ายังมี (`ต้องมี`) */
+const AS = { แหล่ง: 'abbott-smith', ชื่อแหล่ง: 'Abbott-Smith', ชั้น: 'คำกรีก', เล่ม: 'MRK' }
+const BDB = { แหล่ง: 'bdb', ชื่อแหล่ง: 'BDB', ชั้น: 'คำฮีบรู' }
 const คำที่กด = [
-  { บท: 1, ข้อ: 2, i: 10, ป้าย: 'มาระโก 1:2 ἄγγελος', ต้องมี: ['ไม่มีจริง'] },
-  { บท: 1, ข้อ: 4, i: 0, ป้าย: 'มาระโก 1:4 γίνομαι', ต้องมี: ['ตามมา'] },
-  { บท: 2, ข้อ: 26, i: 25, ป้าย: 'มาระโก 2:26 δίδωμι', ต้องมี: ['ตามมา'] },
-  { บท: 3, ข้อ: 28, i: 0, ป้าย: 'มาระโก 3:28 ἀμήν', ต้องมี: ['สดุดีLXX', 'นอกสารบบ'] },
+  { ...AS, บท: 1, ข้อ: 2, i: 10, ป้าย: 'มาระโก 1:2 ἄγγελος', ต้องมี: ['ไม่มีจริง'] },
+  { ...AS, บท: 1, ข้อ: 4, i: 0, ป้าย: 'มาระโก 1:4 γίνομαι', ต้องมี: ['ตามมา'] },
+  { ...AS, บท: 2, ข้อ: 26, i: 25, ป้าย: 'มาระโก 2:26 δίδωμι', ต้องมี: ['ตามมา'] },
+  { ...AS, บท: 3, ข้อ: 28, i: 0, ป้าย: 'มาระโก 3:28 ἀμήν', ต้องมี: ['สดุดีLXX', 'นอกสารบบ'] },
+  { ...BDB, เล่ม: 'GEN', บท: 1, ข้อ: 2, i: 15, ป้าย: 'ปฐมกาล 1:2 רָחַף', ต้องมี: [] },
+  { ...BDB, เล่ม: 'GEN', บท: 30, ข้อ: 20, i: 3, ป้าย: 'ปฐมกาล 30:20 זָבַד', ต้องมี: ['ครึ่งข้อ'] },
+  { ...BDB, เล่ม: 'JOB', บท: 21, ข้อ: 18, i: 8, ป้าย: 'โยบ 21:18 מֹץ', ต้องมี: ['สะกดอื่น'] },
 ]
 
 // ---------------------------------------------------------------- คิดลิงก์ที่ควรเป็นเอง
@@ -35,22 +40,26 @@ const เล่มOSIS =
   'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split(
     ' ',
   )
-const สะกดอื่น = { '1Ki': '1Kgs', Jon: 'Jonah', 'LXX:Ps': 'Ps' }
+const สะกดอื่น = {
+  '1Ki': '1Kgs', Jon: 'Jonah', 'LXX:Ps': 'Ps', Zec: 'Zech', Hosea: 'Hos', Ho: 'Hos', iKgs: '1Kgs', '1cHR': '1Chr',
+  Jugd: 'Judg', Ez: 'Ezek', Is: 'Isa', Jb: 'Job', Zp: 'Zeph', Erz: 'Ezra',
+}
 const บัญชีเล่ม = (await (await fetch(`${ฐาน}/api/books.json`)).json()).เล่ม
 if (บัญชีเล่ม.length !== 66) throw new Error(`api/books.json มี ${บัญชีเล่ม.length} เล่ม ⛔ ไม่ใช่ 66 ⇒ เทียบลำดับไม่ได้`)
 const รหัสของ = new Map(เล่มOSIS.map((x, i) => [x, บัญชีเล่ม[i]]))
 
 /** คืน { ที่, เหตุ } ⇒ ที่ = ทางที่ควรเป็น หรือ null ⇒ เหตุ = กรณีพิเศษที่เจอ */
 function ที่ของosis(o) {
-  const m = /^([^.]+)\.(\d+)(?:[.:](\d+))?(?:-|$)/.exec(o)
+  const m = /^([^.]+)\.(\d+)(?:[.:](\d+))?(![a-z])?(?:-|$)/.exec(o)
   if (!m) return { ที่: null, เหตุ: 'อ่านไม่ออก' }
+  const พิเศษ = m[4] ? 'ครึ่งข้อ' : m[1] === 'LXX:Ps' ? 'สดุดีLXX' : สะกดอื่น[m[1]] ? 'สะกดอื่น' : ''
   const ล = รหัสของ.get(สะกดอื่น[m[1]] ?? m[1])
   if (!ล) return { ที่: null, เหตุ: 'นอกสารบบ' }
   const บท = +m[2]
   const ข้อ = m[3] ? +m[3] : null
   const ท้าย = ล.ข้อสุดท้าย?.[บท - 1]
   if (!ท้าย || (ข้อ !== null && ข้อ > ท้าย)) return { ที่: null, เหตุ: 'ไม่มีจริง' }
-  return { ที่: { เล่ม: ล, บท, ข้อ }, เหตุ: m[1] === 'LXX:Ps' ? 'สดุดีLXX' : '' }
+  return { ที่: { เล่ม: ล, บท, ข้อ }, เหตุ: พิเศษ }
 }
 const ทาง = (x) => `/read/${x.เล่ม.รหัส}?c=${x.บท}${x.ข้อ ? `&v=${x.ข้อ}` : ''}`
 
@@ -86,7 +95,7 @@ function ลิงก์ที่ควร(ชิ้น) {
 }
 
 // ---------------------------------------------------------------- ของพัง
-const ลิงก์ทั้งหมด = '[data-การ์ดคำ] [data-แหล่ง="abbott-smith"] a[data-ข้อพจนานุกรม]'
+const ลิงก์ทั้งหมด = '[data-การ์ดคำ] [data-แหล่ง] a[data-ข้อพจนานุกรม]'
 const ท่าพัง = {
   ลิงก์กลายเป็นตัวหนังสือ: (ล) => document.querySelectorAll(ล).forEach((a) => a.replaceWith(a.textContent)),
   ลิงก์ผิดข้อ: (ล) => document.querySelectorAll(ล).forEach((a) => a.setAttribute('href', a.getAttribute('href') + '1')),
@@ -123,10 +132,10 @@ const เบราว์เซอร์ = await chromium.launch()
 async function ตรวจคำ(แท็บ, ค, พัง) {
   const ตก = []
   const ที่ = ค.ป้าย
-  const การ์ด = await (await fetch(`${ฐาน}/api/card/MRK/${ค.บท}.json`)).json()
-  const กุญแจ = (การ์ด.ชั้น.คำกรีก[String(ค.ข้อ)]?.[ค.i] ?? '').split('~')[1]?.replace(/^0+/, '')
+  const การ์ด = await (await fetch(`${ฐาน}/api/card/${ค.เล่ม}/${ค.บท}.json`)).json()
+  const กุญแจ = (การ์ด.ชั้น[ค.ชั้น]?.[String(ค.ข้อ)]?.[ค.i] ?? '').split('~')[1]?.replace(/^0+/, '')
   if (!กุญแจ) return [`${ที่} ⇒ ⛔ ไฟล์การ์ดไม่มีเลข Strong ของคำนี้ ⇒ เลือกคำผิด`]
-  const ก้อน = await (await fetch(`${ฐาน}/api/lex/abbott-smith/${Math.floor(+กุญแจ / 100)}.json`)).json()
+  const ก้อน = await (await fetch(`${ฐาน}/api/lex/${ค.แหล่ง}/${Math.floor(parseInt(กุญแจ, 10) / 100)}.json`)).json()
   const ควร = []
   const เหตุ = new Set()
   for (const ร of ก้อน.คำ[กุญแจ] ?? []) {
@@ -136,21 +145,22 @@ async function ตรวจคำ(แท็บ, ค, พัง) {
   }
   for (const x of ค.ต้องมี) if (!เหตุ.has(x)) ตก.push(`${ที่} ⇒ ข้อมูลของคำนี้ ⛔ ไม่มีกรณี ${x} แล้ว ⇒ เลือกคำผิด`)
 
-  await แท็บ.goto(`${ฐาน}/read/MRK?c=${ค.บท}`, { waitUntil: 'networkidle' })
+  await แท็บ.goto(`${ฐาน}/read/${ค.เล่ม}?c=${ค.บท}`, { waitUntil: 'networkidle' })
   await เปิดคำเดิม(แท็บ)
   const ปุ่มคำ = แท็บ.locator(`.pk-ชั้นคำ[aria-label$=" ${ค.บท}"] .pk-ข้อคำ[data-ข้อเดิม="${ค.บท}:${ค.ข้อ}"] .pk-คำ`).nth(ค.i)
   await ปุ่มคำ.waitFor({ timeout: รอนานสุด })
   await ปุ่มคำ.scrollIntoViewIfNeeded()
   await ปุ่มคำ.click()
-  const ช่อง = แท็บ.locator('[data-การ์ดคำ] .pk-ช่องแหล่ง', { hasText: 'Abbott-Smith' }).locator('input')
+  const ช่อง = แท็บ.locator('[data-การ์ดคำ] .pk-ช่องแหล่ง', { hasText: ค.ชื่อแหล่ง }).locator('input')
   await ช่อง.waitFor({ timeout: รอนานสุด })
   await ช่อง.check()
-  await แท็บ.locator('[data-การ์ดคำ] [data-แหล่ง="abbott-smith"] [data-เนื้อ]').first().waitFor({ timeout: รอนานสุด })
+  await แท็บ.locator(`[data-การ์ดคำ] [data-แหล่ง="${ค.แหล่ง}"] [data-เนื้อ]`).first().waitFor({ timeout: รอนานสุด })
   // ลิงก์ขึ้นหลัง `api/books.json` โหลดเสร็จ ⇒ รอจนจำนวนนิ่ง
   await แท็บ.waitForFunction((ล) => document.querySelectorAll(ล).length > 0, ลิงก์ทั้งหมด, { timeout: รอนานสุด }).catch(() => {})
   if (พัง) await แท็บ.evaluate(ท่าพัง[พัง], ลิงก์ทั้งหมด)
 
-  const จริง = await แท็บ.locator(ลิงก์ทั้งหมด).evaluateAll((xs) =>
+  const ลิงก์ของแหล่ง = `[data-การ์ดคำ] [data-แหล่ง="${ค.แหล่ง}"] a[data-ข้อพจนานุกรม]`
+  const จริง = await แท็บ.locator(ลิงก์ของแหล่ง).evaluateAll((xs) =>
     xs.map((a) => ({ ข้อความ: a.textContent, ทาง: new URL(a.href).pathname + new URL(a.href).search })),
   )
   const ปกติ = (t) => t.replace(/^.*?(\/read\/)/, '$1')
@@ -181,7 +191,7 @@ async function ตรวจคำ(แท็บ, ค, พัง) {
   if (จริง.length) {
     const ก่อน = แท็บ.url()
     const ไป = จริง[0].ทาง
-    await แท็บ.locator(ลิงก์ทั้งหมด).first().click()
+    await แท็บ.locator(ลิงก์ของแหล่ง).first().click()
     await แท็บ.waitForURL((u) => u.pathname + u.search !== new URL(ก่อน).pathname + new URL(ก่อน).search, { timeout: รอนานสุด }).catch(() => {})
     const ถึง = new URL(แท็บ.url())
     const ทางถึง = ถึง.pathname.replace(/^.*?(\/read\/)/, '$1')
