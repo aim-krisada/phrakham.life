@@ -20,7 +20,7 @@ import { join } from 'node:path'
 
 /** แหล่งที่หน้าอ่านเลือกได้ ⇒ ชื่อเป็นอักษรอังกฤษ เพราะเป็นส่วนหนึ่งของที่อยู่เว็บ */
 export const แหล่งจากคลังUBS = { 'ubs-grc': 'คลัง-กรีก.json.gz', 'ubs-hbo': 'คลัง-ฮีบรู.json.gz' }
-export const แหล่งที่พ่น = ['strong-grc', 'strong-hbo', 'abbott-smith', 'bdb']
+export const แหล่งที่พ่น = ['strong-grc', 'strong-hbo', 'abbott-smith', 'thayer', 'bdb']
 
 /** ชั้นคำ ⇒ ชั้นความหมายที่เรียงคู่กันคำต่อคำ (ชื่อตั้งไว้ที่ `tools/สร้างชั้นความหมาย.py`) */
 const ชั้นความหมายของ = { คำกรีก: 'ความหมายกรีก', คำฮีบรู: 'ความหมายฮีบรู' }

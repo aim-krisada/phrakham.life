@@ -295,6 +295,7 @@ stages:
         - source/strongs-dictionary-xml-master.zip
         - source/HebrewLexicon-master.zip
         - source/Abbott-Smith-master.zip
+        - source/Every-Promise-Thayers-main.zip
         - source/ubs-open-license-main.zip
         # ⭐⭐ **คำเน้นจาก Levinsohn** (ใบงาน https://aimgit.aimagin.com/v3/phrakham/-/issues/111) ⇒ เหตุผลเดียวกับพจนานุกรมข้างบน
         #   ⇒ งาน `พ่นคำเน้น` พ่นสดจาก zip ทุกท่อ ⇒ แก้ตัวพ่น บัญชีคำที่จับไม่ได้ หรือเปลี่ยน zip = **เครื่องหมายบนคอลัมน์กรีกเปลี่ยน** (ใบ #146 ครบ 33 ชนิด)
@@ -795,7 +796,7 @@ stages:
   needs: []
   script:
     - apk add --no-cache git git-lfs
-    - git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/ubs-open-license-main.zip"
+    - git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/Every-Promise-Thayers-main.zip,source/ubs-open-license-main.zip"
     - python3 tools/สร้างพจนานุกรม.py
   artifacts:
     paths:
@@ -2505,7 +2506,7 @@ pages:
   needs: ['สร้างเว็บ']
   script:
     - apk add --no-cache git git-lfs
-    - git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/ubs-open-license-main.zip"
+    - git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/Every-Promise-Thayers-main.zip,source/ubs-open-license-main.zip"
     - python3 tools/ด่านความหมายตรงต้นทาง.py --ที่ .output/public
     # ⭐ รายงานเกณฑ์ข้อ 12 ⇒ มาระโก 10 มีความหมายจากแต่ละแหล่งกี่คำ ⇒ ขึ้นในบันทึกงานทุกรอบ
     - python3 tools/ด่านความหมายตรงต้นทาง.py --ที่ .output/public --นับ MRK/10

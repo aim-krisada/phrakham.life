@@ -377,7 +377,7 @@ jobs:
           set -e
           (set -o pipefail) 2>/dev/null && set -o pipefail
           apk add --no-cache git git-lfs
-          git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/ubs-open-license-main.zip"
+          git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/Every-Promise-Thayers-main.zip,source/ubs-open-license-main.zip"
           python3 tools/สร้างพจนานุกรม.py
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
@@ -1006,7 +1006,7 @@ jobs:
           set -e
           (set -o pipefail) 2>/dev/null && set -o pipefail
           apk add --no-cache git git-lfs
-          git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/ubs-open-license-main.zip"
+          git -c lfs.fetchexclude= lfs pull -I "source/strongs-dictionary-xml-master.zip,source/HebrewLexicon-master.zip,source/Abbott-Smith-master.zip,source/Every-Promise-Thayers-main.zip,source/ubs-open-license-main.zip"
           python3 tools/ด่านความหมายตรงต้นทาง.py --ที่ .output/public
           python3 tools/ด่านความหมายตรงต้นทาง.py --ที่ .output/public --นับ MRK/10
         JOB_VARS: GIT_LFS_SKIP_SMUDGE

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""พ่น **พจนานุกรม 4 แหล่ง** ให้การ์ดความหมายคำของหน้าอ่านหยิบไปใช้ (ใบงาน v3/phrakham#103)
+"""พ่น **พจนานุกรม 5 แหล่ง** ให้การ์ดความหมายคำของหน้าอ่านหยิบไปใช้ (ใบงาน v3/phrakham#103)
 
 รัน  py -3.14 tools/สร้างพจนานุกรม.py            ⇒ เขียน `_พ่น/พจนานุกรม/<แหล่ง>.json.gz`
 ⇒ ต้องมีไบต์จริงของ zip 3 ไฟล์ใน `source/` ⇒ `git -c lfs.fetchexclude= lfs pull -I "<ไฟล์>"`
@@ -14,6 +14,13 @@
 | `strong-hbo` | `HebrewLexicon-master/HebrewStrong.xml` | CC BY 4.0 ⇒ `readme.md` ⇒ ต้องให้เครดิต Open Scriptures Hebrew Bible Project |
 | `bdb` | `HebrewLexicon-master/BrownDriverBriggs.xml` | เหมือนแถวบน |
 | `abbott-smith` | `Abbott-Smith-master/abbott-smith.tei.xml` | สาธารณสมบัติ ⇒ `README.md` ⇒ ⛔ ไม่ใช้ไฟล์ PDF ในที่เก็บนั้น |
+| `thayer` | `Every-Promise-Thayers-main/book/*.md` | ตัวเล่ม 1889 สาธารณสมบัติ ⇒ ฉบับดิจิทัล CC0 ⇒ `LICENSE` กับ `NOTICE` (เปิดอ่านเอง 16 ธ.ค. 2569) |
+
+⭐ **Thayer เป็น Markdown ⛔ ไม่ใช่ XML** (`พ่นThayer`) ⇒ 1 คำ = ก้อนตั้งแต่ `### หัวคำ — ถอดเสียง` ถึง `---`
+  ⇒ ชิ้น ⇒ `["หัว", หัวคำ]` · `["อ่าน", ถอดเสียง]` (ถ้ามี) · แล้วเนื้อทีละย่อหน้า คั่นด้วยหมุด `["ย่อหน้า", ""]`
+  ⇒ ⭐ เนื้อต่อกันด้วย `\n\n` ตรงหมุด ⇒ **เท่ากับเนื้อในไฟล์ต้นทางทุกตัวอักษร** ⇒ ด่านเทียบต้นทางตรวจแบบนี้
+  ⇒ ⚠️ สุ่มเทียบกับภาพสแกนเล่ม 1889 (16 ธ.ค. 2569) ⇒ ข้อพระคัมภีร์ส่วนใหญ่ตรง ⇒ แต่สดุดีใช้เลขบทแบบกรีกเดิม (LXX)
+    และมีจุดผิดอย่าง Abaddon *Rev 11:11* (เล่มจริง 9:11) ⇒ **จึงยัง ⛔ ไม่ทำลิงก์ข้อให้ Thayer**
 
 ⭐ **UBS Dictionary ⛔ ไม่ได้พ่นที่นี่** ⇒ ความหมายของ UBS อยู่ที่ `_data/ความหมาย/คลัง-*.json.gz` แล้ว
   (ใบ #84 พ่นและตรึงลายนิ้วมือไว้) ⇒ หลังบ้านอ่านจากที่นั่นตรง ๆ ⇒ ⛔ ไม่มีสำเนาที่สอง
@@ -95,6 +102,7 @@ TEI = "{http://www.crosswire.org/2013/TEIOSIS/namespace}"
     "strong-hbo": ("HebrewLexicon-master.zip", "HebrewLexicon-master/HebrewStrong.xml"),
     "bdb": ("HebrewLexicon-master.zip", "HebrewLexicon-master/BrownDriverBriggs.xml"),
     "abbott-smith": ("Abbott-Smith-master.zip", "Abbott-Smith-master/abbott-smith.tei.xml"),
+    "thayer": ("Every-Promise-Thayers-main.zip", "Every-Promise-Thayers-main/book/"),
 }
 ดัชนีฮีบรู = {
     "aug": ("HebrewLexicon-master.zip", "HebrewLexicon-master/AugIndex.xml"),
@@ -266,8 +274,46 @@ def กุญแจฮีบรูของหัวคำ(aug, xref, ตามs
     return ทาง
 
 
+def ก้อนThayer():
+    """คืน [(เลข Strong, หัวคำ, ถอดเสียงหรือ None, เนื้อ)] ⇒ เนื้อตรงตัวตามไฟล์ (ตัดแค่บรรทัดว่างหัวท้าย)"""
+    zip_, โฟลเดอร์ = ไฟล์ของแหล่ง["thayer"]
+    ทาง = กองต้นทาง / zip_
+    if b"git-lfs" in (ทาง.read_bytes()[:40] if ทาง.exists() else b"git-lfs"):
+        ตาย(f"{ทาง} ยังเป็นตัวชี้ของ Git LFS ⇒ สั่ง  git -c lfs.fetchexclude= lfs pull -I \"source/{zip_}\"")
+    ออก = []
+    with zipfile.ZipFile(ทาง) as z:
+        ชื่อ = sorted(n for n in z.namelist() if n.startswith(โฟลเดอร์) and re.search(r"/\d\d-G\d+-G\d+\.md$", n))
+        for n in ชื่อ:
+            ข้อความ = z.read(n).decode("utf-8")
+            for ก้อน in ข้อความ.split("\n### ")[1:]:
+                ก้อน = ก้อน.split("\n---", 1)[0]
+                หัว, _, เหลือ = ก้อน.partition("\n")
+                m = re.match(r"`Strong's G(\d+)`\n", เหลือ)
+                if not m:
+                    ตาย(f"Thayer {n} ⇒ หัวคำ {หัว!r} ⛔ ไม่มีบรรทัด Strong ตามมา")
+                คำ, _, อ่าน = หัว.partition(" — ")
+                ออก.append((m.group(1), คำ, อ่าน or None, เหลือ[m.end():].strip("\n")))
+    return ออก
+
+
+def ชิ้นThayer(คำ, อ่าน, เนื้อ):
+    ชิ้น = [["หัว", คำ]]
+    if อ่าน:
+        ชิ้น.append(["อ่าน", อ่าน])
+    for ย in เนื้อ.split("\n\n"):
+        ชิ้น.append(["ย่อหน้า", ""])
+        if ย:
+            ชิ้น.append(ย)
+    return ชิ้น
+
+
 def พ่นแหล่ง(แหล่ง):
     """คืน {กุญแจ: [{"id", "ชิ้น"}]}"""
+    if แหล่ง == "thayer":
+        ตาม = {}
+        for เลข, คำ, อ่าน, เนื้อ in ก้อนThayer():
+            ตาม.setdefault(กุญแจของรหัส(เลข), []).append({"id": f"G{เลข}", "ชิ้น": ชิ้นThayer(คำ, อ่าน, เนื้อ)})
+        return ตาม
     ราก = อ่านxml(*ไฟล์ของแหล่ง[แหล่ง])
     ตาม = {}
 

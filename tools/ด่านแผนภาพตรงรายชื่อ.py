@@ -553,7 +553,7 @@ def ทดสอบตัวเอง() -> int:
         ("กล่องเสียงบอกเสียงผิดตัว", "⑨", dict(md=แทน(md, f"<br/>{เสียง['L_AUDIO']['voice']}<br/>", "<br/>th-TH-Standard-A<br/>"))),
         # ⭐ ใบ #132 ⇒ ฉบับใหม่ที่ได้เสียงแต่ลืมวาดกล่อง ⇒ ต้องแดง
         ("ลืมวาดกล่องเสียงของฉบับอื่น", "⑦", dict(md=ตัดกล่อง(md, sorted(k for k in เสียง if k != "L_AUDIO")[0]))),
-        ("ย่อหน้าใต้ภาพลืมชื่อแหล่ง", "⑩", dict(md=แทน(md, "พจนานุกรมอีก 3 แหล่งคือ Strong Greek XML, Abbott-Smith และ HebrewLexicon", "พจนานุกรมอีก 3 แหล่งคือ Strong Greek XML และ HebrewLexicon"))),
+        ("ย่อหน้าใต้ภาพลืมชื่อแหล่ง", "⑩", dict(md=แทน(md, "พจนานุกรมอีก 4 แหล่งคือ Strong Greek XML, Abbott-Smith, Thayer และ HebrewLexicon", "พจนานุกรมอีก 4 แหล่งคือ Strong Greek XML, Thayer และ HebrewLexicon"))),
         ("ภาพไม่มีคำอธิบายสำหรับโปรแกรมอ่านหน้าจอ", "⑩", dict(md=แทน(md, "  accDescr: คำอธิบายเป็นตัวหนังสืออยู่ใต้ภาพนี้\n  S_UBS", "  S_UBS"))),
     ]
     พลาด = 0
