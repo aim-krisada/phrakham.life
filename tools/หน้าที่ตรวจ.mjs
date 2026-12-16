@@ -776,3 +776,15 @@ export function ผิดเกณฑ์แถวหัว(แถบ) {
   }
   return ผิด
 }
+/** ⭐ 16 ธ.ค. 2569 ⇒ คำอธิบายกาลและศัพท์บนการ์ดคำซ่อนไว้ก่อน ⇒ กดศัพท์ในแถวรูปผันแล้วกาง
+ *  ⇒ ด่านที่อ่านคำอธิบายต้องกางทุกตัวก่อน ⇒ ท่าเดียวกับคนกด ⇒ กดปุ่มที่ยังพับทีละตัว แล้วรอให้ทุกตัวบอกว่ากางแล้ว
+ *  ⇒ คืนจำนวนปุ่มที่กด */
+export async function กางศัพท์รูปผันทั้งหมด(แท็บ) {
+  const ปุ่ม = แท็บ.locator('[data-การ์ดคำ] [data-ปุ่มศัพท์รูปผัน][aria-expanded="false"]')
+  const กี่ตัว = await ปุ่ม.count()
+  for (let i = 0; i < กี่ตัว; i++) await ปุ่ม.first().click()
+  await แท็บ.waitForFunction(() => !document.querySelector('[data-การ์ดคำ] [data-ปุ่มศัพท์รูปผัน][aria-expanded="false"]'), null, {
+    timeout: 5000,
+  })
+  return กี่ตัว
+}

@@ -344,6 +344,11 @@ async function ตรวจ(ชนิด, พัง = '') {
       const ก = document.querySelector('[data-การ์ดคำ]')
       const หัว = ก.querySelector('.pk-หัวการ์ด')
       const เป้า = ก.querySelector('.pk-เลือกแหล่ง input')
+      // ⭐ 16 ธ.ค. 2569 ⇒ คำอธิบายกาลกับศัพท์พับไว้ก่อน ⇒ การ์ดสั้นลง ⇒ เลื่อนช่องติ๊กขึ้นไปถึงหัวไม่ได้ ⇒ ท่าพังไม่ออกฤทธิ์
+      //   ⇒ เติมที่ว่างท้ายการ์ดเท่าความสูงการ์ด ⇒ เลื่อนได้เสมอ ⇒ ⛔ ไม่แตะของที่ตรวจ
+      const ว่าง = document.createElement('div')
+      ว่าง.style.height = `${ก.clientHeight}px`
+      ก.append(ว่าง)
       document.activeElement?.blur()
       ก.scrollTop += เป้า.getBoundingClientRect().top - ก.getBoundingClientRect().top - 2
       เป้า.focus()
