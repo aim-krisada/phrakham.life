@@ -67,7 +67,24 @@ const props = defineProps<{
   /** ⭐ ใบ #94 ⇒ `c` `v` ของลิงก์แชร์ ⇒ ฉบับแรกเป็นฉบับแปล ⇒ ข้อแปลที่อยู่แถวเดียวกับคำ ⇒ ⛔ ส่ง ⇒ เลขเดิมของคำ ⇒ เจ้าของคือหน้าอ่าน */
   ที่ในลิงก์?: { บท: number; ข้อ: number } | null
 }>()
-const emit = defineEmits<{ ปิด: []; เปลี่ยนแหล่ง: [string[]] }>()
+const emit = defineEmits<{ ปิด: []; เปลี่ยนแหล่ง: [string[]]; เปิดข้อ: [ที่อยู่: string] }>()
+
+/**
+ * ⭐⭐ **กดข้อในพจนานุกรม ⇒ หน้าอ่านเปิดคอลัมน์ใหม่ ⛔ ไม่พาทั้งหน้าไป** (พี่เอมสั่ง 17 ธ.ค. 2569 *"อ่านไม่สะดุด"*)
+ *   ⇒ ส่ง `เล่ม บท:ข้อ` ให้หน้าอ่าน ⇒ ท่าเดียวกับที่อยู่ในเชิงอรรถ ⇒ กติกาคอลัมน์เต็มอยู่ที่ `เปิดข้ออื่น` ในหน้าอ่าน
+ *   ⇒ ⭐ การ์ดเปิดค้างไว้ ⇒ ตำแหน่งที่อ่านในพจนานุกรมไม่หาย ⇒ กดข้อถัดไปต่อได้เลย
+ *   ⇒ ⭐ ยังเป็น `<a href>` จริง ⇒ Ctrl/⌘/ปุ่มกลาง ⇒ เบราว์เซอร์เปิดแท็บใหม่ตามปกติ ⇒ ที่นี่ปล่อยผ่าน
+ */
+function กดลิงก์ข้อ(e: MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  const ที่ = new URL((e.currentTarget as HTMLAnchorElement).href)
+  const เล่ม = ที่.pathname.split('/').filter(Boolean).pop()
+  const บท = ที่.searchParams.get('c')
+  const ข้อ = ที่.searchParams.get('v')
+  if (!เล่ม || !บท || !ข้อ) return
+  e.preventDefault()
+  emit('เปิดข้อ', `${เล่ม} ${บท}:${ข้อ}`)
+}
 
 type ชิ้น = string | [string, string]
 interface รายการพจนานุกรม {
@@ -967,7 +984,7 @@ defineExpose({ แผ่น })
                      ⭐ ป้ายตอนใช้ชื่อ `pk-ป้ายตอนพจนานุกรม` ⇒ ⛔ `pk-ป้ายตอน` เป็นของป้าย *เปลี่ยนตอน* ที่แถบล่าง (จัดกลาง) ⇒ ชื่อชนแล้วป้ายในการ์ดไปอยู่กลาง -->
                 <template v-for="(ช้, j) of ชิ้นที่มีลิงก์ข้อ(ร.ชิ้น, ขนาดของเล่ม)" :key="j"
                   ><template v-if="typeof ช้ === 'string'">{{ ช้ }}</template
-                  ><a v-else-if="!Array.isArray(ช้)" :href="ช้.ลิงก์" data-ข้อพจนานุกรม>{{ ช้.ข้อความ }}</a
+                  ><a v-else-if="!Array.isArray(ช้)" :href="ช้.ลิงก์" data-ข้อพจนานุกรม @click="กดลิงก์ข้อ">{{ ช้.ข้อความ }}</a
                   ><template v-else-if="ช้[0] === 'ตอน'"
                     ><br /><span class="pk-ป้ายตอนพจนานุกรม">{{ ชื่อตอน[ช้[1]] ?? ช้[1] }}:</span>
                   </template
