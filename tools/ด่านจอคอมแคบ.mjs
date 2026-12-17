@@ -6,12 +6,14 @@
 //   ⇒ ของเดิม ⇒ จอ 768 ขึ้นไปใช้พื้น 23em ต่อคอลัมน์ ⇒ จอคอมราว 768–950 เปิด 2 ฉบับ ⇒ ซ้อนกันหมด
 //   ⇒ กติกาอยู่ที่ `คอมวางไม่ถึงสอง` ใน `app/components/หน้าอ่าน.vue` ⛔ ไม่จดซ้ำที่นี่
 //
-// **ตรวจ 5 ข้อ** (จอสูง 900)
+// **ตรวจ 6 ข้อ** (จอสูง 900)
 //   ① จอ 860 TCV + THKJV ⇒ `<html>` มีคลาส `pk-จอคอมแคบ` ⇒ ข้อ 14:30 ของ 2 ฉบับอยู่แถวเดียวกัน ⇒ ⛔ ล้นจอ
 //   ② จอ 860 ฉบับเดียว ⇒ ⛔ มีคลาส ⇒ คอลัมน์เดียวยังเป็นของจอกว้าง
 //   ③ จอ 1000 TCV + THKJV ⇒ ⛔ มีคลาส ⇒ วางจอกว้างได้ 2 ช่องอยู่แล้ว ⇒ กติกาจอกว้างเดิม
 //   ④ จอ 860 เปิด 3 ฉบับ + คอลัมน์คนละที่ ⇒ ⛔ มีคอลัมน์ถูกปิด ⇒ เพดานของมือถือ ⛔ ใช้กับจอคอม
 //   ⑤ ลากหน้าต่าง 860 ⇒ 1000 ⇒ 860 ⇒ คลาสตามทุกครั้ง ⇒ และนิ่ง ⛔ สลับไปมาระหว่างรอ
+//   ⑥ จอ 800 · 860 · 980 ผู้อ่านเลือก *บนล่าง* ⇒ บรรทัดยาวสุดของทุกฉบับที่เห็น ≤ 80 ตัว (WCAG SC 1.4.8)
+//      ⇒ ⚠️ ของเดิม ⇒ เพดานนับทุกฉบับ ⇒ จอ 860 ได้ 85 ตัว · จอ 980 ได้ 89 ตัว ⇒ นับแบบเดียวกับ `ด่านจังหวะการอ่าน.mjs` (⛔ นับสระบนล่าง วรรณยุกต์ ตัวกว้างศูนย์)
 //
 // **วิธีพิสูจน์ว่าด่านนี้แดงได้จริง**
 //   node tools/ด่านจอคอมแคบ.mjs <ที่อยู่เว็บ> --ทดสอบตัวเอง ⇒ ยัดของพังทีละท่า ⇒ ข้อที่คู่กันต้องแดง
@@ -25,6 +27,8 @@ const ทดสอบตัวเอง = process.argv.includes('--ทดสอ�
 const รอนานสุด = 30000
 
 const ท่าพัง = {
+  // ⇒ บนล่างกลับไปใช้เพดานของทุกฉบับ
+  บนล่างกว้างเกิน: { ข้อ: '⑥', css: 'html .pk-คอลัมน์.pk-บนล่างจอแคบ { max-width: calc(34em * 2 + 0.75rem) !important; }' },
   // ⇒ กฎจอแคบไม่ตามคลาสของจอคอม ⇒ ฉบับซ้อนกัน
   ซ้อนกัน: { ข้อ: '①', css: 'html.pk-จอคอมแคบ .pk-คอลัมน์ .pk-ช่องทั้งหมด { display: block !important; }' },
   // ⇒ เพดานของมือถือกลับมาใช้กับจอคอม
@@ -42,8 +46,13 @@ const ท่าพัง = {
 
 const เบราว์เซอร์ = await chromium.launch()
 
-async function เปิด(กว้าง, ทาง, พัง) {
+async function เปิด(กว้าง, ทาง, พัง, วาง) {
   const บริบท = await เบราว์เซอร์.newContext({ viewport: { width: กว้าง, height: 900 } })
+  if (วาง)
+    await บริบท.addInitScript((v) => {
+      const k = 'phrakham.view'
+      localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k) || '{}'), วางคอลัมน์: v }))
+    }, วาง)
   if (พัง?.css)
     await บริบท.addInitScript((css) => document.addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style')
@@ -89,7 +98,7 @@ async function ตรวจทั้งหมด(พัง) {
       if (ล้น > 1) ตก.push(`① จอ 860 ⇒ หน้าล้นจอแนวนอน ${ล้น} จุด`)
       await บริบท.close()
     }
-    if (พัง) return ตก.concat(พัง.ข้อ === '④' ? await ตรวจข้อสี่(พัง) : [])
+    if (พัง) return ตก.concat(พัง.ข้อ === '④' ? await ตรวจข้อสี่(พัง) : พัง.ข้อ === '⑥' ? await ตรวจข้อหก(พัง) : [])
     // ②
     {
       const { บริบท, แท็บ } = await เปิด(860, '/read/MRK?c=14&v=29&t=TCV')
@@ -123,6 +132,7 @@ async function ตรวจทั้งหมด(พัง) {
       if (ลำดับ[0] !== false || ลำดับ[1] !== true) ตก.push(`⑤ ลากหน้าต่าง 1000 ⇒ 860 ⇒ คลาส ${ลำดับ.join(' ⇒ ')} ⛔ ไม่ใช่ false ⇒ true`)
       await บริบท.close()
     }
+    ตก.push(...(await ตรวจข้อหก()))
   } catch (e) {
     ตก.push(`ด่านล้มระหว่างตรวจ ⇒ ${String(e.message).split('\n')[0]}`)
   }
@@ -140,6 +150,45 @@ async function ตรวจข้อสี่(พัง) {
   return ตก
 }
 
+// ⑥ ⇒ บนล่างบนจอคอมแคบ ⇒ บรรทัดไม่เกิน 80 ตัว
+async function ตรวจข้อหก(พัง) {
+  const ตก = []
+  for (const กว้าง of [800, 860, 980]) {
+    const { บริบท, แท็บ } = await เปิด(กว้าง, '/read/JHN?c=1&t=TCV,WEB', พัง, 'บนล่าง')
+    const ผล = await แท็บ.evaluate(() => {
+      const วาง = document.querySelector('.pk-คอลัมน์')?.classList.contains('pk-บนล่างจอแคบ')
+      const ไม่กว้าง = /[ัิ-ฺ็-๎​-‍﻿]/
+      let มากสุด = 0
+      for (const e of document.querySelectorAll('.pk-ช่องฉบับ')) {
+        if (!e.getClientRects().length) continue
+        for (const n of e.childNodes) {
+          if (n.nodeType !== 3 || n.textContent.trim().length < 100) continue
+          const r = document.createRange()
+          const แถว = new Map()
+          const t = n.textContent
+          for (let i = 0; i < t.length; i++) {
+            if (ไม่กว้าง.test(t[i])) continue
+            r.setStart(n, i)
+            r.setEnd(n, i + 1)
+            const ก = r.getBoundingClientRect()
+            if (!ก.width) continue
+            const คีย์ = Math.round(ก.top)
+            แถว.set(คีย์, (แถว.get(คีย์) || 0) + 1)
+          }
+          // ⛔ บรรทัดสุดท้ายสั้นตามธรรมชาติ ⇒ ตัดทิ้ง
+          for (const v of [...แถว.values()].slice(0, -1)) มากสุด = Math.max(มากสุด, v)
+        }
+      }
+      return { วาง, มากสุด }
+    })
+    if (!ผล.วาง) ตก.push(`⑥ จอ ${กว้าง} เลือกบนล่าง ⇒ หน้า ⛔ วางบนล่าง`)
+    else if (!ผล.มากสุด) ตก.push(`⑥ จอ ${กว้าง} ⇒ ⛔ เจอบรรทัดให้นับ`)
+    else if (ผล.มากสุด > 80) ตก.push(`⑥ จอ ${กว้าง} บนล่าง ⇒ บรรทัดยาวสุด ${ผล.มากสุด} ตัว ⇒ เกินเพดาน 80 ตัวของ WCAG SC 1.4.8`)
+    await บริบท.close()
+  }
+  return ตก
+}
+
 let ล้ม = false
 if (ทดสอบตัวเอง) {
   for (const [ท่า, พัง] of Object.entries(ท่าพัง)) {
@@ -152,7 +201,7 @@ if (ทดสอบตัวเอง) {
   const ตก = await ตรวจทั้งหมด()
   for (const x of ตก) console.log(`⛔ ${x}`)
   if (ตก.length) ล้ม = true
-  else console.log('✅ จอคอมแคบใช้กติกาจอแคบ ⇒ 2 ฉบับข้างกัน · ฉบับเดียวกับจอ 1000 ไม่เปลี่ยน · ไม่ปิดคอลัมน์ · ลากหน้าต่างแล้วนิ่ง ครบ 5 ข้อ')
+  else console.log('✅ จอคอมแคบใช้กติกาจอแคบ ⇒ 2 ฉบับข้างกัน · ฉบับเดียวกับจอ 1000 ไม่เปลี่ยน · ไม่ปิดคอลัมน์ · ลากหน้าต่างแล้วนิ่ง · บนล่างไม่เกิน 80 ตัว ครบ 6 ข้อ')
 }
 await เบราว์เซอร์.close()
 process.exit(ล้ม ? 1 : 0)
