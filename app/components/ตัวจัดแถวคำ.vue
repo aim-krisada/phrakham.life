@@ -35,6 +35,8 @@ let ราก: HTMLElement | null = null
 let นัด: ReturnType<typeof setTimeout> | undefined
 let ตัวเฝ้าขนาด: ResizeObserver | undefined
 let ตัวเฝ้าลูก: MutationObserver | undefined
+/** ⭐ คำนอก `.pk-ตัวบท` (คอลัมน์คำภาษาเดิมคนละที่) ⇒ ดูที่ `onMounted` */
+let ตัวเฝ้านอกตัวบท: MutationObserver | undefined
 /** ⭐ ข้อ 11.13 ⇒ ความกว้างของตัวบทเปลี่ยน (หมุนจอ · ลากหน้าต่าง) ⇒ ที่ของคำเปลี่ยน ⇒ ย่อใหม่ ⇒ ⛔ นับแค่ความกว้าง */
 let ตัวเฝ้ากว้าง: ResizeObserver | undefined
 let กว้างที่เห็น = -1
@@ -427,6 +429,16 @@ onMounted(() => {
     // ⭐ เฝ้าแค่ลูกที่เกิดหรือหาย ⇒ ⛔ ไม่เฝ้า `style` ⇒ ขนาดที่ตัวนี้ตั้งเอง ⛔ ไม่วนกลับมาสั่งจัดซ้ำ
     ตัวเฝ้าลูก = new MutationObserver(นัดจัด)
     ตัวเฝ้าลูก.observe(ราก, { childList: true, subtree: true })
+    // ⭐⭐ 17 ธ.ค. 2569 ⇒ คอลัมน์คำภาษาเดิมคนละที่ (`section.pk-ตอนเทียบ`) อยู่นอก `.pk-ตัวบท` ⇒ ตัวเฝ้าข้างบนไม่เห็น
+    //   ⇒ ไฟล์ของคอลัมน์นั้นมาทีหลังตารางจัดเสร็จ ⇒ จุดคั่นไม่ขึ้นเลย คำห่างโล่ง ⇒ วัดเอง ⇒ หน่วงไฟล์ 1.5 วินาที ⇒ 0 จาก 697 คำ
+    //   ⇒ เฝ้าพื้นที่อ่านทั้งก้อนด้วย ⇒ ของที่เปลี่ยนนอก `.pk-ตัวบท` ⇒ วางจุดใหม่อย่างเดียว ⛔ จัดแถวทั้งหน้าใหม่
+    const พื้นที่ = ราก.closest('.pk-พื้นที่อ่าน') ?? ราก.parentElement
+    if (พื้นที่) {
+      ตัวเฝ้านอกตัวบท = new MutationObserver((ร) => {
+        if (ร.some((x) => !ราก!.contains(x.target))) นัดวางจุด()
+      })
+      ตัวเฝ้านอกตัวบท.observe(พื้นที่, { childList: true, subtree: true })
+    }
   }
   document.fonts?.addEventListener?.('loadingdone', นัดจัด)
   emit('พร้อม')
@@ -446,6 +458,7 @@ onBeforeUnmount(() => {
   ตัวเฝ้าขนาด?.disconnect()
   ตัวเฝ้ากว้าง?.disconnect()
   ตัวเฝ้าลูก?.disconnect()
+  ตัวเฝ้านอกตัวบท?.disconnect()
   ตัวเฝ้าข้อ?.disconnect()
   clearTimeout(นัดจุด)
   document.fonts?.removeEventListener?.('loadingdone', นัดจัด)
