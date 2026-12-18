@@ -156,9 +156,10 @@ async function ตรวจคำ(แท็บ, ค, พัง) {
   await ปุ่มคำ.waitFor({ timeout: รอนานสุด })
   await ปุ่มคำ.scrollIntoViewIfNeeded()
   await ปุ่มคำ.click()
-  const ช่อง = แท็บ.locator('[data-การ์ดคำ] .pk-ช่องแหล่ง', { hasText: ค.ชื่อแหล่ง }).locator('input')
+  // ⭐ 18 ธ.ค. 2569 ⇒ พจนานุกรมภาษาอังกฤษเป็นปุ่มกางรายเล่ม ⛔ ช่องติ๊ก ⇒ กดเฉพาะตอนยังพับอยู่
+  const ช่อง = แท็บ.locator(`[data-การ์ดคำ] [data-ปุ่มแหล่ง="${ค.แหล่ง}"]`)
   await ช่อง.waitFor({ timeout: รอนานสุด })
-  await ช่อง.check()
+  if ((await ช่อง.getAttribute('aria-expanded')) !== 'true') await ช่อง.click()
   await แท็บ.locator(`[data-การ์ดคำ] [data-แหล่ง="${ค.แหล่ง}"] [data-เนื้อ]`).first().waitFor({ timeout: รอนานสุด })
   // ลิงก์ขึ้นหลัง `api/books.json` โหลดเสร็จ ⇒ รอจนจำนวนนิ่ง
   await แท็บ.waitForFunction((ล) => document.querySelectorAll(ล).length > 0, ลิงก์ทั้งหมด, { timeout: รอนานสุด }).catch(() => {})

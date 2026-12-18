@@ -171,7 +171,7 @@ async function ข้อความที่ควรเป็น(แท็บ,
     const ตาเห็น = (el) => {
       if (!el) return null
       const c = el.cloneNode(true)
-      for (const x of c.querySelectorAll('.pk-เฉพาะเสียง, [data-ปุ่มที่มาคำอ่าน], [data-ที่มาคำอ่าน], [aria-hidden="true"]:not(:is([data-คำอ่าน] *))')) x.remove()
+      for (const x of c.querySelectorAll('.pk-เฉพาะเสียง, .pk-ที่ของคำ, [data-ปุ่มที่มาMACULA], [data-ที่มาMACULA], [aria-hidden="true"]:not(:is([data-คำอ่าน] *))')) x.remove()
       return ยุบ(c.textContent)
     }
     const แถว = {}
@@ -182,22 +182,37 @@ async function ข้อความที่ควรเป็น(แท็บ,
       const c = รูปผัน.cloneNode(true)
       // ⭐ 16 ธ.ค. 2569 ⇒ ⓘ กับที่มา MACULA ย้ายมาท้ายแถวนี้ ⇒ ที่มาเป็นของซ่อน ⛔ ใช่ตัวแถว ⇒ ตัดออกก่อนอ่าน
       for (const x of c.querySelectorAll('[data-ปุ่มที่มาMACULA], [data-ที่มาMACULA]')) x.remove()
-      const รหัส = c.querySelector('.pk-รหัสรูปผัน')
-      const รหัสข้อความ = รหัส ? ยุบ(รหัส.textContent) : ''
-      รหัส?.remove()
+      // ⭐ 18 ธ.ค. 2569 ⇒ รหัสรูปผันย้ายไปแถว *รหัสรูปผัน* ในรายละเอียดที่พับไว้ ⇒ ข้อความแชร์ยังเขียน *รหัส …* ต่อท้ายรูปผันเหมือนเดิม
+      const รหัส = ก.querySelector('[data-รายละเอียด] .pk-รหัสรูปผัน')
+      const รหัสดิบ = รหัส ? ยุบ(รหัส.textContent) : ''
+      const รหัสข้อความ = รหัสดิบ && รหัสดิบ !== '—' ? `รหัส ${รหัสดิบ}` : ''
       รูปผันข้อความ = [ยุบ(c.textContent), รหัสข้อความ].filter(Boolean).join(' · ')
     }
     const เน้น = แถว['เครื่องหมายของ Levinsohn']
     return {
       ตัว: ก.querySelector('.pk-คำในการ์ด').textContent.trim(),
       ที่: ยุบ(ก.querySelector('.pk-ที่ของคำ').textContent),
-      คำตามตัวบท: ตาเห็น(แถว['คำตามตัวบท']),
+      คำตามตัวบท: ตาเห็น(ก.querySelector('h2')), // ⭐ 18 ธ.ค. 2569 ⇒ คำกับคำอ่านอยู่หัวการ์ด
       คำแปล: ตาเห็น(แถว['คำแปลกำกับ']),
       รูปพจนานุกรม: ตาเห็น(แถว['รูปพจนานุกรม']),
       strong: ตาเห็น(แถว['เลข Strong']),
       รูปผัน: รูปผันข้อความ,
       เน้น: เน้น
         ? [...เน้น.querySelectorAll('.pk-เน้นในการ์ด:not(.pk-ที่มาในการ์ด)')].map((x) => {
+            // ⭐ 18 ธ.ค. 2569 ⇒ การ์ดวางชื่อไทยก่อน ⇒ ชื่อต้นทาง ความหมาย และหมายเหตุอยู่ใน *อ่านต่อ*
+            //   ⇒ ข้อความแชร์ยังเป็น ต้นทาง · ชื่อ ความหมาย หมายเหตุ ⇒ ประกอบจากชิ้นที่การ์ดมีจริงทีละชิ้น
+            const เต็ม = x.querySelector('[data-เน้นเต็ม]')
+            if (เต็ม) {
+              const c = เต็ม.cloneNode(true)
+              const ต้นทาง = c.querySelector('.pk-ต้นทางเน้น')
+              const โน้ต = c.querySelector('.pk-โน้ตในการ์ด')
+              const ทาง = ต้นทาง ? ยุบ(ต้นทาง.textContent) : ''
+              const น = โน้ต ? ยุบ(โน้ต.textContent) : ''
+              for (const y of c.querySelectorAll('.pk-ต้นทางเน้น, .pk-หน้าตาในการ์ด, .pk-โน้ตในการ์ด')) y.remove()
+              const ความหมาย = ยุบ(c.textContent).replace(/^·\s*/, '')
+              const ชื่อ = ยุบ(x.querySelector('.pk-ชื่อเน้นในการ์ด')?.textContent ?? '')
+              return [`${ทาง} · ${ชื่อ} ${ความหมาย}`, น].filter(Boolean).join(' ')
+            }
             const c = x.cloneNode(true)
             c.querySelector('.pk-หน้าตาในการ์ด')?.remove()
             c.querySelector('[data-ปุ่มที่มาเน้น]')?.remove() // ⭐ ⓘ ของที่มา LGNTDF ท้ายตัวสุดท้าย ⛔ ใช่ตัวหนังสือของเครื่องหมาย

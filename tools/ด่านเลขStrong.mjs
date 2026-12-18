@@ -223,7 +223,7 @@ async function เทียบการ์ด(แท็บ, ชื่อ, ตั
     const dd = แท็บ.locator('[data-การ์ดคำ] .pk-ข้อมูลคำ dt', { hasText: /^เลข Strong$/ }).locator('xpath=following-sibling::dd[1]')
     const ในการ์ด = await dd
       .waitFor({ state: 'visible', timeout: 15000 })
-      .then(() => dd.evaluate((x) => (x.firstChild?.textContent || '').trim()))
+      .then(() => dd.evaluate((x) => ((x.querySelector('[data-เลขในการ์ด]') ?? x.firstChild)?.textContent || '').trim()))  // ⭐ 18 ธ.ค. 2569 ⇒ เลขอยู่บรรทัดเล็กต่อจากรูปพจนานุกรม ⇒ จุดคั่นมาก่อนเลข
       .catch(() => null)
     await แท็บ.keyboard.press('Escape')
     await แท็บ.waitForSelector('[data-การ์ดคำ]', { state: 'detached', timeout: 5000 }).catch(() => {})

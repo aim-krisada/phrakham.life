@@ -55,8 +55,10 @@ const แถวยาว = [
   { ที่: '[data-ศัพท์ในการ์ด]', ชื่อ: 'ความหมายของศัพท์' },
   { ที่: '[data-เน้นในการ์ด]', ชื่อ: หัวแถวการ์ด },
 ]
-/** แถวสั้น ⇒ ชื่อเดิม (คำอ่านอยู่ในแถวคำตามตัวบท ⇒ ใบ #149) */
-const ชื่อแถวสั้น = ['คำตามตัวบท', 'คำแปลกำกับ', 'รูปพจนานุกรม', 'เลข Strong', 'รูปผัน']
+/** แถวสั้น ⇒ ชื่อเดิม (คำอ่านอยู่ในแถวคำตามตัวบท ⇒ ใบ #149)
+ *  ⭐ 18 ธ.ค. 2569 ⇒ การ์ดสั้นลง ⇒ คำตามตัวบทขึ้นหัวการ์ด · คำแปลกำกับย้ายไป *รายละเอียด* ที่พับไว้ ⇒ เหลือ 3 แถวในตารางหลัก
+ *    ⇒ แถวที่ป้ายซ่อนจากตา (`pk-เฉพาะเสียง` ⇒ เลข Strong · รูปผัน) ⛔ วัดซ้ายขวา ⇒ หูยังได้ยินชื่อแถว ⇒ ตรวจที่ข้อ ③ ⑤ */
+const ชื่อแถวสั้น = ['รูปพจนานุกรม', 'เลข Strong', 'รูปผัน']
 
 /** เกณฑ์ ⇒ ข้อความแถวยาวกว้างอย่างน้อยเท่านี้ของด้านในการ์ด ⇒ ขอบซ้ายห่างได้ไม่เกินเท่านี้ (จุด) */
 const กว้างอย่างน้อย = 0.95
@@ -92,7 +94,8 @@ const ท่าพัง = {
   },
   แถวสั้นซ้อน: () => {
     const s = document.createElement('style')
-    s.textContent = '.pk-การ์ดคำ .pk-ข้อมูลคำ > div { grid-template-columns: minmax(0, 1fr) !important }'
+    // ⭐ 18 ธ.ค. 2569 ⇒ แถวเล็กวางในบรรทัด ⛔ ใช่กริด ⇒ ซ้อนด้วยการให้หัวกินทั้งบรรทัด
+    s.textContent = '.pk-การ์ดคำ .pk-ข้อมูลคำ > div { grid-template-columns: minmax(0, 1fr) !important } .pk-การ์ดคำ .pk-ข้อมูลคำ > div > dt { display: block !important }'
     document.head.append(s)
   },
   หัวซ่อนจากเสียง: () => document.querySelectorAll('[data-การ์ดคำ] .pk-ข้อมูลคำ > div > dt').forEach((x) => x.setAttribute('aria-hidden', 'true')),
@@ -141,6 +144,7 @@ const อ่านแถว = (แท็บ, แถวยาว) =>
         ลูก: ลูก.map((x) => x.tagName.toLowerCase()).join(','),
         role: [d, dt, dd].map((x) => x?.getAttribute('role')).filter(Boolean),
         ซ่อนเสียง: ซ่อนเสียง(dt) || ซ่อนเสียง(dd),
+        ป้ายซ่อนตา: !!dt?.classList.contains('pk-เฉพาะเสียง'),
         ยาว: ยาว ? ยาว.ที่ : null,
         ชื่อ: (dt ?? ลูก[0])?.textContent.trim() ?? null,
         เนื้อ: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : '',
@@ -179,7 +183,7 @@ async function ตรวจจอ({ ชื่อ, กว้าง, สูง }, 
         .waitForFunction(
           (ตัว) => {
             const ก = document.querySelector('[data-การ์ดคำ]')
-            return ก?.querySelector('.pk-คำในการ์ด')?.textContent.trim() === ตัว && ก.querySelector('.pk-ข้อมูลคำ dd [data-คำในแถว]')?.textContent.trim() === ตัว
+            return ก?.querySelector('.pk-คำในการ์ด')?.textContent.trim() === ตัว && !!ก.querySelector('.pk-ข้อมูลคำ dd [data-คำในแถว]')
           },
           ตัว,
           { timeout: รอนานสุด },
@@ -220,6 +224,8 @@ async function ตรวจจอ({ ชื่อ, กว้าง, สูง }, 
       for (const x of บน.แถว.filter((y) => y.ยาว)) {
         เจอแถวยาว.add(x.ยาว)
         if (!x.dt || !x.dd) continue
+        // ⭐ แถวเครื่องหมายเหลือบรรทัดเดียว ป้ายซ่อนจากตา (18 ธ.ค. 2569) ⇒ วัดแค่ความกว้างของข้อความ ⛔ วัดหัวบน
+        if (x.ป้ายซ่อนตา) x.dt.ล่าง = x.dd.บน
         const ที่ = `${ป้าย} แถว «${x.ชื่อ}»`
         if (x.dt.ล่าง > x.dd.บน + 1) ตก.push(`${ที่} ⇒ ① หัว ⛔ ไม่ได้อยู่บนข้อความ ⇒ ขอบล่างหัว ${Math.round(x.dt.ล่าง)} ต่ำกว่าขอบบนข้อความ ${Math.round(x.dd.บน)}`)
         const ห่าง = x.dd.ซ้าย - บน.ซ้ายใน
@@ -232,7 +238,7 @@ async function ตรวจจอ({ ชื่อ, กว้าง, สูง }, 
 
       // ---------------------------------------------------------------- ② แถวสั้น ⇒ ยังซ้ายขวา
       for (const x of บน.แถว.filter((y) => !y.ยาว)) {
-        if (!x.dt || !x.dd) continue
+        if (!x.dt || !x.dd || x.ป้ายซ่อนตา) continue
         if (x.dd.ซ้าย < x.dt.ขวา - 0.5 || Math.abs(x.dd.บน - x.dt.บน) > บนต่างได้)
           ตก.push(
             `${ป้าย} แถว «${x.ชื่อ}» ⇒ ② แถวสั้น ⛔ ไม่ได้วางซ้ายขวา ⇒ หัวขวาสุด ${Math.round(x.dt.ขวา)} · ข้อความซ้ายสุด ${Math.round(x.dd.ซ้าย)} · ขอบบนต่างกัน ${Math.round(Math.abs(x.dd.บน - x.dt.บน))} จุด`,
@@ -240,7 +246,7 @@ async function ตรวจจอ({ ชื่อ, กว้าง, สูง }, 
       }
 
       // ---------------------------------------------------------------- ③ ต้นไม้การเข้าถึงได้ยินชื่อแถวยาว
-      const ต้นไม้ = (await แท็บ.locator('[data-การ์ดคำ] .pk-ข้อมูลคำ').ariaSnapshot()).replace(/\s+/g, ' ')
+      const ต้นไม้ = (await แท็บ.locator('[data-การ์ดคำ] .pk-ข้อมูลคำ').first().ariaSnapshot()).replace(/\s+/g, ' ')
       for (const x of บน.แถว.filter((y) => y.ยาว))
         if (x.ชื่อ && !ต้นไม้.includes(x.ชื่อ)) ตก.push(`${ป้าย} ⇒ ③ โปรแกรมอ่านหน้าจอ ⛔ ไม่ได้ยินชื่อแถว «${x.ชื่อ}»`)
     }

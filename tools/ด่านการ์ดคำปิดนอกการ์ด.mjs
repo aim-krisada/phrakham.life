@@ -258,6 +258,19 @@ async function ตรวจ(ชนิด, พัง = '') {
     }
     await กดของ(แท็บ, ชนิด, '[data-เป้าแรก]')
     await รอการ์ด(แท็บ)
+    // ⭐ 18 ธ.ค. 2569 ⇒ การ์ดสั้นลงจนพอดีแผ่น ⇒ กางพจนานุกรมภาษาอังกฤษทุกเล่มให้การ์ดยาวพอเลื่อนได้
+    //   ⇒ กดด้วยโค้ด (`detail` 0) ⇒ ⛔ นับเป็นการกดนอกการ์ด ⇒ ⛔ แตะของที่ด่านนี้ตรวจ
+    await แท็บ.evaluate(() =>
+      document.querySelectorAll('[data-การ์ดคำ] [data-ปุ่มแหล่ง][aria-expanded="false"]').forEach((b) => b.click()),
+    )
+    await แท็บ.waitForFunction(
+      () => {
+        const ส = [...document.querySelectorAll('[data-การ์ดคำ] [data-แหล่ง]')]
+        return ส.length > 1 && ส.every((x) => x.querySelector('[data-เนื้อ], [data-ไม่มี], .pk-เตือน'))
+      },
+      null,
+      { timeout: 15000 },
+    )
     if (พัง === 'ปิดตอนเลื่อน')
       await แท็บ.evaluate(() =>
         window.addEventListener('scroll', () => document.querySelector('[data-การ์ดคำ] .pk-ปุ่มปิดการ์ด')?.click(), true),
@@ -343,7 +356,7 @@ async function ตรวจ(ชนิด, พัง = '') {
     const บังโฟกัส = await แท็บ.evaluate(() => {
       const ก = document.querySelector('[data-การ์ดคำ]')
       const หัว = ก.querySelector('.pk-หัวการ์ด')
-      const เป้า = ก.querySelector('.pk-เลือกแหล่ง input')
+      const เป้า = ก.querySelector('[data-ปุ่มแหล่ง]') // ⭐ 18 ธ.ค. 2569 ⇒ ปุ่มพจนานุกรมรายเล่มแทนช่องติ๊ก
       // ⭐ 16 ธ.ค. 2569 ⇒ คำอธิบายกาลกับศัพท์พับไว้ก่อน ⇒ การ์ดสั้นลง ⇒ เลื่อนช่องติ๊กขึ้นไปถึงหัวไม่ได้ ⇒ ท่าพังไม่ออกฤทธิ์
       //   ⇒ เติมที่ว่างท้ายการ์ดเท่าความสูงการ์ด ⇒ เลื่อนได้เสมอ ⇒ ⛔ ไม่แตะของที่ตรวจ
       const ว่าง = document.createElement('div')
@@ -405,6 +418,11 @@ async function ตรวจ(ชนิด, พัง = '') {
     // ---------------------------------------------------------------- ⑦ แป้นพิมพ์ ⇒ Tab ออกได้ · Enter นอกการ์ดทำงาน · Esc ปิด
     ขั้น = 'Tab ออกจากการ์ด'
     await รอการ์ด(แท็บ)
+    // ⭐ พับพจนานุกรมที่กางไว้ตอนตรวจการเลื่อน ⇒ ลิงก์ข้อในพจนานุกรมหลายร้อยตัว ⇒ Tab 120 ครั้งไม่พอออก ⛔ ใช่กับดักโฟกัส
+    await แท็บ.evaluate(() =>
+      document.querySelectorAll('[data-การ์ดคำ] [data-ปุ่มแหล่ง][aria-expanded="true"]').forEach((b) => b.click()),
+    )
+    await แท็บ.waitForTimeout(200)
     await แท็บ.evaluate(() => document.querySelector('[data-การ์ดคำ] h2')?.focus())
     if (พัง === 'ติดแท็บ')
       // ⇒ จำลองกับดักโฟกัส ⇒ โฟกัสหลุดจากการ์ดเมื่อไร ดึงกลับหัวการ์ด

@@ -101,9 +101,10 @@ async function ตรวจทั้งหมด(พัง) {
     await ปุ่มคำ.waitFor({ timeout: รอนานสุด })
     await ปุ่มคำ.scrollIntoViewIfNeeded()
     await ปุ่มคำ.click()
-    const ช่อง = แท็บ.locator('[data-การ์ดคำ] .pk-ช่องแหล่ง', { hasText: 'Thayer' }).locator('input')
+    // ⭐ 18 ธ.ค. 2569 ⇒ พจนานุกรมภาษาอังกฤษเป็นปุ่มกางรายเล่ม ⛔ ช่องติ๊ก
+    const ช่อง = แท็บ.locator('[data-การ์ดคำ] [data-ปุ่มแหล่ง="thayer"]')
     await ช่อง.waitFor({ timeout: รอนานสุด })
-    await ช่อง.check()
+    await ช่อง.click()
     const ลิงก์ = แท็บ.locator('[data-การ์ดคำ] [data-แหล่ง="thayer"] a[data-ข้อพจนานุกรม]').first()
     await ลิงก์.waitFor({ timeout: รอนานสุด })
     const ควร = await ลิงก์.evaluate((a) => {
