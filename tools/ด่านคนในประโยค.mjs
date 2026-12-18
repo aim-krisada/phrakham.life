@@ -43,7 +43,11 @@ const ที่ต้องเห็น = [
 // ---------------------------------------------------------------- ① ข้อมูลตรงต้นทาง
 /** แปลงเลขคำ MACULA เองจากกอง ⇒ ⛔ เรียกตัวแปลงของหลังบ้าน ⇒ ต้องเป็นคนละมือกัน */
 function บทบาทที่ควร(เล่ม, บท) {
-  const กอง = JSON.parse(gunzipSync(readFileSync(new URL(`../_data/ภาษาเดิม/${เล่ม}/${บท}.json.gz`, import.meta.url))).toString())
+  const ไบต์ = readFileSync(new URL(`../_data/ภาษาเดิม/${เล่ม}/${บท}.json.gz`, import.meta.url))
+  // ⭐ งานใน CI ลืมดึง LFS ⇒ ได้ตัวชี้แทนไบต์จริง ⇒ บอกวิธีแก้ ⛔ ปล่อยให้ gunzip ตายแบบอ่านไม่ออก
+  if (ไบต์.subarray(0, 40).toString().startsWith('version https://git-lfs'))
+    throw new Error('_data/ภาษาเดิม เป็นตัวชี้ของ Git LFS ⇒ งานนี้ใน .gitlab-ci.yml ต้องมี *lfs_data')
+  const กอง = JSON.parse(gunzipSync(ไบต์).toString())
   const ข้อทั้งหมด = กอง.ชั้น['คำกรีก']
   const ผล = {}
   for (const [ข้อ, คำ] of Object.entries(ข้อทั้งหมด)) {
