@@ -72,7 +72,9 @@ async function เปิดการ์ด(แท็บ, ค) {
   await แท็บ.locator('[data-เป้าหน้าตา]').click()
   await แท็บ.waitForSelector('[data-การ์ดคำ] .pk-ข้อมูลคำ', { timeout: 15000 })
   for (const แ of ค.แหล่ง) {
-    if (แ === 'bdb') await แท็บ.locator('[data-การ์ดคำ]').getByRole('checkbox', { name: /BDB/ }).check()
+    // ⭐ 18 ธ.ค. 2569 ⇒ พจนานุกรมภาษาอังกฤษพับไว้ตอนแรก ⇒ กางทีละเล่มด้วยปุ่ม
+    const ปุ่มแ = แท็บ.locator(`[data-การ์ดคำ] [data-ปุ่มแหล่ง="${แ}"]`)
+    if ((await ปุ่มแ.count()) && (await ปุ่มแ.getAttribute('aria-expanded')) !== 'true') await ปุ่มแ.click()
     await แท็บ.waitForSelector(`[data-การ์ดคำ] [data-แหล่ง="${แ}"] [data-เนื้อ]`, { timeout: 15000 })
   }
   await แท็บ.waitForTimeout(200)

@@ -1,0 +1,155 @@
+/* ⭐⭐ การ์ดคำแบบกระชับ (พี่เอมสั่ง 18 ธ.ค. 2569 ⇒ ผลปรึกษา N G O ⇒ docs/ผลปรึกษา/20-การ์ดคำ.md)
+   ⇒ หัวการ์ดมีคำอ่าน · หัวความหมายบอกว่าเป็นของข้อนี้ ชื่อ UBS ตัวเล็ก · รูปพจนานุกรมกับเลข Strong บรรทัดเล็กบรรทัดเดียว
+   ⇒ รูปผันไม่มีป้ายให้ตาเห็น · Levinsohn บรรทัดเดียว · รายละเอียดพับไว้ · พจนานุกรมภาษาอังกฤษพับไว้ทีละเล่ม
+   ⇒ อยู่ไฟล์นี้ ⛔ ไม่อยู่ `main.css` ⇒ คนที่ไม่กดคำ ⛔ ไม่ต้องโหลด */
+
+/* คำอ่านบนหัวการ์ด ⇒ ตัวบางกว่าคำ ⇒ ตาเห็นคำเป็นหลัก */
+.pk-คำอ่านหัว {
+  font-weight: 400;
+}
+/* ชื่อแหล่งตัวเล็กท้ายหัว *ความหมายในข้อนี้* */
+.pk-ชื่อแหล่งเล็ก {
+  margin-inline-start: 0.2em;
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--color-pk-ink-soft);
+}
+
+/* ⭐ บรรทัดเล็ก ⇒ สองแถวของ `dl` วางต่อกันในบรรทัดเดียว ⇒ ยังเป็น `div` ที่มี `dt` คู่ `dd` ⇒ หูได้ยินชื่อแถวเหมือนเดิม */
+.pk-ข้อมูลคำ > div.pk-แถวเล็ก {
+  display: inline;
+  padding: 0;
+  font-size: 0.92em;
+  color: var(--color-pk-ink-soft);
+}
+.pk-ข้อมูลคำ > div.pk-แถวเล็ก > dt,
+.pk-ข้อมูลคำ > div.pk-แถวเล็ก > dd {
+  display: inline;
+  font-size: 1em;
+}
+.pk-ข้อมูลคำ > div.pk-แถวเล็ก > dt {
+  margin-inline-end: 0.4em;
+}
+.pk-ข้อมูลคำ > div.pk-แถวเล็ก > dd {
+  margin-inline-end: 0.15em;
+}
+/* ที่มาที่กางจาก ⓘ ท้ายบรรทัดเล็ก ⇒ ขึ้นบรรทัดของตัวเองใต้บรรทัดเล็ก */
+.pk-ก้อนที่มาMACULA {
+  display: block;
+}
+.pk-ก้อนที่มาMACULA > .pk-ที่มาในการ์ด {
+  display: block;
+  margin: 0.1rem 0 0.2rem;
+}
+/* แถวรูปผัน ⇒ ป้ายซ่อนจากตา ⇒ ช่องเดียวเต็มความกว้าง */
+.pk-ข้อมูลคำ > div.pk-แถวรูปผัน {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0.35rem;
+}
+
+/* ⭐ Levinsohn บรรทัดเดียว ⇒ ป้ายที่ขึ้นบนคำในตัวบท (เช่น Top) · ชื่อไทย · อ่านต่อ · ⓘ */
+.pk-แถวเน้นย่อ .pk-ป้ายเน้นย่อ {
+  display: inline-block;
+  margin-inline-end: 0.35em;
+  padding: 0 0.25em;
+  font-size: 0.75em;
+  line-height: 1.4;
+  vertical-align: 0.1em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.pk-ปุ่มอ่านต่อ {
+  /* ⭐ กล่องกด 44 จุดท่าเดียวกับ ⓘ ⇒ ขอบลบดึงกลับ ⇒ ⛔ ดันบรรทัดให้สูงขึ้น ⇒ ตัวเฝ้าคือ `tools/ด่านมุมโค้งร่วมศูนย์.mjs` ข้อ ④ */
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -0.75rem 0;
+  padding: 0 0.15rem;
+  vertical-align: middle;
+  font: inherit;
+  color: var(--color-pk-accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.pk-ปุ่มอ่านต่อ:focus-visible {
+  outline: 2px solid var(--color-pk-accent);
+  outline-offset: 2px;
+}
+.pk-เน้นเต็ม {
+  display: block;
+  margin: 0.15rem 0 0.3rem;
+  font-size: 0.92em;
+}
+.pk-ต้นทางเน้น {
+  font-weight: 600;
+}
+
+/* ⭐ รายละเอียดที่พับไว้ ⇒ เส้นคั่นบน ⇒ ปุ่มเต็มบรรทัด กดง่าย 44 จุด */
+.pk-รายละเอียดการ์ด {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-pk-edge);
+}
+.pk-ปุ่มรายละเอียด {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4em;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pk-ปุ่มรายละเอียด .pk-ชื่อรายละเอียด,
+.pk-ปุ่มรายละเอียด .pk-ลูกศรพับ {
+  font-weight: 600;
+  color: var(--color-pk-accent);
+}
+.pk-ปุ่มรายละเอียด .pk-บอกรายละเอียด {
+  font-size: 0.82em;
+  color: var(--color-pk-ink-soft);
+}
+.pk-ข้อมูลรายละเอียด {
+  margin-top: 0;
+}
+.pk-ข้อมูลรายละเอียด .pk-รหัสรูปผัน,
+.pk-ข้อมูลรายละเอียด .pk-หมวดความหมาย {
+  display: block;
+  font-size: 1em;
+  color: inherit;
+}
+
+/* ⭐ พจนานุกรมภาษาอังกฤษ ⇒ หัวเล็ก ⇒ ปุ่มรายเล่มเรียงต่อกัน ห่อบรรทัดได้ */
+.pk-พจนานุกรมอื่น {
+  margin-top: 0.3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-pk-edge);
+}
+.pk-พจนานุกรมอื่น > h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--color-pk-ink-soft);
+}
+.pk-ปุ่มพจนานุกรม {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pk-ปุ่มแหล่ง[aria-expanded='true'] {
+  color: var(--color-pk-accent);
+  border-color: var(--color-pk-accent);
+}
+.pk-การ์ดคำ .pk-ปุ่มแหล่ง {
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0 0.85rem;
+}

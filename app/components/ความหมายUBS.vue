@@ -15,6 +15,8 @@ const props = defineProps<{
   ของ: { น: string; ก: string[]; ม?: string[]; ย?: string[]; LN?: string; ช?: Record<string, string> }
   /** ⭐ ต้นของ `id` ⇒ การ์ดมีความหมาย UBS ได้มากกว่าหนึ่งที่ ⇒ ⛔ `id` ซ้ำ */
   รหัส: string
+  /** ⭐ 18 ธ.ค. 2569 ⇒ ก้อน *ความหมายในข้อนี้* บนสุดของการ์ด ⇒ หมวดย้ายไปอยู่ *รายละเอียด* ที่พับไว้ ⇒ ส่ง `false` ⇒ ⛔ ขึ้นซ้ำ */
+  หมวด?: boolean
 }>()
 
 const เปิด = ref<Record<string, boolean>>({})
@@ -56,7 +58,7 @@ function สลับ(เลข: string) {
       <span lang="th" class="pk-หัวเชิงอรรถUBS">{{ ถ้อยคำเชิงอรรถ.ปุ่ม }} {{ ช.เลข }}</span>
       <component :is="ชิ้นUBS" :ชิ้น="ช.ชิ้น" />
     </p>
-    <p v-if="ของ.ม" class="pk-หมวดความหมาย">
+    <p v-if="ของ.ม && หมวด !== false" class="pk-หมวดความหมาย">
       {{ ของ.ม.join(', ') }}<template v-if="ของ.ย"> › {{ ของ.ย.join(', ') }}</template>
       <template v-if="ของ.LN"> · Louw-Nida {{ ของ.LN }}</template>
     </p>
