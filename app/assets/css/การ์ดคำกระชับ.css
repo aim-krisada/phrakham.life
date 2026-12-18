@@ -151,3 +151,14 @@
   min-height: 44px;
   padding: 0 0.85rem;
 }
+
+/* ⭐ ใครทำ · ทำกับใคร · หมายถึงใคร ⇒ คำกรีกมีกรอบเส้นประตัวเดียวกับคำในคอลัมน์ (`.pk-คำ.pk-คำที่ชี้` ใน main.css) */
+.pk-ตัวที่ชี้ {
+  display: inline-block;
+  padding: 0 0.25em;
+  border: 2px dashed var(--color-pk-accent);
+  border-radius: 0.3rem;
+}
+.pk-คำแปลที่ชี้ {
+  color: var(--color-pk-ink-soft);
+}
