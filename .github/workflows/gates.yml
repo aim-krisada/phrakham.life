@@ -1,6 +1,6 @@
 # ⛔⛔ ไฟล์นี้สร้างด้วยเครื่อง ⇒ ห้ามแก้ด้วยมือ
 #   ⇒ แก้ที่ .gitlab-ci.yml แล้วรัน `python tools/สร้างท่อGitHub.py` ⇒ เหตุผลอยู่หัวไฟล์นั้น
-#   ⇒ ด่าน 272 งาน จาก .gitlab-ci.yml ⇒ งานเดี่ยว 10 · งานชุด 40
+#   ⇒ ด่าน 274 งาน จาก .gitlab-ci.yml ⇒ งานเดี่ยว 10 · งานชุด 40
 name: ตรวจ
 'on':
   pull_request:
@@ -4902,12 +4902,12 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   s6a315300:
-    name: ชุด ด่านหน้าเว็บ +1
+    name: ชุด ด่านหน้าเว็บ +3
     needs:
     - lfs
     - j14dbf6b990
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
     - uses: actions/checkout@v4
       with:
@@ -4955,6 +4955,34 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านไปถึงข้อ.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '0'
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านคนในประโยค
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านคนในประโยค.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '0'
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านคนในประโยคยังจับได้
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านคนในประโยค.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '0'
       run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
