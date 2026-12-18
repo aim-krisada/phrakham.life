@@ -115,10 +115,6 @@
   font-weight: 600;
   color: var(--color-pk-accent);
 }
-.pk-ปุ่มรายละเอียด .pk-บอกรายละเอียด {
-  font-size: 0.82em;
-  color: var(--color-pk-ink-soft);
-}
 .pk-ข้อมูลรายละเอียด {
   margin-top: 0;
 }
