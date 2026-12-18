@@ -2844,6 +2844,99 @@ const ที่ในลิงก์คำ = computed(() => {
   return ได้ ? { บท: ได้[0], ข้อ: ได้[1] } : null
 })
 
+/**
+ * ⭐⭐ **ไล่คำเดียวกันทีละที่ · กลับไปที่คำเดิม** (พี่เอมขอ 18 ธ.ค. 2569 *"ควรมีกดไป prev / next ไม่งั้นหาไม่เจอ"*
+ *     · *"เวลาเปิด pop up นี้แล้วเลื่อน main text ขึ้นลง น่าจะมีทางกลับไปที่คำที่กดแต่แรก"*)
+ *   ⇒ หาคำใน **คอลัมน์เดียวกับคำที่กด** เท่านั้น ⇒ ⛔ กระโดดไปคอลัมน์อื่นที่มีบทเดียวกัน
+ *   ⇒ เลื่อนแบบ `nearest` ⇒ ใช้ `scroll-margin` ชุดเดิม ⇒ คำโผล่พ้นแถบบนและพ้นการ์ด
+ *   ⇒ ⭐ คำที่ไปถึงกะพริบกรอบหนึ่งครั้ง ⇒ ตารู้ว่าคำไหน ⇒ คนที่ปิดภาพเคลื่อนไหวไว้ ⇒ ⛔ กะพริบ
+ *   ⇒ ⛔ ย้ายโฟกัส ⇒ โฟกัสยังอยู่ในการ์ด ⇒ กดถัดไปซ้ำได้
+ */
+function หาคำในคอลัมน์(x: { บท: number; ข้อ: string; ลำดับ: number }): HTMLElement | null {
+  const ราก: ParentNode = ปุ่มคำที่กด?.closest('.pk-คอลัมน์') ?? document
+  for (const ข้อ of ราก.querySelectorAll<HTMLElement>(`.pk-ข้อคำ[data-ข้อเดิม="${x.บท}:${x.ข้อ}"]`)) {
+    const ปุ่ม = ข้อ.querySelectorAll<HTMLElement>(':scope > .pk-คำ')[x.ลำดับ]
+    if (ปุ่ม) return ปุ่ม
+  }
+  return null
+}
+/**
+ * ⭐ เลื่อนแล้วคำยังโดนบัง ⇒ เลื่อนต่อจนพ้น ⇒ `scroll-margin` ชุดเดิมกันได้แค่แถบบนสุดของเว็บกับการ์ดเต็มจอ
+ *   ⇒ จอกว้าง ⇒ การ์ดลอยมุมขวาล่าง · หัวคอลัมน์ (ปุ่มเครื่องมือ) หนึบอยู่ใต้แถบบน ⇒ คำจมใต้ของพวกนี้ได้
+ *   ⇒ วัดจริง ⇒ ของบนสุดที่จุดกลางคำไม่ใช่คำ ⇒ ของบังอยู่ข้างบน ⇒ เลื่อนลง · อยู่ข้างล่าง ⇒ เลื่อนขึ้น ⇒ ลองไม่เกิน 3 รอบ
+ */
+function เลื่อนพ้นของบัง(ปุ่ม: HTMLElement) {
+  // ⭐ กล่องเลื่อนซ้ายขวาของคำ (overflow-x) ถูกนับเป็นเลื่อนขึ้นลงได้ด้วย ⇒ ลองเลื่อนทีละชั้นจากในออกนอก ⇒ ชั้นแรกที่คำขยับจริงคือตัวที่ใช่
+  const ชั้น: Element[] = []
+  for (let e = ปุ่ม.parentElement; e; e = e.parentElement) if (e.scrollHeight > e.clientHeight + 1) ชั้น.push(e)
+  if (document.scrollingElement && !ชั้น.includes(document.scrollingElement)) ชั้น.push(document.scrollingElement)
+  for (let รอบ = 0; รอบ < 3; รอบ++) {
+    const ค = ปุ่ม.getBoundingClientRect()
+    const บัง = document.elementFromPoint(ค.left + ค.width / 2, ค.top + ค.height / 2)
+    if (บัง === ปุ่ม || (บัง && ปุ่ม.contains(บัง))) return
+    // ⭐ จุดกลางคำหลุดจอ (`elementFromPoint` ได้ null) ⇒ ถือว่าขอบจอบัง ⇒ เลื่อนให้คำมาอยู่ใต้ขอบบน
+    // ⭐ ของที่บังจริงคือแผ่นที่หนึบหรือลอย (หัวคอลัมน์ · การ์ด) ⇒ ตัวที่จุดตกอาจเป็นแค่ตัวหนังสือบนปุ่มของแผ่นนั้น ⇒ ไต่ขึ้นหาแผ่น
+    let แผ่น: Element | null = บัง
+    while (แผ่น && !/sticky|fixed/.test(getComputedStyle(แผ่น).position)) แผ่น = แผ่น.parentElement
+    const บ = (แผ่น ?? บัง)?.getBoundingClientRect() ?? (ค.top < 0 ? { top: -Infinity, bottom: 0 } : { top: innerHeight, bottom: Infinity })
+    const ระยะ = บ.top <= ค.top ? -(บ.bottom - ค.top + 12) : ค.bottom - บ.top + 12
+    for (const e of ชั้น) {
+      e.scrollBy({ top: ระยะ, behavior: 'instant' })
+      if (Math.abs(ปุ่ม.getBoundingClientRect().top - ค.top) > 1) break
+    }
+  }
+}
+function พาไปที่คำ(ปุ่ม: HTMLElement | null) {
+  if (!ปุ่ม?.isConnected) return
+  ปุ่ม.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+  เลื่อนพ้นของบัง(ปุ่ม)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  ปุ่ม.animate(
+    [{ boxShadow: '0 0 0 4px var(--color-pk-accent)' }, { boxShadow: '0 0 0 0 transparent' }],
+    { duration: 900, easing: 'ease-out' },
+  )
+}
+const ไปที่คำจากการ์ด = (x: { บท: number; ข้อ: string; ลำดับ: number }) => พาไปที่คำ(หาคำในคอลัมน์(x))
+const กลับไปที่คำจากการ์ด = () => พาไปที่คำ(ปุ่มคำที่กด)
+
+/**
+ * คำที่กดหลุดจอไหม ⇒ พ้นขอบจอ · จมใต้แถบบน · หรืออยู่ใต้การ์ดทั้งคำ ⇒ ปุ่ม *กลับไปที่คำเดิม* ขึ้น
+ *   ⇒ วัดตอนเลื่อน (จับทุกกล่องเลื่อนด้วย capture) และตอนจอเปลี่ยนขนาด ⇒ ทีละเฟรม ⛔ วัดทุกเหตุการณ์
+ */
+const คำพ้นจอ = ref(false)
+let รอวัดพ้นจอ = 0
+function วัดคำพ้นจอ() {
+  รอวัดพ้นจอ = 0
+  const ปุ่ม = ปุ่มคำที่กด
+  if (!คำที่เปิด.value || !ปุ่ม?.isConnected) {
+    คำพ้นจอ.value = false
+    return
+  }
+  const ค = ปุ่ม.getBoundingClientRect()
+  const บน = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pk-สูงแถบบน')) || 0
+  const ก = document.querySelector('[data-การ์ดคำ]')?.getBoundingClientRect()
+  const ใต้การ์ด = !!ก && ค.top >= ก.top && ค.bottom <= ก.bottom && ค.left >= ก.left && ค.right <= ก.right
+  คำพ้นจอ.value = ค.bottom <= บน || ค.top >= innerHeight || ค.right <= 0 || ค.left >= innerWidth || ใต้การ์ด
+}
+function สั่งวัดคำพ้นจอ() {
+  if (!รอวัดพ้นจอ) รอวัดพ้นจอ = requestAnimationFrame(วัดคำพ้นจอ)
+}
+watch(
+  () => คำที่เปิด.value,
+  (เปิด, _, onCleanup) => {
+    คำพ้นจอ.value = false
+    if (!เปิด || typeof window === 'undefined') return
+    document.addEventListener('scroll', สั่งวัดคำพ้นจอ, { capture: true, passive: true })
+    window.addEventListener('resize', สั่งวัดคำพ้นจอ, { passive: true })
+    onCleanup(() => {
+      document.removeEventListener('scroll', สั่งวัดคำพ้นจอ, { capture: true })
+      window.removeEventListener('resize', สั่งวัดคำพ้นจอ)
+      if (รอวัดพ้นจอ) cancelAnimationFrame(รอวัดพ้นจอ)
+      รอวัดพ้นจอ = 0
+    })
+  },
+)
+
 function ปิดการ์ด() {
   คำที่เปิด.value = null
   // ⭐ โฟกัสกลับคำเดิม ⇒ คนใช้แป้นพิมพ์อ่านต่อจากที่เดิมได้ทันที (เกณฑ์ข้อ 6.1)
@@ -6840,9 +6933,12 @@ useHead({
       :ที่ในลิงก์="ที่ในลิงก์คำ"
       :แหล่ง="มุม.แหล่งความหมาย"
       :เปิดที่="เปิดที่ป้าย"
+      :คำพ้นจอ="คำพ้นจอ"
       @ปิด="ปิดการ์ด"
       @เปลี่ยนแหล่ง="(x: string[]) => (มุม.แหล่งความหมาย = x)"
       @เปิดข้อ="เปิดข้อจากการ์ด"
+      @ไปที่คำ="ไปที่คำจากการ์ด"
+      @กลับไปที่คำ="กลับไปที่คำจากการ์ด"
       @ชี้คำ="(x: { บท: number; ข้อ: string; ลำดับ: number }[]) => (คำที่ชี้ = new Set(x.map((ค) => `${ค.บท}|${ค.ข้อ}|${ค.ลำดับ}`)))"
       @คำเดียวกัน="(x: { บท: number; ข้อ: string; ลำดับ: number }[]) => (คำเดียวกัน = new Set(x.map((ค) => `${ค.บท}|${ค.ข้อ}|${ค.ลำดับ}`)))"
     />

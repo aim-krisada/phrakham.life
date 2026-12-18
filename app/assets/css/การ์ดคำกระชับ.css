@@ -172,3 +172,37 @@
   gap: 0.25rem 0.75rem;
   margin: 0.5rem 0;
 }
+
+/* ⭐ ไล่ทีละที่ ‹ › ⇒ ปุ่มเป้านิ้ว 44 จุดเท่าปุ่มอื่นในการ์ด ⇒ มีตัวหนังสือบนปุ่ม (N ทัก) */
+.pk-ไล่คำเดียวกัน {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+.pk-การ์ดคำ .pk-ปุ่มไล่คำ {
+  min-width: 44px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.pk-ตัวนับคำเดียวกัน {
+  min-width: 5.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pk-การ์ดคำ .pk-ปุ่มไล่คำ,
+.pk-การ์ดคำ .pk-ปุ่มกลับไปที่คำ {
+  padding-inline: 0.75rem;
+}
+/* ⭐ ปุ่มกลับไปคำที่กด ⇒ แถวของตัวเองในหัวการ์ด ⇒ หัวขึ้นบรรทัดใหม่ให้ ⇒ ⛔ เบียดชื่อคำ */
+.pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวกลับไปที่คำ) {
+  flex-wrap: wrap;
+}
+.pk-แถวกลับไปที่คำ {
+  flex-basis: 100%;
+  margin-bottom: 0.25rem;
+}
+.pk-การ์ดคำ .pk-ปุ่มกลับไปที่คำ {
+  min-height: 44px;
+  white-space: nowrap;
+}
