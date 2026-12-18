@@ -146,7 +146,8 @@
   color: var(--color-pk-accent);
   border-color: var(--color-pk-accent);
 }
-.pk-การ์ดคำ .pk-ปุ่มแหล่ง {
+.pk-การ์ดคำ .pk-ปุ่มแหล่ง,
+.pk-การ์ดคำ .pk-ปุ่มคำเดียวกัน {
   gap: 0.35em;
   min-height: 44px;
   padding: 0 0.85rem;
@@ -161,4 +162,13 @@
 }
 .pk-คำแปลที่ชี้ {
   color: var(--color-pk-ink-soft);
+}
+
+/* ⭐ คำนี้อยู่ตรงไหนบ้างในบทนี้ ⇒ ปุ่มกับผลนับอยู่บรรทัดเดียว ⇒ จอแคบห่อลงได้ */
+.pk-คำเดียวกันในบท {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0;
 }
