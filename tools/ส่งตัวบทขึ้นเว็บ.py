@@ -49,6 +49,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ตัวบทusx import ปลายทาง, ฉบับ, สารบบ, ยังไม่ได้  # noqa: E402
 from สร้างข้อมูลเว็บ import ควรได้  # noqa: E402
+from สร้างเนื้อบท import เนื้อใน  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -163,7 +164,7 @@ def ตรวจ(ของ, ใหม่):
         if เดิม[ชื่อ].startswith(b"version https://git-lfs"):
             ตาย(f"{ปลายทาง / ชื่อ} เป็นตัวชี้ของ Git LFS ⛔ ไม่ใช่ไบต์จริง\n"
                 '   ⇒ สั่ง git lfs pull -I "_data/" ก่อน', 2)
-        if เดิม[ชื่อ] != ใหม่[ชื่อ]:
+        if เนื้อใน(เดิม[ชื่อ]) != เนื้อใน(ใหม่[ชื่อ]):    # ⭐ zlib คนละรุ่นบีบได้ไบต์ต่างกัน ⇒ ดู `เนื้อใน`
             print(f"   ⛔ {ชื่อ} ไบต์ไม่ตรงกับที่ห่อใหม่ ⇒ {len(เดิม[ชื่อ]):,} ⇒ {len(ใหม่[ชื่อ]):,}")
             ผิด += 1
 
