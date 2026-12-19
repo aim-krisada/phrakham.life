@@ -145,7 +145,11 @@ async function เปิด(กว้าง, ยัด, ช) {
 
 async function กดคำ(แท็บ, ช, ข้อ, คำ) {
   // ⭐ หาด้วย NFC ⇒ ⛔ hasText ตรง ๆ ⇒ จุดฮีบรูเรียงคนละลำดับแล้วหาไม่เจอ
-  const ที่ = await แท็บ.$$eval(`[data-ข้อเดิม="${ช.บท}:${ข้อ}"] > .pk-คำ`, (es, k) => es.findIndex((e) => (e.querySelector('.pk-ตัวเดิม')?.textContent ?? '').trim().normalize('NFC') === k), N(คำ))
+  // ⭐ รอให้คำขึ้นก่อน ⇒ บนเว็บจริงชั้นคำโหลดทีหลังตัวบท ⇒ ตรวจครั้งแรก 19 ธ.ค. 2569 หาไม่เจอเพราะยังไม่ขึ้น
+  const หา = (k) => [...document.querySelectorAll(`[data-ข้อเดิม="${k.ข}"] > .pk-คำ`)].findIndex((e) => (e.querySelector('.pk-ตัวเดิม')?.textContent ?? '').trim().normalize('NFC') === k.คำ)
+  const ค้น = { ข: `${ช.บท}:${ข้อ}`, คำ: N(คำ) }
+  await แท็บ.waitForFunction(`(${หา})(${JSON.stringify(ค้น)}) >= 0`, null, { timeout: 30000 }).catch(() => {})
+  const ที่ = await แท็บ.evaluate(`(${หา})(${JSON.stringify(ค้น)})`)
   if (ที่ < 0) throw new Error(`หา ${คำ} ในข้อ ${ช.บท}:${ข้อ} ไม่เจอ`)
   const ปุ่ม = แท็บ.locator(`[data-ข้อเดิม="${ช.บท}:${ข้อ}"] > .pk-คำ`).nth(ที่)
   await ปุ่ม.scrollIntoViewIfNeeded()
