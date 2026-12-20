@@ -368,11 +368,16 @@ def อ่าน_usx(โฟลเดอร์, ชื่อฉบับ, เอ�
             ใส่(el.tail)
 
         เดิน(ราก)
+        # para style="h" คือชื่อเล่มที่เจ้าของตัวบทเขียนเอง ⇒ เอามาใช้ ⛔ ไม่พิมพ์เอง
+        # ⭐ แต่ h ของ TCV บางเล่มเป็นชื่อย่อ (2JN เขียน "2 ยน." ทั้งที่ toc1 toc2 mt1 เขียน "2 ยอห์น")
+        #   ⇒ h ลงท้ายด้วยจุด = ชื่อย่อ ⇒ ใช้ toc2 (ชื่อสั้นเต็มคำของเจ้าของ) แทน
+        #   ⇒ พี่เอมเห็นปุ่ม "2 ยน." ในรายชื่อเล่ม 20 ธ.ค. 2569
+        หัว = {}
         for el in ราก:
-            # para style="h" คือชื่อเล่มที่เจ้าของตัวบทเขียนเอง ⇒ เอามาใช้ ⛔ ไม่พิมพ์เอง
-            if ชื่อสั้น(el.tag) == "para" and el.get("style") == "h" and (el.text or "").strip():
-                ชื่อเล่ม[รหัส] = el.text.strip()
-                break
+            if ชื่อสั้น(el.tag) == "para" and el.get("style") in ("h", "toc2") and (el.text or "").strip():
+                หัว.setdefault(el.get("style"), el.text.strip())
+        if หัว.get("h"):
+            ชื่อเล่ม[รหัส] = หัว["toc2"] if หัว["h"].endswith(".") and หัว.get("toc2") else หัว["h"]
         for sid, ส่วน in ชิ้น.items():
             _, บทข้อ = sid.split(" ")
             บท, ข = บทข้อ.split(":")
