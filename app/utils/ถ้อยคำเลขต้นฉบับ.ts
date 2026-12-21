@@ -14,12 +14,32 @@
 //
 // ⭐ **ป้ายขึ้นเมื่อไร** ⇒ เจ้าของกติกาคือ `app/utils/เลขต้นฉบับต่างบท.ts` ⛔ ไม่จดซ้ำที่นี่
 
+// ⭐⭐ **คำกางเหตุผล 3 แบบ กับป้ายเฉพาะเนหะมีย์ 7 ⇒ @krisada อนุมัติแล้ว 21 ธ.ค. 2569**
+//   ⇒ G ร่าง ⇒ N ตรวจ ⇒ Claude ตรวจไฟล์จริงเจอที่ผิด 2 จุด ⇒ O ⇒ G N เห็นด้วยกับ O ทั้ง 4 ข้อ
+//   ⇒ บันทึก `docs/ผลปรึกษา/ถ้อยคำ-เหตุเลขต้นฉบับ-2569-12-20.md` ⇒ ⛔ แก้คำที่นี่ต้องผ่านขั้นเดิมก่อน
+//   ⇒ เลขในประโยค โปรแกรมเติมเองตามบท ⇒ กติกาอยู่ `app/utils/เลขต้นฉบับต่างบท.ts` (`เหตุของบท`)
+//   ⇒ ⭐ อังกฤษใช้ *Hebrew* ⛔ *original* ⇒ O แนะนำ ⇒ บอกชัดว่าพูดถึงตัวบทฮีบรูที่เว็บแสดง
 export const ถ้อยคำเลขต้นฉบับ = {
   ไทย: {
     /** ป้ายใต้แถวปุ่มของหัวคอลัมน์ภาษาเดิม */
     ป้าย: 'ต้นฉบับนับข้อต่างจากฉบับแปล แต่เนื้อหาตรงกัน',
+    /** ⭐ เนหะมีย์ 7 ⇒ ⛔ ใช้ *เนื้อหาตรงกัน* ⇒ ฉบับแปลมีข้อ 68 ที่ต้นฉบับบทนี้ไม่มี */
+    ป้ายมีข้อเกิน: 'ฉบับแปลมีข้อความบางส่วนที่ต้นฉบับบทนี้ไม่มี',
+    ก: (นำ: string, แปล: string, เดิม: string) =>
+      `ต้นฉบับนับข้อความนำของบทสดุดีเป็นข้อ ${นำ} เลขข้อจึงต่างกัน เช่น ฉบับแปลข้อ ${แปล} ตรงกับต้นฉบับข้อ ${เดิม}`,
+    ข: (แปล: string, เดิม: string) =>
+      `ต้นฉบับขึ้นบทใหม่ไม่ตรงกับฉบับแปล เลขบทหรือเลขข้อจึงต่างกัน เช่น ฉบับแปล ${แปล} ตรงกับต้นฉบับ ${เดิม}`,
+    ค: (แปล: string, เดิม: string) =>
+      `ฉบับแปลข้อ 68 พูดถึงม้าและล่อ (ตรงกับเอสรา 2:66) แต่ต้นฉบับบทนี้ไม่มีข้อความนี้ เลขข้อหลังจากนั้นจึงต่างกัน เช่น ฉบับแปลข้อ ${แปล} ตรงกับต้นฉบับข้อ ${เดิม}`,
   },
   อังกฤษ: {
     ป้าย: 'Same text, original verse numbering',
+    ป้ายมีข้อเกิน: 'This translation includes text not found in this Hebrew chapter',
+    ก: (นำ: string, แปล: string, เดิม: string) =>
+      `The Hebrew text counts the introduction to this psalm as verse ${นำ}, so the verse numbers differ — for example, translation verse ${แปล} = Hebrew verse ${เดิม}.`,
+    ข: (แปล: string, เดิม: string) =>
+      `The Hebrew text starts a new chapter at a different point, so chapter or verse numbers differ — for example, translation ${แปล} = Hebrew ${เดิม}.`,
+    ค: (แปล: string, เดิม: string) =>
+      `Verse 68 in this translation mentions horses and mules (also found in Ezra 2:66), but the Hebrew chapter does not have it, so later verse numbers differ — for example, translation verse ${แปล} = Hebrew verse ${เดิม}.`,
   },
 } as const
