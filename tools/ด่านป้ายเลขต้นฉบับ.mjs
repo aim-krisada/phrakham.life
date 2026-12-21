@@ -100,7 +100,7 @@ const ของพัง = {
       p.textContent = '${คำที่อนุมัติ}'; h.append(p)
     }))`,
   },
-  จุดไข่ปลา: { css: `${ป้าย} { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }` },
+  จุดไข่ปลา: { css: `${ป้าย}, ${ป้าย} button { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }` },
   ตัวโต: { css: `${ป้าย} { font-size: 2.2em !important; }` },
   บรรทัดใหม่: {
     css: `.pk-ปุ่มคำเดิมบนหัว:has(> ${ป้าย}) { flex-wrap: wrap !important; } ${ป้าย} { flex: 1 1 100% !important; contain: none !important; }`,
@@ -184,7 +184,8 @@ async function ตรวจ(ส, พัง = null) {
           ซ้าย: r.left,
           ขวา: r.right,
           จอ: innerWidth,
-          ถูกตัด: p.scrollWidth - p.clientWidth,
+          // ⭐ 21 ธ.ค. 2569 ⇒ ป้ายกดได้มีปุ่มข้างใน ⇒ ตัวหนังสือถูกตัดได้ที่ปุ่ม ⇒ วัดทั้งสองชั้น
+          ถูกตัด: Math.max(...[p, ...p.querySelectorAll('button')].map((e) => e.scrollWidth - e.clientWidth)),
           บรรทัด: r.height / สูงบรรทัด,
           สูงขึ้น: Math.max(มี[0] - ไม่มี[0], มี[1] - ไม่มี[1]),
           ทับ: ซ้อน.length,
