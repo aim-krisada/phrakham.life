@@ -6016,17 +6016,23 @@ body:has(.pk-แผ่นเนื้อความ) {
    ⭐ หน้าตาเหมือนตัวหนังสือของป้ายเดิม ⇒ ⛔ กรอบปุ่ม ⇒ หัวที่หนึบห้ามสูงขึ้น
    ⭐ เส้นจุดใต้คำ ⇒ บอกตาว่ากดได้ ⇒ ท่าเดียวกับคำที่มีคำอธิบายในตัวบท
    ⭐ เป้ากด ⇒ ตัวป้ายทั้งก้อน (สูงตามบรรทัด) ⇒ SC 2.5.8 ⇒ ห่างปุ่มอื่นเกิน 24 จุดอยู่แล้วเพราะอยู่ในที่ว่างหน้าเฟือง */
-.pk-ปุ่มป้ายเลขต้นฉบับ {
-  all: unset;
-  cursor: pointer;
+/* ⭐ ปุ่มกลางชนิด `ลิงก์` (ด่านปุ่มชุดเดียว ข้อ ⓪) ⇒ ⛔ กรอบ ⛔ เงา ⇒ ตัวหนังสือขนาดและสีเท่าป้ายเดิม
+     ⇒ เป้ากดสูงอย่างน้อย 44 จุด (ข้อ ④) ⇒ แถวหัวมีปุ่มเฟือง 44 จุดอยู่แล้ว ⇒ ⛔ ดันหัวสูงขึ้น */
+.pk-ปุ่มชุด.pk-ปุ่มป้ายเลขต้นฉบับ {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: normal;
   text-decoration: underline dotted;
   text-underline-offset: 0.2em;
   overflow-wrap: anywhere;
-}
-.pk-ปุ่มป้ายเลขต้นฉบับ:focus-visible {
-  outline: 2px solid var(--color-pk-accent, currentColor);
-  outline-offset: 2px;
-  border-radius: 2px;
+  cursor: pointer;
 }
 .pk-กล่องเหตุเลขต้นฉบับ:not(:popover-open) {
   display: none;

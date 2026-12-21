@@ -8,12 +8,15 @@
 // ⭐ **กล่องเหตุผลอยู่นอก `<p>` ของป้าย** ⇒ ข้อความของป้ายยังเป็นคำที่อนุมัติล้วน ⇒ ด่านอ่าน `textContent` ของป้ายได้ตรง
 // ⭐ **ปุ่มบอกแค่คำบนป้าย** ⇒ ⛔ เติม *กดเพื่ออ่านเหตุผล* ⇒ หูได้ยิน *ยุบอยู่/ขยายแล้ว* จาก `aria-expanded` เอง
 //   ⇒ กติกา *ปุ่มพับไม่ต้องบอกว่าข้างในมีอะไร* (พี่เอมสั่ง 18 ธ.ค. 2569)
+import { Button } from '~/components/ui/button'
+
 const props = defineProps<{ ป้าย: string; กาง?: string; ไอดี: string }>()
 const เปิด = ref(false)
-const ปุ่ม = ref<HTMLElement | null>(null)
+const ปุ่ม = ref<{ $el?: HTMLElement } | HTMLElement | null>(null)
 const กล่อง = ref<HTMLElement | null>(null)
 function วาง() {
-  const b = ปุ่ม.value
+  const x = ปุ่ม.value
+  const b = x instanceof HTMLElement ? x : (x?.$el ?? null)
   const k = กล่อง.value
   if (!b || !k) return
   const r = b.getBoundingClientRect()
@@ -50,15 +53,17 @@ watch(
 
 <template>
   <p class="pk-ป้ายเลขต้นฉบับ" data-ป้ายเลขต้นฉบับ>
-    <button
+    <Button
       v-if="กาง"
       ref="ปุ่ม"
       type="button"
+      variant="ลิงก์"
       class="pk-ปุ่มป้ายเลขต้นฉบับ"
-      :aria-expanded="เปิด"
+      :aria-expanded="เปิด ? 'true' : 'false'"
       :aria-controls="ไอดี"
       @click="กด"
-    >{{ ป้าย }}</button>
+      >{{ ป้าย }}</Button
+    >
     <template v-else>{{ ป้าย }}</template>
   </p>
   <span
