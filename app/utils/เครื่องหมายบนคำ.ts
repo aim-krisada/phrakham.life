@@ -82,6 +82,7 @@ export const แบบของรหัส: Record<string, readonly [ตระ�
 export const แบบฮีบรู: Record<string, readonly ['ฮีบรู', แบบบนจอ, string, string]> = {
   ส: ['ฮีบรู', 'hb', '', ''],
   ซ: ['ฮีบรู', 'hb', '', ''],
+  ว: ['ฮีบรู', 'hb', '', ''],
 }
 export const ตระกูลฮีบรู: readonly string[] = ['ฮีบรู']
 
