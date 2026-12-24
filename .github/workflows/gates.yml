@@ -1,6 +1,6 @@
 # ⛔⛔ ไฟล์นี้สร้างด้วยเครื่อง ⇒ ห้ามแก้ด้วยมือ
 #   ⇒ แก้ที่ .gitlab-ci.yml แล้วรัน `python tools/สร้างท่อGitHub.py` ⇒ เหตุผลอยู่หัวไฟล์นั้น
-#   ⇒ ด่าน 284 งาน จาก .gitlab-ci.yml ⇒ งานเดี่ยว 10 · งานชุด 41
+#   ⇒ ด่าน 285 งาน จาก .gitlab-ci.yml ⇒ งานเดี่ยว 11 · งานชุด 41
 name: ตรวจ
 'on':
   pull_request:
@@ -57,6 +57,7 @@ jobs:
     - j02b428e908
     - j846a7c4138
     - j7d185e7f96
+    - j65ec1cc58e
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -125,6 +126,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j7d185e7f96
     - name: แกะชิ้นงานของ พ่นฉบับเพิ่ม ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นบอกเวลาก่อน
+      uses: actions/download-artifact@v4
+      with:
+        name: a-j65ec1cc58e
+        path: /tmp/ชิ้นงาน/j65ec1cc58e
+    - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
     - name: สร้างเว็บ
       env:
         JOB_SCRIPT: |
@@ -474,6 +482,47 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: a-j7d185e7f96
+        path: ${{ runner.temp }}/ชิ้นงาน/ชิ้นงาน.tar
+        retention-days: 1
+  j65ec1cc58e:
+    name: พ่นบอกเวลาก่อน
+    needs:
+    - lfs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        lfs: false
+        fetch-depth: 1
+      env:
+        GIT_LFS_SKIP_SMUDGE: '1'
+    - name: เตรียมงาน
+      uses: ./.github/actions/prep
+      with:
+        lfs-key: ${{ needs.lfs.outputs.key }}
+        data: '1'
+    - name: พ่นบอกเวลาก่อน
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          apk add --no-cache git git-lfs
+          git -c lfs.fetchexclude= lfs pull -I "source/macula-hebrew-main.zip"
+          python3 tools/สร้างบอกเวลาก่อน.py
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '0'
+      run: bash .github/run-job.sh python:3.13-alpine
+    - name: อัดชิ้นงาน
+      if: success()
+      run: |
+        mkdir -p "$RUNNER_TEMP/ชิ้นงาน"
+        sudo tar -cf "$RUNNER_TEMP/ชิ้นงาน/ชิ้นงาน.tar" --ignore-failed-read '_พ่น/บอกเวลาก่อน.json.gz' 2>/dev/null || sudo tar -cf "$RUNNER_TEMP/ชิ้นงาน/ชิ้นงาน.tar" -T /dev/null
+    - name: ส่งชิ้นงาน
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: a-j65ec1cc58e
         path: ${{ runner.temp }}/ชิ้นงาน/ชิ้นงาน.tar
         retention-days: 1
   j21548fd970:
@@ -1211,7 +1260,7 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 && bash .github/run-job.sh node:24-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
-  s112fa100:
+  sc68d5400:
     name: ชุด ด่านแผนภาพตรงรายชื่อ +1
     needs:
     - lfs
@@ -1221,6 +1270,7 @@ jobs:
     - j02b428e908
     - j846a7c4138
     - j7d185e7f96
+    - j65ec1cc58e
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -1277,6 +1327,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j7d185e7f96
     - name: แกะชิ้นงานของ พ่นฉบับเพิ่ม ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นบอกเวลาก่อน
+      uses: actions/download-artifact@v4
+      with:
+        name: a-j65ec1cc58e
+        path: /tmp/ชิ้นงาน/j65ec1cc58e
+    - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
     - name: ด่านแผนภาพตรงรายชื่อ
       env:
         JOB_SCRIPT: |
@@ -1285,7 +1342,7 @@ jobs:
           python3 tools/ด่านแผนภาพตรงรายชื่อ.py
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '0'
-      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
     - name: ด่านแผนภาพตรงรายชื่อยังจับได้
@@ -1296,7 +1353,7 @@ jobs:
           python3 tools/ด่านแผนภาพตรงรายชื่อ.py --ทดสอบตัวเอง
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '0'
-      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
   sb7caf600:
@@ -5297,7 +5354,7 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh node:24-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
-  scdf4f900:
+  se5319700:
     name: ชุด ซ้อมปล่อยเว็บ
     needs:
     - lfs
@@ -5308,6 +5365,7 @@ jobs:
     - j02b428e908
     - j846a7c4138
     - j7d185e7f96
+    - j65ec1cc58e
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -5376,6 +5434,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j7d185e7f96
     - name: แกะชิ้นงานของ พ่นฉบับเพิ่ม ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นบอกเวลาก่อน
+      uses: actions/download-artifact@v4
+      with:
+        name: a-j65ec1cc58e
+        path: /tmp/ชิ้นงาน/j65ec1cc58e
+    - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
     - name: ซ้อมปล่อยเว็บ
       env:
         JOB_SCRIPT: |
@@ -5410,7 +5475,7 @@ jobs:
           echo "⇒ ซ้อมเท่านั้น ⛔ ยังไม่ส่งขึ้นจริง · ของจริงกดที่ job ปล่อยเว็บ บน main"
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '0'
-      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/jb6ea1e5900/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" && bash .github/run-job.sh node:24-alpine
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/jb6ea1e5900/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" && bash .github/run-job.sh node:24-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
   s65274c00:
@@ -5569,6 +5634,7 @@ jobs:
     - j02b428e908
     - j846a7c4138
     - j7d185e7f96
+    - j65ec1cc58e
     - j21548fd970
     - jdeb07d3774
     - s6f1cd300
@@ -5576,7 +5642,7 @@ jobs:
     - sf4a2fe00
     - s18488600
     - s953c8800
-    - s112fa100
+    - sc68d5400
     - sb7caf600
     - s5e30ac00
     - s4689d400
@@ -5608,7 +5674,7 @@ jobs:
     - s6a315300
     - s82447c00
     - sf1451700
-    - scdf4f900
+    - se5319700
     - s65274c00
     - scffb4300
     - sbc2fe200
@@ -5680,6 +5746,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j7d185e7f96
     - name: แกะชิ้นงานของ พ่นฉบับเพิ่ม ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นบอกเวลาก่อน
+      uses: actions/download-artifact@v4
+      with:
+        name: a-j65ec1cc58e
+        path: /tmp/ชิ้นงาน/j65ec1cc58e
+    - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
     - name: ปล่อยเว็บ
       env:
         JOB_SCRIPT: |
