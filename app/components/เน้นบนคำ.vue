@@ -13,6 +13,7 @@
 // ⭐ ชื่อที่ได้ยินยังขึ้นต้นด้วยคำที่ตาเห็น ⇒ ชิ้นนี้อยู่ท้ายปุ่ม ⇒ WCAG 2.2 SC 2.5.3 Label in Name (ระดับ A)
 import { computed } from 'vue'
 import { อ่านรหัส, คำว่าจบ } from '~/utils/คำเน้น'
+import { อ่านป้ายฮีบรู } from '~/utils/ป้ายฮีบรู'
 import '~/assets/css/คำเน้น.css'
 
 const props = defineProps<{
@@ -25,7 +26,8 @@ const ข้อความ = computed(() =>
     .split(' ')
     .filter(Boolean)
     .map((ท) => {
-      const ช = อ่านรหัส(ท[0]!)
+      // ⭐ ป้ายบนคำฮีบรูที่ระบบติดเอง (24 ธ.ค. 2569) ⇒ ชื่อมาจาก `app/utils/ป้ายฮีบรู.ts`
+      const ช = อ่านรหัส(ท[0]!) ?? อ่านป้ายฮีบรู(ท[0]!)
       if (!ช) return ''
       const ต้น = ท.includes('<')
       return ต้น ? ช.ชื่อ : `${คำว่าจบ}${ช.ชื่อ}`

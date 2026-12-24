@@ -57,6 +57,13 @@
   text-decoration: underline dashed 1.5px;
   text-underline-offset: 0.18em;
 }
+/* ⭐ ป้ายบนคำฮีบรูที่ระบบติดเอง (24 ธ.ค. 2569) ⇒ เส้นใต้จุดสีทอง ⇒ คนละสีกับเครื่องหมายกรีกของ Levinsohn ทุกชนิด
+   ⇒ สีทองเข้มเดียวกับกรอบปุ่ม (`--color-pk-edge` #9c7425) ⇒ บนพื้นครีมเกิน 3:1 ⇒ ผ่าน WCAG 2.2 SC 1.4.11
+   ⇒ เส้นหนา 2px ⇒ จุดเล็กเกินจะมองไม่เห็นบนจอมือถือ */
+.pk-คำ[data-ลค~='hb'] > :is(.pk-ตัวเดิม, :where(.pk-ซ่อนตัวเดิม) .pk-คำแปลคำ) {
+  text-decoration: underline dotted 2px var(--color-pk-edge);
+  text-underline-offset: 0.22em;
+}
 /* U,B ของ Top+ ⇒ เส้นใต้ + ขีดตั้งที่ต้นช่วง ⇒ ถอดรหัสเอง หัวไฟล์ไม่ได้อธิบาย (ร่างรอบ 2 ข้อ 5) */
 .pk-คำ[data-ลค~='ub<'] > :is(.pk-ตัวเดิม, :where(.pk-ซ่อนตัวเดิม) .pk-คำแปลคำ) {
   box-shadow: inset 1.5px 0 0 currentColor;
