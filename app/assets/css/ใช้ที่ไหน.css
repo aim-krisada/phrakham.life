@@ -73,3 +73,16 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* ⭐ แยก 3 แบบ (27 ธ.ค. 2569) ⇒ แถวปุ่มสองสถานะ ⇒ ห่อลงบรรทัดได้บนจอแคบ ⇒ ปุ่มสูงตามกฎ `.pk-ปุ่มขนาด` (44 จุด) */
+.pk-แบบใช้ที่ไหน {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.25rem;
+}
+.pk-อธิบายแบบใช้ที่ไหน {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-pk-ink-soft);
+  font-size: 0.95em;
+}

@@ -114,6 +114,16 @@ async function ตรวจดัชนี(ยัด) {
 }
 
 // ---------------------------------------------------------------- ②–⑥ บนหน้าเว็บ
+/** ⭐ ตั้งแต่ 27 ธ.ค. 2569 รายการเปิดที่ *ความหมายเดียวกัน* ⇒ ด่านนี้ตรวจรายการ *ทุกความหมาย* ⇒ กดปุ่มนั้นก่อน
+ *  ⇒ แบบอื่นตรวจที่ `tools/ด่านใช้ที่ไหน3แบบ.mjs` */
+async function ไปทุกความหมาย(แท็บ) {
+  await แท็บ.waitForSelector('[data-แบบใช้ที่ไหน="ทุก"]', { timeout: 15000 })
+  const ทุก = แท็บ.locator('[data-แบบใช้ที่ไหน="ทุก"]')
+  if ((await ทุก.getAttribute('aria-pressed')) !== 'true') await ทุก.click()
+  await แท็บ.waitForFunction(() => document.querySelector('[data-แบบใช้ที่ไหน="ทุก"]')?.getAttribute('aria-pressed') === 'true')
+  await แท็บ.waitForSelector('[data-สรุปใช้ที่ไหน]', { timeout: 15000 })
+  await แท็บ.waitForTimeout(300)
+}
 async function เปิด(ห, กว้าง, ยัด) {
   const ctx = await เบราว์เซอร์.newContext({ viewport: { width: กว้าง, height: 900 }, serviceWorkers: 'block' })
   if (ยัด?.เส้นทาง) await ctx.route(ยัด.เส้นทาง.ที่, ยัด.เส้นทาง.ทำ)
@@ -161,7 +171,7 @@ async function ตรวจกรีก(ยัด) {
     if (await แท็บ.locator('[data-รายการใช้ที่ไหน]').count()) ตก.push('② ยังไม่กดปุ่มแต่รายการขึ้นแล้ว')
     ขั้น = 'กดปุ่มใช้ที่ไหน'
     await ปุ่ม.click()
-    await แท็บ.waitForSelector('[data-สรุปใช้ที่ไหน]', { timeout: 15000 })
+    await ไปทุกความหมาย(แท็บ)
     const สรุป = (await แท็บ.locator('[data-สรุปใช้ที่ไหน]').innerText()).trim()
     if (สรุป !== ถ้อยคำ.พบ(ดัชนี.ครั้ง, ดัชนี.ข้อ)) ตก.push(`② สรุปว่า «${สรุป}» ⇒ ควรเป็น «${ถ้อยคำ.พบ(ดัชนี.ครั้ง, ดัชนี.ข้อ)}»`)
     const ลิงก์ = await แท็บ.$$eval('[data-ข้อใช้ที่ไหน]', (es) => es.map((e) => new URL(e.href).pathname.split('/').pop() + ' ' + new URL(e.href).searchParams.get('c') + ':' + new URL(e.href).searchParams.get('v')))
@@ -214,7 +224,7 @@ async function ตรวจฮีบรู(ยัด) {
       ตก.push(`② ฮีบรู ⇒ ปุ่มขึ้นว่า «${(await ปุ่ม.innerText()).trim()}» ⇒ ควรเป็น «${ถ้อยคำ.ปุ่ม.hbo}»`)
     ขั้น = 'กดปุ่มใช้ที่ไหน'
     await ปุ่ม.click()
-    await แท็บ.waitForSelector('[data-สรุปใช้ที่ไหน]', { timeout: 15000 })
+    await ไปทุกความหมาย(แท็บ)
     // ④
     const หมายเหตุ = แท็บ.locator('[data-ใช้บ่อยมาก]')
     if (!(await หมายเหตุ.count()) || !(await หมายเหตุ.isVisible())) ตก.push('④ คำที่ใช้บ่อยมาก ⇒ ไม่เห็นหมายเหตุว่าทำไมไม่มีลิงก์ข้อ')
