@@ -1,0 +1,75 @@
+/* ⭐ คำนี้ใช้ที่ไหนบ้าง (แผนการ์ดคำ รอบหลังข้อ 2) ⇒ ทรงเดียวกับปุ่มรายละเอียด ⇒ ปุ่มเต็มบรรทัด เป้านิ้ว 44 จุด */
+.pk-ใช้ที่ไหน {
+  margin: 0.25rem 0;
+}
+.pk-ปุ่มใช้ที่ไหน,
+.pk-ปุ่มเล่มใช้ที่ไหน {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4em;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font: inherit;
+  text-align: start;
+  /* หน้าตาลิงก์ ⇒ ต้องขีดเส้นใต้ ⇒ ตาถึงรู้ว่ากดได้ (tools/ด่านปุ่มชุดเดียว.mjs ②) */
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+/* ⭐ ปุ่มเล่ม ⇒ กว้างเท่าตัวหนังสือ ⇒ ข้อที่ใช้ต่อท้ายบรรทัดเดียวกันได้ ⇒ คำที่ใช้ไม่กี่ที่ไม่กินที่การ์ด */
+.pk-ปุ่มเล่มใช้ที่ไหน {
+  width: auto;
+}
+.pk-ปุ่มใช้ที่ไหน {
+  font-weight: 600;
+  color: var(--color-pk-accent);
+}
+.pk-รายการใช้ที่ไหน {
+  padding-inline-start: 1.1em;
+}
+.pk-รายการใช้ที่ไหน > p {
+  margin: 0.25rem 0;
+}
+.pk-หมายเหตุใช้ที่ไหน {
+  color: var(--color-pk-ink-soft);
+}
+.pk-เล่มใช้ที่ไหน {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pk-เล่มใช้ที่ไหน > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5em;
+}
+/* ⭐ เล่มที่บอกแค่จำนวน ⇒ ไม่ใช่ปุ่ม ⇒ แถวสูงพอให้อ่านเรียงกันสบายตา */
+.pk-เล่มใช้ที่ไหน > li > .pk-ชื่อเล่มใช้ที่ไหน {
+  min-height: 2rem;
+  line-height: 2rem;
+}
+.pk-จำนวนใช้ที่ไหน {
+  color: var(--color-pk-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+/* ⭐ ข้อที่ใช้ ⇒ ลิงก์เรียงต่อกัน ห่อบรรทัดได้ ⇒ แต่ละลิงก์สูง 44 จุด กดด้วยนิ้วไม่พลาด */
+.pk-ข้อใช้ที่ไหน {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+}
+.pk-ข้อใช้ที่ไหน > a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.35rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
