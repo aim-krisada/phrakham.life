@@ -12,7 +12,7 @@
 // ## ตรวจ 6 ข้อ ⇒ วัดของจริงบนหน้าเว็บ
 //   ① 🔴 **ตัวเลขตรงกับที่ด่านนับเอง** ⇒ ด่านอ่าน `/api/card/` ทุกบทของพันธสัญญาใหม่ ⇒ นับ πνεῦμา ในมาระโก 1:10
 //      ⇒ ความหมาย 4054001001 · ทุกความหมาย · รูป N-ASN ⇒ เทียบกับบรรทัดสรุปที่หน้าเว็บขึ้นทั้ง 3 แบบ
-//   ② 🔴 **แถวปุ่ม** ⇒ ชื่อกลุ่ม · ชื่อปุ่ม 3 ปุ่มตามลำดับ · ตั้งต้นกด *ความหมายเดียวกัน* ปุ่มเดียว
+//   ② 🔴 **แถวปุ่ม** ⇒ ชื่อกลุ่ม · ตั้งต้นเห็น 2 ปุ่ม + ปุ่มเล็ก *ดูเพิ่ม* · กดแล้วปุ่มที่ 3 โผล่และได้โฟกัส · ตั้งต้นกด *ความหมายเดียวกัน* ปุ่มเดียว
 //      ⇒ บรรทัดอธิบายขึ้นเฉพาะ *รูปผันเดียวกัน* ด้วยถ้อยคำที่อนุมัติ
 //   ③ 🔴 **คำที่ไม่มีความหมาย UBS** ⇒ ปฐก. 1:1 בְּ ⇒ เปิดที่ *ทุกความหมาย* ⇒ กด *ความหมายเดียวกัน* ⇒ ขึ้นข้อความแจ้งตามถ้อยคำ
 //   ④ 🔴 **แตะคำใหม่ ⇒ กลับไปความหมายเดียวกัน** ⇒ ⛔ ค้างแบบที่เลือกไว้กับคำก่อน
@@ -35,8 +35,9 @@ const ทดสอบตัวเอง = process.argv.includes('--ทดสอ�
 
 const คำ = {
   กลุ่ม: 'เลือกว่าจะดูข้อไหนบ้าง',
-  ปุ่ม: ['ความหมายเดียวกัน', 'ทุกความหมาย', 'รูปผันเดียวกัน'],
-  อธิบายรูปผัน: 'คำนี้ผันเหมือนในข้อที่อ่านอยู่ แต่อาจสะกดต่างกัน',
+  ปุ่ม: ['ความหมายเดียวกัน', 'ทุกความหมาย', 'เปลี่ยนรูปเหมือนกัน'],
+  ดูเพิ่ม: 'ดูเพิ่ม',
+  อธิบายรูปผัน: 'เช่น ถ้าคำนี้เปลี่ยนรูปเพื่อบอกว่ามีหลายอย่าง จะไม่รวมแบบที่มีอย่างเดียว คำอาจเขียนต่างกันเล็กน้อย',
   ไม่มีความหมาย: 'ยังไม่มีข้อมูลความหมายของคำนี้ในข้อที่อ่านอยู่ กด “ทุกความหมาย” เพื่อดูทุกข้อที่มีคำนี้',
   พบ: (ครั้ง, ข้อ) => `พบคำนี้ ${ครั้ง.toLocaleString('th-TH')} ครั้ง ใน ${ข้อ.toLocaleString('th-TH')} ข้อ`,
 }
@@ -111,8 +112,21 @@ async function ตรวจ(ยัด = {}) {
     } else {
       const กลุ่ม = await แถว.getAttribute('aria-label')
       if (กลุ่ม !== คำ.กลุ่ม) ตก.push(`② ชื่อกลุ่ม "${กลุ่ม}" ⛔ ต้องเป็น "${คำ.กลุ่ม}"`)
+      const ชื่อแรก = (await แถว.locator('[data-แบบใช้ที่ไหน]').allInnerTexts()).map((s) => s.trim())
+      if (ชื่อแรก.join('|') !== คำ.ปุ่ม.slice(0, 2).join('|')) ตก.push(`② ตั้งต้นเห็นปุ่ม [${ชื่อแรก.join(' · ')}] ⛔ ต้องเห็นแค่ [${คำ.ปุ่ม.slice(0, 2).join(' · ')}] ปุ่มที่ 3 ซ่อนไว้`)
+      const เพิ่ม = แถว.locator('[data-ปุ่มแบบเพิ่ม]')
+      if (!(await เพิ่ม.count())) ตก.push('② ไม่มีปุ่มดูเพิ่ม')
+      else {
+        if ((await เพิ่ม.innerText()).trim() !== คำ.ดูเพิ่ม) ตก.push(`② ปุ่มเล็กขึ้นว่า "${(await เพิ่ม.innerText()).trim()}" ⛔ ต้องเป็น "${คำ.ดูเพิ่ม}"`)
+        const hเพิ่ม = (await เพิ่ม.boundingBox())?.height ?? 0
+        if (hเพิ่ม < 44) ตก.push(`⑥ ปุ่มดูเพิ่มสูง ${Math.round(hเพิ่ม)} จุด ⛔ ต้องอย่างน้อย 44`)
+        await เพิ่ม.click({ timeout: 5000 }).catch(() => ตก.push('② กดปุ่มดูเพิ่มไม่ได้'))
+        await แท็บ.waitForTimeout(300)
+        const โฟกัส = await แท็บ.evaluate(() => document.activeElement?.dataset?.แบบใช้ที่ไหน ?? '')
+        if (โฟกัส !== 'form') ตก.push(`② กดดูเพิ่มแล้วโฟกัสไปอยู่ «${โฟกัส || 'ที่อื่น'}» ⛔ ต้องอยู่ที่ปุ่มที่โผล่ขึ้นมา`)
+      }
       const ชื่อ = (await แถว.locator('[data-แบบใช้ที่ไหน]').allInnerTexts()).map((s) => s.trim())
-      if (ชื่อ.join('|') !== คำ.ปุ่ม.join('|')) ตก.push(`② ปุ่ม [${ชื่อ.join(' · ')}] ⛔ ต้องเป็น [${คำ.ปุ่ม.join(' · ')}]`)
+      if (ชื่อ.join('|') !== คำ.ปุ่ม.join('|')) ตก.push(`② กดดูเพิ่มแล้วเห็นปุ่ม [${ชื่อ.join(' · ')}] ⛔ ต้องเป็น [${คำ.ปุ่ม.join(' · ')}]`)
       const กด = await กดอยู่(แท็บ)
       if (กด.join() !== 'sense') ตก.push(`② ตั้งต้นกดอยู่ [${กด}] ⛔ ต้องเป็นความหมายเดียวกันปุ่มเดียว`)
       if (await แท็บ.locator('[data-อธิบายแบบใช้ที่ไหน]').count()) ตก.push('② แบบความหมายเดียวกัน ⇒ มีบรรทัดอธิบาย ⛔ ต้องขึ้นเฉพาะรูปผันเดียวกัน')
@@ -150,6 +164,7 @@ async function ตรวจ(ยัด = {}) {
     await แท็บ.waitForTimeout(800)
     const กดใหม่ = await กดอยู่(แท็บ)
     if (กดใหม่.join() !== 'sense') ตก.push(`④ แตะคำใหม่ ⇒ กดอยู่ [${กดใหม่}] ⛔ ต้องกลับไปความหมายเดียวกัน`)
+    if (await แท็บ.locator('[data-แบบใช้ที่ไหน="form"]').count()) ตก.push('④ แตะคำใหม่ ⇒ ปุ่มที่ 3 ยังโผล่ค้าง ⛔ ต้องซ่อนกลับ')
 
     // ③ คำที่ไม่มีความหมาย UBS ⇒ ปฐก. 1:1 בְּ
     await แท็บ.goto(`${ฐาน}/read/GEN?c=1&v=1&t=TCV,WLC`)
@@ -191,14 +206,20 @@ const ของพัง = {
     สคริปต์: `new MutationObserver(() => { const b = document.querySelector('[data-แบบใช้ที่ไหน="ทุก"]'); if (b && !window.__กดแล้ว) { window.__กดแล้ว = 1; b.click() } }).observe(document, { subtree: true, childList: true })`,
   },
   ชื่อปุ่มเพี้ยน: {
-    สคริปต์: `new MutationObserver(() => document.querySelectorAll('[data-แบบใช้ที่ไหน="form"]').forEach((e) => { if (e.textContent !== 'เขียนเหมือนกันเป๊ะ') e.textContent = 'เขียนเหมือนกันเป๊ะ' })).observe(document, { subtree: true, childList: true })`,
+    สคริปต์: `new MutationObserver(() => document.querySelectorAll('[data-แบบใช้ที่ไหน="form"]').forEach((e) => { if (e.textContent !== 'รูปผันเดียวกัน') e.textContent = 'รูปผันเดียวกัน' })).observe(document, { subtree: true, childList: true })`,
+  },
+  ไม่ซ่อน: {
+    สคริปต์: `new MutationObserver(() => { const b = document.querySelector('[data-ปุ่มแบบเพิ่ม]'); if (b && !window.__เปิด) { window.__เปิด = 1; b.click() } }).observe(document, { subtree: true, childList: true })`,
+  },
+  โฟกัสหลง: {
+    สคริปต์: `document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-ปุ่มแบบเพิ่ม]')) setTimeout(() => document.activeElement?.blur(), 60) }, true)`,
   },
   อธิบายหาย: { ซีเอสเอส: `[data-อธิบายแบบใช้ที่ไหน] { display: none !important }` },
   แจ้งเพี้ยน: {
     สคริปต์: `new MutationObserver(() => document.querySelectorAll('[data-ไม่มีความหมายใช้ที่ไหน]').forEach((e) => { if (e.textContent !== 'ไม่มีข้อมูล') e.textContent = 'ไม่มีข้อมูล' })).observe(document, { subtree: true, childList: true })`,
   },
   ค้างแบบเดิม: {
-    สคริปต์: `document.addEventListener('click', (e) => { const p = e.target.closest && e.target.closest('[data-ปุ่มใช้ที่ไหน]'); if (p && window.__ครั้ง++ >= 1) setTimeout(() => document.querySelector('[data-แบบใช้ที่ไหน="form"]')?.click(), 300) }, true); window.__ครั้ง = 0`,
+    สคริปต์: `document.addEventListener('click', (e) => { const p = e.target.closest && e.target.closest('[data-ปุ่มใช้ที่ไหน]'); if (p && window.__ครั้ง++ >= 1) setTimeout(() => { document.querySelector('[data-ปุ่มแบบเพิ่ม]')?.click(); setTimeout(() => document.querySelector('[data-แบบใช้ที่ไหน="form"]')?.click(), 150) }, 300) }, true); window.__ครั้ง = 0`,
   },
   โหลดล่วงหน้า: { สคริปต์: `addEventListener('load', () => fetch(location.pathname.split('/read')[0] + '/api/use/grc/41.json'))` },
   ปุ่มเตี้ย: { ซีเอสเอส: `[data-แบบใช้ที่ไหน] { min-height: 0 !important; height: 24px !important; padding: 0 !important }` },
@@ -215,7 +236,9 @@ if (ทดสอบตัวเอง) {
   const กรณี = [
     ['ตัวกรองความหมายพังเงียบ', ของพัง.ตัวกรองพัง, '①'],
     ['ตั้งต้นเป็นทุกความหมาย', ของพัง.ตั้งต้นทุก, '②'],
-    ['ชื่อปุ่ม 3 เพี้ยนเป็น เขียนเหมือนกันเป๊ะ', ของพัง.ชื่อปุ่มเพี้ยน, '②'],
+    ['ชื่อปุ่ม 3 กลับไปเป็น รูปผันเดียวกัน', ของพัง.ชื่อปุ่มเพี้ยน, '②'],
+    ['ปุ่มที่ 3 ไม่ซ่อน', ของพัง.ไม่ซ่อน, '②'],
+    ['กดดูเพิ่มแล้วโฟกัสหลง', ของพัง.โฟกัสหลง, '②'],
     ['บรรทัดอธิบายรูปผันหาย', ของพัง.อธิบายหาย, '②'],
     ['ข้อความแจ้งไม่มีความหมายเพี้ยน', ของพัง.แจ้งเพี้ยน, '③'],
     ['แตะคำใหม่แล้วค้างแบบเดิม', ของพัง.ค้างแบบเดิม, '④'],
