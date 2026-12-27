@@ -1,0 +1,59 @@
+/* ⭐⭐ การ์ดคำขยายได้ (พี่เอมเคาะ 27 ธ.ค. 2569 ⇒ docs/ผลปรึกษา/26-การ์ดเต็มคอลัมน์.md)
+   ⇒ คอลัมน์ ⇒ จอคอมที่ที่พอ ⇒ หน้าอ่านหลีกให้ทางขวา (`--pk-กว้างคอลัมน์การ์ด` หน้าอ่านวัดให้) ⇒ การ์ดติดจอ สูงเต็มจอ เลื่อนข้างในเอง
+   ⇒ เต็มจอ ⇒ มือถือ หรือจอคอมที่ที่ไม่พอ ⇒ หน้าอ่านล็อกการเลื่อน (`pk-ล็อกเลื่อนการ์ด` บน html)
+   ⇒ หัวการ์ดติดบนอยู่แล้ว (ใบ #129) ⇒ ⛔ ทำซ้ำ */
+.pk-หน้า:has(.pk-หน้าอ่าน.pk-มีคอลัมน์การ์ด) {
+  padding-right: var(--pk-กว้างคอลัมน์การ์ด, 0px);
+}
+.pk-หน้าอ่าน.pk-มีการ์ด.pk-มีคอลัมน์การ์ด {
+  padding-bottom: 0;
+}
+.pk-การ์ดคำ.pk-การ์ดเต็มคอลัมน์ {
+  top: 0.5rem;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  left: auto;
+  width: calc(var(--pk-กว้างคอลัมน์การ์ด, 34rem) - 1rem);
+  max-height: none;
+}
+.pk-การ์ดคำ.pk-การ์ดเต็มจอ {
+  inset: 0;
+  width: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+html.pk-ล็อกเลื่อนการ์ด {
+  overflow: hidden;
+}
+
+/* แถวขีดลาก + ปุ่มขนาด ⇒ บนสุดของหัวการ์ดบนแผ่นล่าง */
+.pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวขนาดการ์ด) {
+  flex-wrap: wrap;
+}
+.pk-แถวขนาดการ์ด {
+  position: relative;
+  flex-basis: 100%;
+  order: -1;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.6rem;
+  margin-bottom: 0.25rem;
+  touch-action: none;
+}
+.pk-ขีดลาก {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--color-pk-edge);
+  transform: translateX(-50%);
+}
+.pk-การ์ดคำ .pk-ปุ่มขนาดการ์ด {
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  white-space: nowrap;
+}
