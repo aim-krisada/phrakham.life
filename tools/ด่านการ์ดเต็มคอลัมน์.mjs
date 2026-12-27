@@ -142,7 +142,7 @@ async function ตรวจ(ยัด = {}) {
     {
       const { ctx, แท็บ } = await เปิดหน้า(b, ยัด, 375, 812, 'TCV,SBLGNT')
       await แตะคำ(แท็บ)
-      if (!(await แท็บ.locator('[data-แถวขนาดการ์ด] [data-ปุ่มขนาดการ์ด]').count())) ตก.push('⑦ มือถือ ⇒ ปุ่มขนาดไม่ได้อยู่แถวขีดลาก')
+      if (!(await แท็บ.locator('[data-แถวขนาดการ์ด] [data-ปุ่มขนาดการ์ด]').count())) ตก.push('⑦ มือถือ ⇒ ปุ่มขนาดไม่ได้อยู่แถวใต้หัว')
       if ((await ข้อความปุ่ม(แท็บ)) !== คำ.ขยายจอ) ตก.push(`⑦ มือถือ ชื่อปุ่ม *${await ข้อความปุ่ม(แท็บ)}* ⛔ *${คำ.ขยายจอ}*`)
       await แท็บ.locator(ปุ่มขนาด).click()
       await แท็บ.waitForTimeout(800)
@@ -170,7 +170,7 @@ async function ตรวจ(ยัด = {}) {
       if (ย.ล้น === 'hidden') ตก.push('⑦ มือถือ ย่อแล้วตัวบทยังถูกล็อกการเลื่อน')
       // ⑧ ลากขีด
       const ลาก = async (ระยะ) => {
-        const ขีด = await แท็บ.locator('[data-แถวขนาดการ์ด] .pk-ขีดลาก').boundingBox()
+        const ขีด = await แท็บ.locator('[data-ที่จับลาก] .pk-ขีดลาก').boundingBox()
         if (!ขีด) return
         const x = ขีด.x + ขีด.width / 2
         const y = ขีด.y + 4
@@ -218,7 +218,7 @@ const ของพัง = {
   },
   ไม่ล็อกเลื่อน: { ซีเอสเอส: `html.pk-ล็อกเลื่อนการ์ด { overflow: visible !important }` },
   โฟกัสหลุด: { สคริปต์: `addEventListener('keydown', (e) => { if (e.key === 'Tab') e.stopImmediatePropagation() }, true)` },
-  ลากไม่ได้: { สคริปต์: `addEventListener('pointerup', (e) => { if (e.target.closest && e.target.closest('[data-แถวขนาดการ์ด]')) e.stopPropagation() }, true)` },
+  ลากไม่ได้: { สคริปต์: `addEventListener('pointerup', (e) => { if (e.target.closest && e.target.closest('[data-ที่จับลาก]')) e.stopPropagation() }, true)` },
 }
 
 const ผลจริง = await ตรวจ()

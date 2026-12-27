@@ -28,22 +28,41 @@ html.pk-ล็อกเลื่อนการ์ด {
 }
 
 /* แถวขีดลาก + ปุ่มขนาด ⇒ บนสุดของหัวการ์ดบนแผ่นล่าง */
+/* ⭐ แผ่นล่าง ⇒ หัวเป็นตาราง 2 ช่อง ⇒ คำ | ปุ่ม (แชร์ ×) แถวบน · ปุ่มขนาดแถวล่างเต็มกว้าง
+   ⇒ ⛔ ใช้ flex-wrap ⇒ จอ 320 ตัวอักษร 200% คำยาว ⇒ ปุ่มตกลงแถวสอง ⇒ × หลุดมุมขวาบน (ด่านปุ่มปิดกากบาท · ด่านมุมโค้งร่วมศูนย์) */
 .pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวขนาดการ์ด) {
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+}
+.pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวขนาดการ์ด) > h2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+.pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวขนาดการ์ด) > .pk-ปุ่มหัวการ์ด {
+  grid-column: 2;
+  grid-row: 1;
 }
 .pk-แถวขนาดการ์ด {
-  position: relative;
-  flex-basis: 100%;
-  order: -1;
+  grid-column: 1 / -1;
+  grid-row: 2;
   display: flex;
-  justify-content: center;
-  padding-top: 0.6rem;
   margin-bottom: 0.25rem;
+}
+/* ⭐ ขีดลากลอยกลางขอบบนของการ์ด ⇒ ⛔ กินที่ ⇒ ที่จับใหญ่กว่าขีด ⇒ นิ้วโดนง่าย */
+.pk-ที่จับลาก {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5rem;
+  height: 0.9rem;
+  transform: translateX(-50%);
   touch-action: none;
+  cursor: grab;
 }
 .pk-ขีดลาก {
   position: absolute;
-  top: 0;
+  top: 0.15rem;
   left: 50%;
   width: 2.5rem;
   height: 0.25rem;
