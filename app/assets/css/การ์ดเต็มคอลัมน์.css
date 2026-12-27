@@ -1,0 +1,78 @@
+/* ⭐⭐ การ์ดคำขยายได้ (พี่เอมเคาะ 27 ธ.ค. 2569 ⇒ docs/ผลปรึกษา/26-การ์ดเต็มคอลัมน์.md)
+   ⇒ คอลัมน์ ⇒ จอคอมที่ที่พอ ⇒ หน้าอ่านหลีกให้ทางขวา (`--pk-กว้างคอลัมน์การ์ด` หน้าอ่านวัดให้) ⇒ การ์ดติดจอ สูงเต็มจอ เลื่อนข้างในเอง
+   ⇒ เต็มจอ ⇒ มือถือ หรือจอคอมที่ที่ไม่พอ ⇒ หน้าอ่านล็อกการเลื่อน (`pk-ล็อกเลื่อนการ์ด` บน html)
+   ⇒ หัวการ์ดติดบนอยู่แล้ว (ใบ #129) ⇒ ⛔ ทำซ้ำ */
+.pk-หน้า:has(.pk-หน้าอ่าน.pk-มีคอลัมน์การ์ด) {
+  padding-right: var(--pk-กว้างคอลัมน์การ์ด, 0px);
+}
+.pk-หน้าอ่าน.pk-มีการ์ด.pk-มีคอลัมน์การ์ด {
+  padding-bottom: 0;
+}
+.pk-การ์ดคำ.pk-การ์ดเต็มคอลัมน์ {
+  top: 0.5rem;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  left: auto;
+  width: calc(var(--pk-กว้างคอลัมน์การ์ด, 34rem) - 1rem);
+  max-height: none;
+}
+.pk-การ์ดคำ.pk-การ์ดเต็มจอ {
+  inset: 0;
+  width: auto;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+html.pk-ล็อกเลื่อนการ์ด {
+  overflow: hidden;
+}
+
+/* แถวขีดลาก + ปุ่มขนาด ⇒ บนสุดของหัวการ์ดบนแผ่นล่าง */
+/* ⭐ แผ่นล่าง ⇒ หัวเป็นตาราง 2 ช่อง ⇒ คำ | ปุ่ม (แชร์ ×) แถวบน · ปุ่มขนาดแถวล่างเต็มกว้าง
+   ⇒ ⛔ ใช้ flex-wrap ⇒ จอ 320 ตัวอักษร 200% คำยาว ⇒ ปุ่มตกลงแถวสอง ⇒ × หลุดมุมขวาบน (ด่านปุ่มปิดกากบาท · ด่านมุมโค้งร่วมศูนย์) */
+.pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวขนาดการ์ด) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+}
+.pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวขนาดการ์ด) > h2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+.pk-การ์ดคำ > .pk-หัวการ์ด:has(> .pk-แถวขนาดการ์ด) > .pk-ปุ่มหัวการ์ด {
+  grid-column: 2;
+  grid-row: 1;
+}
+.pk-แถวขนาดการ์ด {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  margin-bottom: 0.25rem;
+}
+/* ⭐ ขีดลากลอยกลางขอบบนของการ์ด ⇒ ⛔ กินที่ ⇒ ที่จับใหญ่กว่าขีด ⇒ นิ้วโดนง่าย */
+.pk-ที่จับลาก {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5rem;
+  height: 0.9rem;
+  transform: translateX(-50%);
+  touch-action: none;
+  cursor: grab;
+}
+.pk-ขีดลาก {
+  position: absolute;
+  top: 0.15rem;
+  left: 50%;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--color-pk-edge);
+  transform: translateX(-50%);
+}
+.pk-การ์ดคำ .pk-ปุ่มขนาดการ์ด {
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  white-space: nowrap;
+}
