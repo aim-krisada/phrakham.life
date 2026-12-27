@@ -86,6 +86,9 @@ const แสดง = computed(() => แสดงหัวจากหน้า?.
 /** ⭐ สวิตช์สัญลักษณ์กาลของหน้า ⇒ ไม่มี (ใช้นอกหน้าอ่าน) ⇒ ปิด */
 const กาลจากหน้า = inject<ComputedRef<boolean> | null>('pk-กาลคำเดิม', null)
 const กาล = computed(() => props.ต.ภาษา === 'grc' && !!กาลจากหน้า?.value)
+/** ⭐ กรอบบนคำ (คำที่เปิด · คำที่ชี้ · คำเดียวกัน) ⇒ หน้าอ่านตอบเฉพาะคอลัมน์ที่คำที่เปิดอยู่ ⇒ ไม่มี (ใช้นอกหน้าอ่าน) ⇒ ไม่มีกรอบ */
+const กรอบจากหน้า = inject<((กุญแจ: string, บท: number, ข้อ: string, i: number) => Record<string, boolean> | null) | null>('pk-กรอบคำเทียบ', null)
+const กรอบคำ = (บท: number, ข้อ: string, i: number) => กรอบจากหน้า?.(props.ต.กุญแจ, บท, ข้อ, i) ?? undefined
 const emit = defineEmits<{
   คำ: [{ e: Event; ต: object; บท: number; ข้อ: string; i: number; คำ: คำเดิม; จุด?: จุดบนคำ[] }]
   /** ⭐ แตะที่อยู่ในบรรทัดคู่ขนานใต้หัวข้อ ⇒ หน้าอ่านเปิดคอลัมน์ใหม่ (`app/components/คู่ขนานใต้หัวข้อ.vue`) */
@@ -113,6 +116,7 @@ const กำลังอ่าน = (บท: number, เลข: string) =>
     v-if="ต.คำเดิม"
     class="pk-กล่องคำ pk-คำเดิมเทียบ"
     :class="{ 'pk-แสดงกาล': กาล }"
+    :data-คอลัมน์เทียบ="ต.กุญแจ"
     :lang="ต.ภาษา || undefined"
     :dir="ต.คำเดิม.ทิศ"
   >
@@ -130,6 +134,7 @@ const กำลังอ่าน = (บท: number, เลข: string) =>
         :key="i"
         type="button"
         class="pk-คำ"
+        :class="กรอบคำ(x.บท, x.เลข, i)"
         aria-haspopup="dialog"
         :data-ลค="x.ตา?.[i]?.ลค"
         :data-ป้าย="x.ตา?.[i]?.ป้าย"
