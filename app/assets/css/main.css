@@ -2337,6 +2337,21 @@ input[type='radio'] {
   border: 2px solid var(--color-pk-accent);
 }
 
+/* ⭐ กลุ่มของคำที่เปิด (บรรทัด *ในประโยค* บนการ์ด · @krisada เคาะ 28 ธ.ค. 2569 ⇒ `docs/ผลปรึกษา/27-หน้าที่ในประโยค.md`)
+   ⇒ พื้นจาง ๆ + **เส้นประใต้หนา 3 จุด** ⇒ ต่างจากกรอบประรอบคำ (คนทำ) · กรอบทึบ (คำเดียวกัน) · เส้นใต้จุดทอง (ป้ายฮีบรู)
+   ⇒ ⛔ ใช้สีอย่างเดียว (ทุก AI เห็นตรงกัน) ⇒ ⛔ แตะ border ⇒ คำที่ถูกชี้ด้วยยังเห็นกรอบประของตัวเอง
+   ⇒ ⭐ วาดเส้นประด้วยพื้นหลัง ⛔ border ⇒ border หนาขึ้นแล้วกล่องคำสูงขึ้น บรรทัดในคอลัมน์จะขยับทุกครั้งที่แตะคำ */
+.pk-คำ.pk-คำในกลุ่ม {
+  background:
+    repeating-linear-gradient(to right, var(--color-pk-edge) 0 6px, transparent 6px 10px) left bottom / 100% 3px no-repeat,
+    color-mix(in srgb, var(--color-pk-edge) 14%, transparent);
+}
+.pk-คำ.pk-คำที่เปิด.pk-คำในกลุ่ม {
+  background:
+    repeating-linear-gradient(to right, var(--color-pk-edge) 0 6px, transparent 6px 10px) left bottom / 100% 3px no-repeat,
+    var(--color-pk-highlight);
+}
+
 .pk-ตัวเดิม {
   font-size: 1em;
   color: var(--color-pk-ink);

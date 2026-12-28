@@ -56,6 +56,8 @@ export interface ตัวช่วยคำเดิม {
   ถูกชี้: (บท: number, ชั้น: string, ข้อ: string, i: number) => boolean
   /** ⭐ คำเดียวกับคำที่เปิด ⇒ การ์ดกด *คำนี้อยู่ตรงไหนบ้างในบทนี้* ⇒ ตีกรอบทึบ */
   คำเดียวกัน: (บท: number, ชั้น: string, ข้อ: string, i: number) => boolean
+  /** ⭐ อยู่ในกลุ่มเดียวกับคำที่เปิด ⇒ บรรทัด *ในประโยค* บนการ์ด (28 ธ.ค. 2569) ⇒ ตีกรอบกลุ่ม */
+  ในกลุ่ม: (บท: number, ชั้น: string, ข้อ: string, i: number) => boolean
   กดคำ: (e: Event, บท: number, ชั้น: string, ข้อ: string, i: number, คำ: คำเดิม, จุด?: จุดบนคำ[]) => void
   โฟกัสคำ: (e: FocusEvent, บทก้อน: number, ชั้น: string, บท: number, ข้อ: string, i: number) => void
   แป้น: (e: KeyboardEvent) => void
