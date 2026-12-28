@@ -1,6 +1,6 @@
 # ⛔⛔ ไฟล์นี้สร้างด้วยเครื่อง ⇒ ห้ามแก้ด้วยมือ
 #   ⇒ แก้ที่ .gitlab-ci.yml แล้วรัน `python tools/สร้างท่อGitHub.py` ⇒ เหตุผลอยู่หัวไฟล์นั้น
-#   ⇒ ด่าน 295 งาน จาก .gitlab-ci.yml ⇒ งานเดี่ยว 11 · งานชุด 43
+#   ⇒ ด่าน 298 งาน จาก .gitlab-ci.yml ⇒ งานเดี่ยว 12 · งานชุด 43
 name: ตรวจ
 'on':
   pull_request:
@@ -58,6 +58,7 @@ jobs:
     - j846a7c4138
     - j7d185e7f96
     - j65ec1cc58e
+    - jafa6a8d3a7
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -133,6 +134,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j65ec1cc58e
     - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นหน้าที่ในประโยค
+      uses: actions/download-artifact@v4
+      with:
+        name: a-jafa6a8d3a7
+        path: /tmp/ชิ้นงาน/jafa6a8d3a7
+    - name: แกะชิ้นงานของ พ่นหน้าที่ในประโยค ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/jafa6a8d3a7/ชิ้นงาน.tar"
     - name: สร้างเว็บ
       env:
         JOB_SCRIPT: |
@@ -523,6 +531,47 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: a-j65ec1cc58e
+        path: ${{ runner.temp }}/ชิ้นงาน/ชิ้นงาน.tar
+        retention-days: 1
+  jafa6a8d3a7:
+    name: พ่นหน้าที่ในประโยค
+    needs:
+    - lfs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        lfs: false
+        fetch-depth: 1
+      env:
+        GIT_LFS_SKIP_SMUDGE: '1'
+    - name: เตรียมงาน
+      uses: ./.github/actions/prep
+      with:
+        lfs-key: ${{ needs.lfs.outputs.key }}
+        data: '1'
+    - name: พ่นหน้าที่ในประโยค
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          apk add --no-cache git git-lfs
+          git -c lfs.fetchexclude= lfs pull -I "source/macula-greek-main.zip,source/macula-hebrew-main.zip"
+          python3 tools/สร้างหน้าที่ในประโยค.py
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '0'
+      run: bash .github/run-job.sh python:3.13-alpine
+    - name: อัดชิ้นงาน
+      if: success()
+      run: |
+        mkdir -p "$RUNNER_TEMP/ชิ้นงาน"
+        sudo tar -cf "$RUNNER_TEMP/ชิ้นงาน/ชิ้นงาน.tar" --ignore-failed-read '_พ่น/หน้าที่ในประโยค.json.gz' 2>/dev/null || sudo tar -cf "$RUNNER_TEMP/ชิ้นงาน/ชิ้นงาน.tar" -T /dev/null
+    - name: ส่งชิ้นงาน
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: a-jafa6a8d3a7
         path: ${{ runner.temp }}/ชิ้นงาน/ชิ้นงาน.tar
         retention-days: 1
   j21548fd970:
@@ -1260,7 +1309,7 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 && bash .github/run-job.sh node:24-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
-  sc68d5400:
+  s6bc35600:
     name: ชุด ด่านแผนภาพตรงรายชื่อ +1
     needs:
     - lfs
@@ -1271,6 +1320,7 @@ jobs:
     - j846a7c4138
     - j7d185e7f96
     - j65ec1cc58e
+    - jafa6a8d3a7
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -1334,6 +1384,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j65ec1cc58e
     - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นหน้าที่ในประโยค
+      uses: actions/download-artifact@v4
+      with:
+        name: a-jafa6a8d3a7
+        path: /tmp/ชิ้นงาน/jafa6a8d3a7
+    - name: แกะชิ้นงานของ พ่นหน้าที่ในประโยค ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/jafa6a8d3a7/ชิ้นงาน.tar"
     - name: ด่านแผนภาพตรงรายชื่อ
       env:
         JOB_SCRIPT: |
@@ -1342,7 +1399,7 @@ jobs:
           python3 tools/ด่านแผนภาพตรงรายชื่อ.py
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '0'
-      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/jafa6a8d3a7/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
     - name: ด่านแผนภาพตรงรายชื่อยังจับได้
@@ -1353,7 +1410,7 @@ jobs:
           python3 tools/ด่านแผนภาพตรงรายชื่อ.py --ทดสอบตัวเอง
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '0'
-      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/jafa6a8d3a7/ชิ้นงาน.tar" && bash .github/run-job.sh python:3.13-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
   sb7caf600:
@@ -1571,20 +1628,6 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
-    - name: ด่านคอลัมน์คนละที่
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านคอลัมน์คนละที่.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
     - name: ด่านลูกศรตามคอลัมน์ซ้าย
       env:
         JOB_SCRIPT: |
@@ -1594,6 +1637,20 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านลูกศรตามคอลัมน์ซ้าย.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านภาษาท้ายชื่อฉบับ
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านภาษาท้ายชื่อฉบับ.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -1658,20 +1715,6 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
-    - name: ด่านตัวเลือกเปลี่ยนหน้า
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านตัวเลือกเปลี่ยนหน้า.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
     - name: ด่านการ์ดเต็มคอลัมน์ยังจับได้
       env:
         JOB_SCRIPT: |
@@ -1714,8 +1757,22 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
+    - name: ด่านการ์ดคำหัวบน
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านการ์ดคำหัวบน.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
   sbf07d402:
-    name: ชุด ด่านเส้นหัวตรงเนื้อชุด2ยังจับได้ +6
+    name: ชุด ด่านป้ายเลขต้นฉบับยังจับได้ +6
     needs:
     - lfs
     - j14dbf6b990
@@ -1745,20 +1802,6 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านเส้นหัวตรงเนื้อชุด2ยังจับได้
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านเส้นหัวตรงเนื้อ.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง --ชุด=2
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
     - name: ด่านป้ายเลขต้นฉบับยังจับได้
       env:
         JOB_SCRIPT: |
@@ -1768,6 +1811,20 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านป้ายเลขต้นฉบับ.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านหลายฉบับไม่ชนกัน
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านหลายฉบับไม่ชนกัน.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -2360,7 +2417,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d407:
-    name: ชุด ด่านหัวสดุดีบนหน้ายังจับได้ +7
+    name: ชุด ด่านเชิงอรรถบนหน้ายังจับได้ +7
     needs:
     - lfs
     - j14dbf6b990
@@ -2390,7 +2447,7 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านหัวสดุดีบนหน้ายังจับได้
+    - name: ด่านเชิงอรรถบนหน้ายังจับได้
       env:
         JOB_SCRIPT: |
           set -e
@@ -2398,7 +2455,7 @@ jobs:
           node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านหัวสดุดีบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+          node tools/ด่านเชิงอรรถบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -2503,7 +2560,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d408:
-    name: ชุด ด่านฮีบรูแยกตามข้อยังจับได้ +7
+    name: ชุด ด่านหัวสดุดีบนหน้ายังจับได้ +7
     needs:
     - lfs
     - j14dbf6b990
@@ -2533,7 +2590,7 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านฮีบรูแยกตามข้อยังจับได้
+    - name: ด่านหัวสดุดีบนหน้ายังจับได้
       env:
         JOB_SCRIPT: |
           set -e
@@ -2541,7 +2598,7 @@ jobs:
           node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านฮีบรูแยกตามข้อ.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+          node tools/ด่านหัวสดุดีบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -2646,7 +2703,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d409:
-    name: ชุด ด่านการ์ดคำ +7
+    name: ชุด ด่านเส้นหัวตรงเนื้อชุด2ยังจับได้ +7
     needs:
     - lfs
     - j14dbf6b990
@@ -2676,6 +2733,20 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
+    - name: ด่านเส้นหัวตรงเนื้อชุด2ยังจับได้
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านเส้นหัวตรงเนื้อ.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง --ชุด=2
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
     - name: ด่านการ์ดคำ
       env:
         JOB_SCRIPT: |
@@ -2699,20 +2770,6 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านลิงก์ข้อในพจนานุกรม.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
-    - name: ด่านการ์ดคำหัวบน
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านการ์ดคำหัวบน.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -2875,7 +2932,7 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
-    - name: ด่านหลายฉบับไม่ชนกัน
+    - name: ด่านหน้าตาพจนานุกรมในการ์ด
       env:
         JOB_SCRIPT: |
           set -e
@@ -2883,7 +2940,7 @@ jobs:
           node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านหลายฉบับไม่ชนกัน.mjs http://127.0.0.1:5396/phrakham
+          node tools/ด่านหน้าตาพจนานุกรมในการ์ด.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -2932,12 +2989,12 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d411:
-    name: ชุด ด่านปุ่มชุดเดียว +7
+    name: ชุด ด่านปุ่มชุดเดียว +8
     needs:
     - lfs
     - j14dbf6b990
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@v4
       with:
@@ -2999,6 +3056,20 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านเลขStrong.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านหน้าที่ในประโยค
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านหน้าที่ในประโยค.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -3075,12 +3146,12 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d412:
-    name: ชุด ด่านซ่อนเลขยังจับได้ +7
+    name: ชุด ด่านฮีบรูแยกตามข้อยังจับได้ +8
     needs:
     - lfs
     - j14dbf6b990
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@v4
       with:
@@ -3105,6 +3176,20 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
+    - name: ด่านฮีบรูแยกตามข้อยังจับได้
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านฮีบรูแยกตามข้อ.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
     - name: ด่านซ่อนเลขยังจับได้
       env:
         JOB_SCRIPT: |
@@ -3405,7 +3490,7 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
-    - name: ด่านเชิงอรรถบนหน้ายังจับได้
+    - name: ด่านขนาดตัวอักษร
       env:
         JOB_SCRIPT: |
           set -e
@@ -3413,7 +3498,7 @@ jobs:
           node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านเชิงอรรถบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+          node tools/ด่านขนาดตัวอักษร.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -3518,7 +3603,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d415:
-    name: ชุด ด่านหัวสดุดีบนหน้า +8
+    name: ชุด ด่านแผ่นซ้อนรอบ3ยังจับได้ +8
     needs:
     - lfs
     - j14dbf6b990
@@ -3548,20 +3633,6 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านหัวสดุดีบนหน้า
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านหัวสดุดีบนหน้า.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
     - name: ด่านแผ่นซ้อนรอบ3ยังจับได้
       env:
         JOB_SCRIPT: |
@@ -3627,6 +3698,20 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านคำเน้นบนหน้า.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านคอลัมน์คนละที่
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านคอลัมน์คนละที่.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -3862,6 +3947,20 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
+    - name: ด่านคู่ขนานบนหน้า
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านคู่ขนานบนหน้า.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
     - name: ด่านตัวเลือกเปลี่ยนหน้ายังจับได้
       env:
         JOB_SCRIPT: |
@@ -3927,20 +4026,6 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านเลขข้อคำเดิมจอกว้าง.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
-    - name: ด่านปุ่มAa
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านปุ่มAa.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -4404,7 +4489,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d421:
-    name: ชุด ด่านฮีบรูแยกตามข้อ +8
+    name: ชุด ด่านหัวสดุดีบนหน้า +8
     needs:
     - lfs
     - j14dbf6b990
@@ -4434,7 +4519,7 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านฮีบรูแยกตามข้อ
+    - name: ด่านหัวสดุดีบนหน้า
       env:
         JOB_SCRIPT: |
           set -e
@@ -4442,7 +4527,21 @@ jobs:
           node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านฮีบรูแยกตามข้อ.mjs http://127.0.0.1:5396/phrakham
+          node tools/ด่านหัวสดุดีบนหน้า.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านหน้าตา
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านหน้าตา.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -4518,20 +4617,6 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
-    - name: ด่านหน้าตาพจนานุกรมในการ์ด
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านหน้าตาพจนานุกรมในการ์ด.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
     - name: ด่านคำเน้นบนหน้ายังจับได้
       env:
         JOB_SCRIPT: |
@@ -4561,7 +4646,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d422:
-    name: ชุด ด่านขนาดตัวอักษร +8
+    name: ชุด ด่านการ์ดเต็มคอลัมน์ +8
     needs:
     - lfs
     - j14dbf6b990
@@ -4591,34 +4676,6 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านขนาดตัวอักษร
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านขนาดตัวอักษร.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
-    - name: ด่านใช้ที่ไหน
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านใช้ที่ไหน.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
     - name: ด่านการ์ดเต็มคอลัมน์
       env:
         JOB_SCRIPT: |
@@ -4642,6 +4699,20 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านแตะป้ายบนคำ.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านหน้าที่ในประโยคยังจับได้
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านหน้าที่ในประโยค.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -4703,6 +4774,20 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
+    - name: ด่านปุ่มAa
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านปุ่มAa.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
     - name: ด่านเฟืองกับไอชุด1ยังจับได้
       env:
         JOB_SCRIPT: |
@@ -4718,7 +4803,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d423:
-    name: ชุด ด่านคู่ขนานบนหน้า +8
+    name: ชุด ด่านฮีบรูแยกตามข้อ +8
     needs:
     - lfs
     - j14dbf6b990
@@ -4748,7 +4833,7 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านคู่ขนานบนหน้า
+    - name: ด่านฮีบรูแยกตามข้อ
       env:
         JOB_SCRIPT: |
           set -e
@@ -4756,21 +4841,7 @@ jobs:
           node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านคู่ขนานบนหน้า.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
-    - name: ด่านช่วงเน้นบนหน้ายังจับได้
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านช่วงเน้นบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+          node tools/ด่านฮีบรูแยกตามข้อ.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -4799,6 +4870,20 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านซ่อนตัวเดิม.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านใช้ที่ไหน
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านใช้ที่ไหน.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -4875,7 +4960,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d424:
-    name: ชุด ด่านปุ่มชุดเดียวยังจับได้ +8
+    name: ชุด ด่านช่วงเน้นบนหน้ายังจับได้ +8
     needs:
     - lfs
     - j14dbf6b990
@@ -4905,6 +4990,20 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
+    - name: ด่านช่วงเน้นบนหน้ายังจับได้
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านช่วงเน้นบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
     - name: ด่านปุ่มชุดเดียวยังจับได้
       env:
         JOB_SCRIPT: |
@@ -4919,6 +5018,20 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
+    - name: ด่านหัวข้อย่อยบนหน้ายังจับได้
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านหัวข้อย่อยบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
     - name: ด่านกรอบคำในคอลัมน์เทียบ
       env:
         JOB_SCRIPT: |
@@ -4928,20 +5041,6 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านกรอบคำในคอลัมน์เทียบ.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
-    - name: ด่านป้ายเลขต้นฉบับ
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านป้ายเลขต้นฉบับ.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -4970,20 +5069,6 @@ jobs:
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
           node tools/ด่านคอลัมน์แบบเดียว.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
-    - name: ด่านภาษาท้ายชื่อฉบับ
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านภาษาท้ายชื่อฉบับ.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -5175,7 +5260,7 @@ jobs:
       if: ${{ !cancelled() }}
       timeout-minutes: 10
   sbf07d426:
-    name: ชุด ด่านหน้าตา +8
+    name: ชุด ด่านท้ายหน้ายังจับได้ +8
     needs:
     - lfs
     - j14dbf6b990
@@ -5205,20 +5290,6 @@ jobs:
         path: /tmp/ชิ้นงาน/j14dbf6b990
     - name: แกะชิ้นงานของ สร้างเว็บ ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar"
-    - name: ด่านหน้าตา
-      env:
-        JOB_SCRIPT: |
-          set -e
-          (set -o pipefail) 2>/dev/null && set -o pipefail
-          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
-          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
-          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านหน้าตา.mjs http://127.0.0.1:5396/phrakham
-        JOB_VARS: GIT_LFS_SKIP_SMUDGE
-        GIT_LFS_SKIP_SMUDGE: '1'
-      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
-      if: ${{ !cancelled() }}
-      timeout-minutes: 10
     - name: ด่านท้ายหน้ายังจับได้
       env:
         JOB_SCRIPT: |
@@ -5233,7 +5304,7 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
       if: ${{ !cancelled() }}
       timeout-minutes: 10
-    - name: ด่านหัวข้อย่อยบนหน้ายังจับได้
+    - name: ด่านตัวเลือกเปลี่ยนหน้า
       env:
         JOB_SCRIPT: |
           set -e
@@ -5241,7 +5312,21 @@ jobs:
           node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
           node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
           node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
-          node tools/ด่านหัวข้อย่อยบนหน้า.mjs http://127.0.0.1:5396/phrakham --ทดสอบตัวเอง
+          node tools/ด่านตัวเลือกเปลี่ยนหน้า.mjs http://127.0.0.1:5396/phrakham
+        JOB_VARS: GIT_LFS_SKIP_SMUDGE
+        GIT_LFS_SKIP_SMUDGE: '1'
+      run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
+      if: ${{ !cancelled() }}
+      timeout-minutes: 10
+    - name: ด่านป้ายเลขต้นฉบับ
+      env:
+        JOB_SCRIPT: |
+          set -e
+          (set -o pipefail) 2>/dev/null && set -o pipefail
+          node tools/ติดตั้งของด่านเบราว์เซอร์.mjs
+          node tools/เสิร์ฟเว็บที่สร้างเสร็จ.mjs .output/public /phrakham 5396 &
+          node tools/รอให้ที่อยู่ตอบ.mjs http://127.0.0.1:5396/phrakham/
+          node tools/ด่านป้ายเลขต้นฉบับ.mjs http://127.0.0.1:5396/phrakham
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '1'
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh mcr.microsoft.com/playwright:v1.62.1-noble
@@ -5556,7 +5641,7 @@ jobs:
       run: bash .github/คืนพื้นที่.sh 0 "/tmp/ชิ้นงาน/j14dbf6b990/ชิ้นงาน.tar" && bash .github/run-job.sh node:24-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
-  se5319700:
+  s8af74b00:
     name: ชุด ซ้อมปล่อยเว็บ
     needs:
     - lfs
@@ -5568,6 +5653,7 @@ jobs:
     - j846a7c4138
     - j7d185e7f96
     - j65ec1cc58e
+    - jafa6a8d3a7
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -5643,6 +5729,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j65ec1cc58e
     - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นหน้าที่ในประโยค
+      uses: actions/download-artifact@v4
+      with:
+        name: a-jafa6a8d3a7
+        path: /tmp/ชิ้นงาน/jafa6a8d3a7
+    - name: แกะชิ้นงานของ พ่นหน้าที่ในประโยค ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/jafa6a8d3a7/ชิ้นงาน.tar"
     - name: ซ้อมปล่อยเว็บ
       env:
         JOB_SCRIPT: |
@@ -5677,7 +5770,7 @@ jobs:
           echo "⇒ ซ้อมเท่านั้น ⛔ ยังไม่ส่งขึ้นจริง · ของจริงกดที่ job ปล่อยเว็บ บน main"
         JOB_VARS: GIT_LFS_SKIP_SMUDGE
         GIT_LFS_SKIP_SMUDGE: '0'
-      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/jb6ea1e5900/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" && bash .github/run-job.sh node:24-alpine
+      run: bash .github/คืนพื้นที่.sh 1 "/tmp/ชิ้นงาน/j27854f2a42/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j90bc49cb5b/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j259ce7680f/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/jb6ea1e5900/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j02b428e908/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j846a7c4138/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j7d185e7f96/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar" "/tmp/ชิ้นงาน/jafa6a8d3a7/ชิ้นงาน.tar" && bash .github/run-job.sh node:24-alpine
       if: ${{ !cancelled() }}
       timeout-minutes: 60
   s65274c00:
@@ -5837,6 +5930,7 @@ jobs:
     - j846a7c4138
     - j7d185e7f96
     - j65ec1cc58e
+    - jafa6a8d3a7
     - j21548fd970
     - jdeb07d3774
     - s6f1cd300
@@ -5844,7 +5938,7 @@ jobs:
     - sf4a2fe00
     - s18488600
     - s953c8800
-    - sc68d5400
+    - s6bc35600
     - sb7caf600
     - s5e30ac00
     - s4689d400
@@ -5878,7 +5972,7 @@ jobs:
     - s6a315300
     - s82447c00
     - sf1451700
-    - se5319700
+    - s8af74b00
     - s65274c00
     - scffb4300
     - sbc2fe200
@@ -5957,6 +6051,13 @@ jobs:
         path: /tmp/ชิ้นงาน/j65ec1cc58e
     - name: แกะชิ้นงานของ พ่นบอกเวลาก่อน ลงที่เดิม
       run: tar -xf "/tmp/ชิ้นงาน/j65ec1cc58e/ชิ้นงาน.tar"
+    - name: หยิบชิ้นงานของ พ่นหน้าที่ในประโยค
+      uses: actions/download-artifact@v4
+      with:
+        name: a-jafa6a8d3a7
+        path: /tmp/ชิ้นงาน/jafa6a8d3a7
+    - name: แกะชิ้นงานของ พ่นหน้าที่ในประโยค ลงที่เดิม
+      run: tar -xf "/tmp/ชิ้นงาน/jafa6a8d3a7/ชิ้นงาน.tar"
     - name: ปล่อยเว็บ
       env:
         JOB_SCRIPT: |
