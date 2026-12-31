@@ -3539,6 +3539,72 @@ section.pk-คำใต้แถว {
 
 /* ⭐ ป้ายที่มาของเสียงอ่าน (ใบงาน v3/phrakham#101) ⇒ ยกมาทั้งประโยคจากรายการเสียง ⇒ ขึ้นบรรทัดตามต้นฉบับ
    ⇒ ⛔ หน้าฟังแยก `/listen` ถูกถอดแล้ว ⇒ กฎของหน้านั้นถูกถอดตาม เหลือแค่ป้ายนี้ */
+/* ---------------------------------------------- เก็บเสียงเล่มนี้ไว้ในเครื่อง (`docs/ผลปรึกษา/28-เก็บไว้ในเครื่อง.md` รอบ 1)
+   ⇒ ท้ายบท ตัวเล็ก สีจาง ⇒ แสดงน้อยที่สุด ⇒ ปุ่มสูงอย่างน้อย 44 จุด (SC 2.5.8) */
+.pk-เก็บเสียง {
+  /* ⛔ ย่อตัวอักษร ⇒ Aa เล็กสุดแล้วต่ำกว่า 12 จุด (ด่านวางคอลัมน์จอแคบ ⑫) */
+  margin: 1.5rem 0 0;
+  color: var(--color-pk-ink-soft);
+}
+
+.pk-เก็บเสียง p {
+  margin: 0.25rem 0;
+}
+
+/* ⭐ หน้าตาปุ่มมาจาก <Button> ก้อน *ปุ่มชุดเดียว* ⇒ ที่นี่คุมแค่ขนาดกดได้ */
+.pk-ปุ่มเก็บเสียง {
+  min-height: 44px;
+  padding: 0 0.75rem;
+}
+
+.pk-ปุ่มเก็บเสียง:disabled {
+  opacity: 0.5;
+}
+
+.pk-แถวปุ่มเก็บเสียง {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pk-ถามเก็บเสียง,
+.pk-เตือนพื้นที่ {
+  padding: 0.75rem;
+  border: 1px solid var(--color-pk-edge);
+  /* ⭐ มุมร่วมศูนย์กับปุ่มข้างใน ⇒ มุมปุ่ม + ระยะขอบ */
+  border-radius: calc(var(--pk-มุมปุ่ม) + 0.75rem);
+}
+
+.pk-เตือนพื้นที่ {
+  margin: 0.5rem 0;
+}
+
+.pk-หัวเก็บเสียง {
+  font-weight: 600;
+  color: var(--color-pk-ink);
+}
+
+.pk-รายการเก็บเสียง summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.pk-รายการเก็บเสียง ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pk-รายการเก็บเสียง li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .pk-ที่มาเสียง {
   margin: 1.5rem 0 0;
   font-size: 0.9em;
