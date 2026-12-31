@@ -26,6 +26,8 @@ import {
   type เล่มที่เก็บ,
 } from '~/utils/เก็บเสียง'
 import { ถ้อยคำเก็บเสียง as คำ, เติมคำ } from '~/utils/ถ้อยคำเก็บเสียง'
+// ⭐ ปุ่มกลางของทั้งเว็บ ⇒ มุม กรอบ สี มาจากก้อน *ปุ่มชุดเดียว* (ด่านปุ่มชุดเดียว · ด่านมุมโค้งร่วมศูนย์)
+import { Button } from '~/components/ui/button'
 
 const p = defineProps<{
   รหัสเล่ม: string
@@ -161,9 +163,9 @@ onBeforeUnmount(() => ตัวหยุด?.abort())
 <template>
   <section v-if="ใช้ได้" class="pk-เก็บเสียง" data-เก็บเสียง :data-สถานะ="สภาพ">
     <p v-if="สภาพ === 'ยังไม่เก็บ'">
-      <button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="เก็บเสียง" @click="กดเก็บ()">
-        ⤓ {{ เติมคำ(คำ.ปุ่มเก็บ, { เล่ม: ชื่อเล่ม }) }}
-      </button>
+      <Button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="เก็บเสียง" @click="กดเก็บ()">
+        {{ เติมคำ(คำ.ปุ่มเก็บ, { เล่ม: ชื่อเล่ม }) }}
+      </Button>
     </p>
 
     <!-- ⭐ ถามก่อนทุกครั้ง ⇒ บอกเวลาฟังกับขนาด ⇒ พื้นที่อาจไม่พอ ⇒ เตือนในกล่องนี้ แต่ยังเก็บได้ -->
@@ -179,37 +181,37 @@ onBeforeUnmount(() => ตัวหยุด?.abort())
         </div>
       </template>
       <p class="pk-แถวปุ่มเก็บเสียง">
-        <button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ไว้ทีหลัง" @click="ตรวจ()">{{ คำ.ไว้ทีหลัง }}</button>
-        <button type="button" class="pk-ปุ่มเก็บเสียง pk-ปุ่มหลัก" data-ปุ่ม="เก็บเลย" :disabled="!ขนาด" @click="เริ่มเก็บ()">
+        <Button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ไว้ทีหลัง" @click="ตรวจ()">{{ คำ.ไว้ทีหลัง }}</Button>
+        <Button type="button" variant="เข้ม" class="pk-ปุ่มเก็บเสียง pk-ปุ่มหลัก" data-ปุ่ม="เก็บเลย" :disabled="!ขนาด" @click="เริ่มเก็บ()">
           {{ พื้นที่ === 'อาจไม่พอ' ? คำ.ลองเก็บดู : คำ.เก็บเลย }}
-        </button>
+        </Button>
       </p>
     </div>
 
     <p v-else-if="สภาพ === 'กำลังเก็บ'" class="pk-แถวปุ่มเก็บเสียง">
       <progress :value="เก็บแล้ว" :max="ทั้งหมด || 1" :aria-label="เติมคำ(คำ.กำลังเก็บ, { ร้อย })" />
       <span role="status">{{ เติมคำ(คำ.กำลังเก็บ, { ร้อย }) }}</span>
-      <button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ยกเลิกเก็บ" @click="ยกเลิก()">{{ คำ.ยกเลิก }}</button>
+      <Button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ยกเลิกเก็บ" @click="ยกเลิก()">{{ คำ.ยกเลิก }}</Button>
     </p>
 
     <template v-else-if="สภาพ === 'ค้าง'">
       <p class="pk-แถวปุ่มเก็บเสียง">
         <span>{{ เติมคำ(คำ.ค้าง, { ร้อย }) }}</span>
-        <button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="เก็บต่อ" @click="กดเก็บ()">{{ คำ.เก็บต่อ }}</button>
-        <button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ลบเสียง" @click="สภาพ = 'ถามลบ'">{{ คำ.ลบ }}</button>
+        <Button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="เก็บต่อ" @click="กดเก็บ()">{{ คำ.เก็บต่อ }}</Button>
+        <Button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ลบเสียง" @click="สภาพ = 'ถามลบ'">{{ คำ.ลบ }}</Button>
       </p>
       <p v-if="เหตุค้าง" role="alert" data-เหตุค้าง>{{ เหตุค้าง === 'เต็ม' ? คำ.เต็ม : คำ.เน็ตหลุด }}</p>
     </template>
 
     <p v-else-if="สภาพ === 'ครบ'" class="pk-แถวปุ่มเก็บเสียง">
       <span data-ครบ>{{ คำ.ครบ }}</span>
-      <button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ลบเสียง" @click="สภาพ = 'ถามลบ'">{{ คำ.ลบ }}</button>
+      <Button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ลบเสียง" @click="สภาพ = 'ถามลบ'">{{ คำ.ลบ }}</Button>
     </p>
 
     <p v-else-if="สภาพ === 'ถามลบ'" class="pk-แถวปุ่มเก็บเสียง" role="group">
       <span>{{ เติมคำ(คำ.ถามลบ, { เล่ม: ชื่อเล่ม }) }}</span>
-      <button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ไม่ลบ" @click="ตรวจ()">{{ คำ.ไม่ลบ }}</button>
-      <button type="button" class="pk-ปุ่มเก็บเสียง pk-ปุ่มหลัก" data-ปุ่ม="ลบเลย" @click="ลบเล่มนี้()">{{ คำ.ลบเลย }}</button>
+      <Button type="button" class="pk-ปุ่มเก็บเสียง" data-ปุ่ม="ไม่ลบ" @click="ตรวจ()">{{ คำ.ไม่ลบ }}</Button>
+      <Button type="button" variant="เข้ม" class="pk-ปุ่มเก็บเสียง pk-ปุ่มหลัก" data-ปุ่ม="ลบเลย" @click="ลบเล่มนี้()">{{ คำ.ลบเลย }}</Button>
     </p>
 
     <!-- ⭐ รายการเสียงทุกเล่มที่เก็บไว้ ⇒ พับไว้ ⇒ คนส่วนน้อยใช้ (ข้อ 1.4) -->
@@ -219,7 +221,7 @@ onBeforeUnmount(() => ตัวหยุด?.abort())
       <ul v-else>
         <li v-for="x in รายการ" :key="x.คำนำ" data-เล่มที่เก็บ>
           <span>{{ x.ชื่อ }}<template v-if="x.ไบต์"> · {{ เติมคำ(คำ.ขนาดในรายการ, { MB: แสดงMB(x.ไบต์) }) }}</template><template v-if="!x.ครบ"> · {{ คำ.ไม่ครบในรายการ }}</template></span>
-          <button type="button" class="pk-ปุ่มเก็บเสียง" :aria-label="`${คำ.ลบ} ${x.ชื่อ}`" @click="ลบจากรายการ(x)">{{ คำ.ลบ }}</button>
+          <Button type="button" class="pk-ปุ่มเก็บเสียง" :aria-label="`${คำ.ลบ} ${x.ชื่อ}`" @click="ลบจากรายการ(x)">{{ คำ.ลบ }}</Button>
         </li>
       </ul>
     </details>
