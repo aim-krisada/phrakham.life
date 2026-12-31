@@ -16,13 +16,17 @@
 //   ⇒ เว็บรุ่น 2 ที่รากโดเมนมี `/sw.js` ขอบเขต `/` ของมันเอง ⇒ ของเราขอบเขตแคบกว่า (`/v3/`) ⇒ เบราว์เซอร์เลือกของเราในหน้า `/v3/`
 //   ⇒ แคชตั้งชื่อตามฐาน ⇒ ⛔ ปนกับรุ่นอื่นที่อยู่โดเมนเดียวกัน ⇒ ⛔ ลบแคชที่ไม่ได้ขึ้นต้น `phrakham-` ของฐานนี้
 //
-// ⛔ **ไม่แตะ** ⇒ คำขอข้ามโดเมน (เสียงข้อบน GitHub Pages) · `story-audio/` · `audio/` · คำขอที่ไม่ใช่ GET · คำขอช่วงไบต์
+// ⛔ **ไม่แตะ** ⇒ คำขอข้ามโดเมน · `story-audio/` · `audio/` · คำขอที่ไม่ใช่ GET · คำขอช่วงไบต์
+//   ⇒ ⭐ **ยกเว้นเสียงข้อที่ผู้อ่านกดเก็บไว้แล้ว** (31 ธ.ค. 2569 ⇒ ข้อเสนอ `docs/ผลปรึกษา/28-เก็บไว้ในเครื่อง.md` รอบ 1) ⇒ ดู `ตอบเสียง` ข้างล่าง
 // ⭐ ตัวเฝ้าคือ `tools/ด่านออฟไลน์.mjs` ⇒ ตำแหน่งที่ด่านโหมดพิสูจน์แทนคำ ⇒ จดไว้ข้างบรรทัดนั้น ⇒ เปลี่ยนชื่อต้องแก้ด่านด้วย
 
 const ราก = new URL(self.registration.scope).pathname // '/v3/' · '/phrakham/'
 const ป้ายฐาน = ราก.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'ราก'
 const แคชตัวบท = 'phrakham-ตัวบท-v1--' + ป้ายฐาน
 const แคชที่เปิด = 'phrakham-ที่เปิด-v1--' + ป้ายฐาน
+// ⭐ เสียงที่ผู้อ่านกดเก็บเองทีละเล่ม ⇒ หน้าเว็บเป็นคนเก็บ (`app/utils/เก็บเสียง.ts` ⇒ `ชื่อแคชเสียง` ตั้งชื่อแบบเดียวกัน)
+//   ⇒ ⛔⛔ **ของที่คนกดเก็บ ตัวช่วยต้องไม่ลบเอง** ⇒ ตอนเข้าแทนจึงเว้นแคชนี้ไว้เหมือนแคชตัวบท
+const แคชเสียง = 'phrakham-เสียง-v1--' + ป้ายฐาน
 const ของเรา = (ชื่อ) => ชื่อ.startsWith('phrakham-') && ชื่อ.endsWith('--' + ป้ายฐาน)
 
 const ที่อยู่ = (ทาง) => new URL(ราก + ทาง, self.location.origin).href
@@ -138,8 +142,61 @@ async function ที่เก็บก่อน(event, url, ทาง, จด) 
   return res
 }
 
+// ---- เสียงที่เก็บไว้ ⇒ ตอบจากเครื่อง --------------------------------------------------------------
+// ⭐⭐ **ดักเฉพาะไฟล์เสียงข้อบน GitHub Pages ของเรา และเฉพาะเมื่อเครื่องนี้มีเสียงที่เก็บไว้**
+//   ⇒ คนที่ไม่เคยกดเก็บ ⇒ `มีเสียงเก็บ` = false ⇒ คำขอวิ่งตรงไปเน็ตเหมือนเดิมทุกไบต์
+//   ⇒ ตัวช่วยเพิ่งตื่น ยังไม่รู้ (`undefined`) ⇒ ดักไว้ก่อน ⇒ ⛔ พลาดข้อแรกตอนเปิดแอปแบบไม่มีเน็ต
+//   ⇒ ไม่มีในเครื่อง ⇒ ส่งคำขอเดิมไปเน็ต
+// ⭐⭐ **ตอบช่วงไบต์เอง** ⇒ Safari บน iPhone ขอเสียงเป็นช่วง (`Range`) และต้องได้ 206 ⇒ ตอบไฟล์ทั้งก้อนแล้วเล่นไม่ได้
+const เป็นเสียงข้อ = (url) => url.hostname === 'aim-krisada.github.io' && /^\/phrakham-audio-[^/]+\/[^/]+\.mp3$/.test(url.pathname)
+let มีเสียงเก็บ
+async function ดูว่ามีเสียงเก็บ() {
+  try {
+    มีเสียงเก็บ = (await caches.has(แคชเสียง)) && (await (await caches.open(แคชเสียง)).keys()).length > 0
+  } catch {
+    มีเสียงเก็บ = false
+  }
+}
+ดูว่ามีเสียงเก็บ()
+
+async function ตอบเสียง(req, url) {
+  let ได้ = null
+  try {
+    ได้ = await (await caches.open(แคชเสียง)).match(url.href, ตรงตัว)
+  } catch {
+    /* ที่เก็บถูกปิด */
+  }
+  if (!ได้) return fetch(req)
+  const ช่วง = req.headers.get('range')
+  if (!ช่วง) return ได้
+  const ก้อน = await ได้.blob()
+  const m = /^bytes=(\d*)-(\d*)$/.exec(ช่วง.trim())
+  const ยาว = ก้อน.size
+  let ต้น = m && m[1] ? Number(m[1]) : 0
+  let ปลาย = m && m[2] ? Number(m[2]) : ยาว - 1
+  if (m && !m[1] && m[2]) {
+    ต้น = Math.max(0, ยาว - Number(m[2]))
+    ปลาย = ยาว - 1
+  }
+  ปลาย = Math.min(ปลาย, ยาว - 1)
+  if (!m || ต้น > ปลาย) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${ยาว}` } })
+  return new Response(ก้อน.slice(ต้น, ปลาย + 1), {
+    status: 206,
+    headers: {
+      'content-type': ได้.headers.get('content-type') || 'audio/mpeg',
+      'content-range': `bytes ${ต้น}-${ปลาย}/${ยาว}`,
+      'content-length': String(ปลาย - ต้น + 1),
+      'accept-ranges': 'bytes',
+    },
+  })
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request
+  if (req.method === 'GET' && มีเสียงเก็บ !== false) {
+    const u = new URL(req.url)
+    if (เป็นเสียงข้อ(u)) return event.respondWith(ตอบเสียง(req, u))
+  }
   if (req.method !== 'GET' || req.headers.has('range')) return
   const url = new URL(req.url)
   if (url.origin !== self.location.origin || !url.pathname.startsWith(ราก)) return
@@ -175,7 +232,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const ชื่อทั้งหมด = await caches.keys()
-      await Promise.all(ชื่อทั้งหมด.filter((n) => ของเรา(n) && n !== แคชตัวบท && n !== แคชที่เปิด).map((n) => caches.delete(n)))
+      await Promise.all(ชื่อทั้งหมด.filter((n) => ของเรา(n) && n !== แคชตัวบท && n !== แคชที่เปิด && n !== แคชเสียง).map((n) => caches.delete(n)))
       await self.clients.claim()
       await ล้าง_nuxtเก่าในที่เปิด()
       บอก({ เข้าแทน: true })
@@ -441,6 +498,8 @@ const ทำตามคิว = (งาน) => (คิวสมุด = คิ�
 
 let งานที่วิ่ง = null
 self.addEventListener('message', (event) => {
+  // ⭐ หน้าเว็บเก็บหรือลบเสียง ⇒ ดูใหม่ว่ายังมีเสียงในเครื่องไหม
+  if (event.data && event.data.type === 'phrakham-เสียงเปลี่ยน') return event.waitUntil(ดูว่ามีเสียงเก็บ())
   if (!event.data || event.data.type !== 'phrakham-เก็บทั้งเล่ม') return
   if (!งานที่วิ่ง)
     งานที่วิ่ง = ทำตามคิว(เก็บรอบหนึ่ง)
