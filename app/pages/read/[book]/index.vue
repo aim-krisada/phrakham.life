@@ -32,7 +32,7 @@ const { data: ของเล่ม } = await useAsyncData(`เล่ม:${ร�
 
 // ⛔ ไม่มีเล่มนี้ = 404 จริง ⛔ ไม่ใช่หน้าเปล่าที่ดูเหมือนใช้ได้
 if (!ของเล่ม.value?.เล่ม.บทที่มี.length) {
-  throw createError({ statusCode: 404, statusMessage: `ไม่มีเล่ม ${รหัสเล่ม}`, fatal: true })
+  throw createError({ statusCode: 404, statusMessage: `ไม่มีหนังสือ ${รหัสเล่ม}`, fatal: true })
 }
 const บทเริ่ม = ของเล่ม.value.เล่ม.บทที่มี[0]!
 </script>
