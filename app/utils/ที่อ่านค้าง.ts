@@ -71,12 +71,20 @@ export function จดว่ามาจากปุ่ม(ที่อยู่
   }
 }
 
+/** ⭐ ที่อยู่ในรูปที่เทียบกันได้ ⇒ ตัดทับปิดท้ายของทาง
+ *  ⛔ เว็บจริงดีด `/read/ROM?c=8` ไป `/read/ROM/?c=8` (301) ⇒ เทียบตรง ๆ ไม่ตรง ⇒ หน้าไม่รู้ว่ามาจากปุ่ม (เจอบนเว็บจริง 1 ม.ค. 2570) */
+function ทางเทียบได้(ที่อยู่: string): URL {
+  const u = new URL(ที่อยู่, location.href)
+  u.pathname = u.pathname.replace(/\/+$/, '')
+  return u
+}
+
 /** หน้าอ่านถามตอนเปิด ⇒ ใช่ ⇒ ลบทิ้งทันที ⇒ โหลดซ้ำหรือเปิดลิงก์อื่นทีหลัง ⛔ นับว่ามาจากปุ่ม */
 export function รับว่ามาจากปุ่ม(ที่อยู่ตอนนี้: string): boolean {
   try {
     const จด = sessionStorage.getItem(กุญแจมาจากปุ่ม)
     sessionStorage.removeItem(กุญแจมาจากปุ่ม)
-    return !!จด && new URL(จด, location.href).href === new URL(ที่อยู่ตอนนี้, location.href).href
+    return !!จด && ทางเทียบได้(จด).href === ทางเทียบได้(ที่อยู่ตอนนี้).href
   } catch {
     return false
   }
@@ -85,8 +93,8 @@ export function รับว่ามาจากปุ่ม(ที่อยู
 /** ⭐ ยืนอยู่ที่ที่ค้างไว้แล้ว (เล่มเดียวกัน บทเดียวกัน) ⇒ ปุ่มไม่ต้องโผล่ ⇒ ⛔ ปุ่มที่กดแล้วไม่ไปไหน */
 export function อยู่ที่ค้างแล้ว(ท: ที่ค้าง, ที่อยู่ตอนนี้: string): boolean {
   try {
-    const ก = new URL(ท.ที่อยู่, location.href)
-    const น = new URL(ที่อยู่ตอนนี้, location.href)
+    const ก = ทางเทียบได้(ท.ที่อยู่)
+    const น = ทางเทียบได้(ที่อยู่ตอนนี้)
     return ก.pathname === น.pathname && ก.searchParams.get('c') === น.searchParams.get('c')
   } catch {
     return false
