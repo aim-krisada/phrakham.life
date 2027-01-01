@@ -26,7 +26,7 @@ function แทรก([ป้าย, ที่]) {
     const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
     // หน้าแรก คนเคยอ่าน
     await p.goto('https://phrakham.life/', { waitUntil: 'networkidle' });
-    await p.evaluate(() => { const x = document.querySelector('button[aria-label="ปิดกล่องติดตั้งแอพ"]'); x && x.click() });
+    await p.evaluate(() => { const x = document.querySelector('button[aria-label="ปิดกล่องติดตั้งแอป"]'); x && x.click() });
     await p.waitForTimeout(400);
     await p.screenshot({ path: `${ออก}/หน้าแรก-คนใหม่-${ชื่อ}.png` });
     console.log(await p.evaluate(แทรก, [ป้าย, ที่]));
