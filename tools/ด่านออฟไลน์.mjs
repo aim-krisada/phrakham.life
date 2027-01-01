@@ -512,6 +512,33 @@ async function ฉากแอป(พัง) {
     const ขอ = await แท็บ.evaluate(() => window.__นับขอถาวร)
     if (!ขอ) ตก.push('⑩ เปิดเป็นแอปแล้ว ⛔ ขอที่เก็บถาวร (navigator.storage.persist) ⇒ เครื่องลบตัวบทที่เก็บไว้ทิ้งได้เอง')
 
+    // ⭐ รอบ 3 ของ `docs/ผลปรึกษา/28-เก็บไว้ในเครื่อง.md` ⇒ ติดตั้งใหม่เก็บแค่ TCV ⇒ ข้อ ④ ⑧ ต้องการฉบับอื่นด้วย
+    //   ⇒ ติ๊กครบ 5 ฉบับที่หน้าเก็บไว้ในเครื่อง **ผ่านหน้าจอจริง** ⇒ ได้ตรวจทางที่คนใช้ไปในตัว
+    //   ⇒ ตรวจหน้านั้นละเอียดที่ `tools/ด่านหน้าเก็บไว้ในเครื่อง.mjs`
+    {
+      await แท็บ.goto(ตัวกลาง.ที่ + '/storage')
+      const ฉบับอื่น = ['THKJV', 'WEB', 'KJV', 'LSV']
+      try {
+        for (const ฉ of ฉบับอื่น) {
+          const ช่อง = แท็บ.locator(`li[data-ฉบับ="${ฉ}"] input[type=checkbox]`)
+          await ช่อง.waitFor({ timeout: 20000 })
+          // ⭐ ⛔ `check()` ⇒ หน้าคืนติ๊กก่อนแล้วค่อยติ๊กตามสถานะ ⇒ playwright นึกว่ากดไม่ติด ⇒ กดแล้วรอแถวเปลี่ยนสถานะแทน
+          if (!(await ช่อง.isChecked())) await ช่อง.click()
+          await แท็บ.waitForFunction((ฉ) => document.querySelector(`li[data-ฉบับ="${ฉ}"]`)?.dataset.สถานะ !== 'ไม่เลือก', ฉ, { timeout: 20000 })
+        }
+        await แท็บ.waitForFunction(
+          () => document.querySelectorAll('li[data-ฉบับ][data-สถานะ="เก็บแล้ว"]').length === 5,
+          null,
+          { timeout: รอเก็บนานสุด },
+        )
+      } catch (เหตุ) {
+        const สถานะ = await แท็บ
+          .$$eval('li[data-ฉบับ]', (ล) => ล.map((x) => `${x.dataset.ฉบับ}=${x.dataset.สถานะ}`).join(' '))
+          .catch(() => '?')
+        ตก.push(`③ ติ๊กครบ 5 ฉบับที่หน้าเก็บไว้ในเครื่องแล้ว ⛔ เก็บครบ ⇒ ${สถานะ} ⇒ ${String(เหตุ.message).split('\n')[0]}`)
+      }
+    }
+
     // ⑤ ตอนมีเน็ต ⇒ เปิดมาระโก 10 ภาษาเดิม ⇒ กดคำแรก
     const ที่ภาษาเดิม = ตัวกลาง.ที่ + '/read/MRK?c=10&t=TCV,SBLGNT'
     await แท็บ.goto(ที่ภาษาเดิม)

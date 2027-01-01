@@ -423,6 +423,8 @@ export default defineNuxtConfig({
         '/sources',
         // ⭐ หน้าเกี่ยวกับเรา (ใบ https://aimgit.aimagin.com/v3/phrakham/-/issues/172) ⇒ เจ้าของที่อยู่คือ `content/เกี่ยวกับเรา.md`
         '/about',
+        // ⭐ หน้า *เก็บไว้ในเครื่อง* (รอบ 3 ของข้อเสนอ 28) ⇒ เจ้าของคือ `app/pages/storage.vue`
+        '/storage',
         '/read',
         // ⛔ **หน้า `/listen` ถูกถอดแล้ว** (ใบงาน https://aimgit.aimagin.com/v3/phrakham/-/issues/101)
         //   ⇒ ปุ่มเล่นอยู่บนหน้าอ่าน ⇒ ⛔ ไม่มีทางพาที่อยู่เก่าไปไหน ⇒ พี่เอมเคาะว่า *"ตัด ไม่เคยใช้จริง"*

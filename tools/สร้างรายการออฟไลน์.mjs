@@ -39,6 +39,8 @@ export const ชื่อรายการ = 'offline.json'
 export function ต้องเก็บล่วงหน้า(ทาง) {
   if (/^(index\.html|200\.html|404\.html|_payload\.json|favicon\.ico|manifest\.webmanifest|pk-fontsize\.js)$/.test(ทาง)) return true
   if (/^read\/(index\.html|_payload\.json)$/.test(ทาง)) return true
+  // ⭐ หน้า *เก็บไว้ในเครื่อง* ⇒ ⛔ มีเน็ตก็ต้องเปิดดู/ลบของได้
+  if (/^storage\/(index\.html|_payload\.json)$/.test(ทาง)) return true
   if (/^read\/[^/]+\/(index\.html|_payload\.json)$/.test(ทาง)) return true
   if (/^api\/(books|paragraphs|audio)\.json$/.test(ทาง)) return true
   if (/^api\/(chapter-v|book)\//.test(ทาง)) return true

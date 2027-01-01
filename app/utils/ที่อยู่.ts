@@ -43,6 +43,11 @@ export function ที่อยู่หน้าเกี่ยวกับเ�
   return ฐาน() + 'about'
 }
 
+/** ที่อยู่ของหน้า *เก็บไว้ในเครื่อง* (รอบ 3 ของข้อเสนอ 28) ⇒ เจ้าของหน้าคือ `app/pages/storage.vue` */
+export function ที่อยู่หน้าเก็บไว้ในเครื่อง(): string {
+  return ฐาน() + 'storage'
+}
+
 /** ที่อยู่ของหน้าเล่าประสบการณ์ (หน้ารวมบทความ) ⇒ ทางเดียวกับรุ่น 2 (`reflections/`)
  *  (ใบ https://aimgit.aimagin.com/v3/phrakham/-/issues/177 ⇒ แทน `reflections/index.html` ของเว็บเดิมในเมนู) */
 export function ที่อยู่หน้าเล่าประสบการณ์(): string {
