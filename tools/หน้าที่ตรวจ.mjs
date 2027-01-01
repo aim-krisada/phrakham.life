@@ -289,6 +289,18 @@ export async function เฝ้าข้อผิดพลาด(บริบท
     window.__pkข้อผิดพลาด = []
     addEventListener('error', (e) => window.__pkข้อผิดพลาด.push(`${e.message} @${(e.filename || '').split('/').pop()}:${e.lineno}`))
     addEventListener('unhandledrejection', (e) => window.__pkข้อผิดพลาด.push(`promise: ${e.reason?.message || e.reason}`))
+    // ⭐ 1 ม.ค. 2570 ⇒ ไฟล์โค้ดที่โหลดไม่ได้ ⇒ เหตุการณ์ `error` ยิงที่ตัว `<script>` `<link>` เท่านั้น ⛔ ไม่ลอยขึ้นถึง window
+    //   ⇒ ตัวฟังข้างบนจึงไม่เคยเห็น ⇒ ฟังขาลง (capture) ⇒ จดว่าไฟล์ไหน
+    window.__pkโหลดไม่ได้ = []
+    addEventListener(
+      'error',
+      (e) => {
+        const ตัว = e.target
+        if (ตัว && ตัว !== window && ตัว.tagName)
+          window.__pkโหลดไม่ได้.push(`${ตัว.tagName.toLowerCase()}${ตัว.rel ? '/' + ตัว.rel : ''} ${(ตัว.src || ตัว.href || '').split('/').pop()} @${Math.round(performance.now())}`)
+      },
+      true,
+    )
     // ⭐ คำขอที่ยังไม่ได้คำตอบ (ท่อ 44993741873 ⇒ ไฟล์โค้ดครบ ไม่มีข้อผิดพลาด แต่ Vue ไม่ติด ⇒ สงสัยว่ารอคำขอที่ค้าง)
     //   ⇒ `performance` เห็นแค่ที่จบแล้ว ⇒ ห่อ `fetch` จดตอนเริ่ม ลบตอนจบ ⇒ ที่เหลือคือที่ค้าง
     window.__pkค้าง = new Map()
@@ -308,8 +320,43 @@ export async function เฝ้าข้อผิดพลาด(บริบท
   const จบ = (r) => ค้าง.delete(r)
   บริบท.on('request', (r) => ค้าง.set(r, Date.now()))
   บริบท.on('requestfinished', จบ)
-  บริบท.on('requestfailed', จบ)
+  // ⭐ 1 ม.ค. 2570 ⇒ คำขอที่ล้มหรือได้คำตอบไม่ใช่ 2xx ⇒ จดไว้ทั้งบริบท ⇒ ตอนค้างดึงเฉพาะของหน้าที่ค้าง
+  const ล้ม = []
+  // ⭐ คำขอของตัวช่วยออฟไลน์ ⛔ มีกรอบ ⇒ `frame()` โยน ⇒ นับเป็นของทุกหน้า (null)
+  const หน้าของ = (r) => {
+    try {
+      return r.frame().page()
+    } catch {
+      return null
+    }
+  }
+  const ชื่อ = (r) => {
+    try {
+      return decodeURIComponent(new URL(r.url()).pathname).slice(-50)
+    } catch {
+      return r.url().slice(-50)
+    }
+  }
+  บริบท.on('requestfailed', (r) => {
+    จบ(r)
+    ล้ม.push({ หน้า: หน้าของ(r), บอก: `${r.serviceWorker() ? 'sw ' : ''}${r.resourceType()} ${ชื่อ(r)} ล้ม ${r.failure()?.errorText}` })
+  })
+  บริบท.on('response', (r) => {
+    if (r.status() < 400) return
+    const q = r.request()
+    ล้ม.push({ หน้า: หน้าของ(q), บอก: `${q.serviceWorker() ? 'sw ' : ''}${q.resourceType()} ${ชื่อ(q)} ได้ ${r.status()}` })
+  })
   คำขอค้างของบริบท.set(บริบท, ค้าง)
+  คำขอล้มของบริบท.set(บริบท, ล้ม)
+}
+
+const คำขอล้มของบริบท = new WeakMap()
+
+function คำขอล้มของหน้า(แท็บ) {
+  const ล้ม = คำขอล้มของบริบท.get(แท็บ.context())
+  if (!ล้ม) return 'ไม่ได้เฝ้า'
+  const ของหน้า = ล้ม.filter((x) => x.หน้า === แท็บ || x.หน้า === null).map((x) => x.บอก)
+  return ของหน้า.length ? ของหน้า.slice(-6).join(' , ') : 'ไม่มี'
 }
 
 const คำขอค้างของบริบท = new WeakMap()
@@ -399,6 +446,17 @@ export async function สภาพตอนค้าง(แท็บ) {
             : 'ไม่ได้เฝ้า'
         }`,
         `ข้อผิดพลาด ${(window.__pkข้อผิดพลาด || []).slice(0, 3).join(' | ') || (window.__pkข้อผิดพลาด ? 'ไม่มี' : 'ไม่ได้เฝ้า')}`,
+        // ⭐ 1 ม.ค. 2570 ⇒ ไฟล์โค้ดที่โหลดไม่ได้ (ยิง error ที่ตัว element) ⇒ ⛔ ขึ้นในช่องข้อผิดพลาดข้างบน
+        `ไฟล์ที่โหลดไม่ได้ ${(window.__pkโหลดไม่ได้ || []).slice(0, 5).join(' , ') || (window.__pkโหลดไม่ได้ ? 'ไม่มี' : 'ไม่ได้เฝ้า')}`,
+        // ⭐ ไฟล์โค้ดที่โหลดมาแล้ว แต่ได้คำตอบแปลก ⇒ สถานะไม่ใช่ 200 · ชนิดไม่ใช่ JS · ขนาด 0
+        `ไฟล์โค้ดที่คำตอบแปลก ${
+          performance
+            .getEntriesByType('resource')
+            .filter((e) => /\/_nuxt\/[^/]+\.js$/.test(e.name))
+            .filter((e) => e.responseStatus !== 200 || (e.contentType && !/javascript/.test(e.contentType)) || e.decodedBodySize === 0)
+            .map((e) => `${e.name.split('/').pop()} ${e.responseStatus} ${e.contentType || '-'} ${e.decodedBodySize}B ${e.initiatorType}${e.workerStart > 0 ? ' ผ่านตัวช่วย' : ''}`)
+            .join(' , ') || 'ไม่มี'
+        }`,
         // ⭐ 23 พ.ย. 2569 ⇒ ข้อผิดพลาดที่ Nuxt จับไว้เอง (ไม่ขึ้น window.onerror) ⇒ จดโดย `app/plugins/00.จดข้อผิดพลาด.client.ts`
         `เริ่มเว็บถึง ${(window.__pkขั้นเริ่ม || []).join(' > ') || 'ยังไม่ถึงตัวเสริมแรก'}`,
         `ข้อผิดพลาดที่ Nuxt จับไว้ ${(window.__pkข้อผิดพลาดแอป || []).slice(0, 3).join(' | ') || (window.__pkข้อผิดพลาดแอป ? 'ไม่มี' : 'ตัวจดยังไม่เริ่ม')}`,
@@ -406,7 +464,7 @@ export async function สภาพตอนค้าง(แท็บ) {
     })
     const ได้ = await Promise.race([ถาม, new Promise((r) => setTimeout(() => r(ไม่ตอบ), 5000))])
     const ในหน้า = ได้ === ไม่ตอบ ? '⛔ หน้าไม่ตอบใน 5 วินาที ⇒ โค้ดในหน้าวิ่งค้างอยู่ (เธรดหลักไม่ว่าง)' : ได้
-    return ในหน้า + ` · คำขอค้างฝั่งเบราว์เซอร์ ${ฝั่งเบราว์เซอร์} · ${await สภาพตัวช่วย(แท็บ)}`
+    return ในหน้า + ` · คำขอค้างฝั่งเบราว์เซอร์ ${ฝั่งเบราว์เซอร์} · คำขอที่ล้มหรือไม่ใช่ 2xx ${คำขอล้มของหน้า(แท็บ)} · ${await สภาพตัวช่วย(แท็บ)}`
   } catch (เหตุ) {
     return `อ่านสภาพไม่ได้ (${เหตุ.message})`
   }
