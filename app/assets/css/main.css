@@ -3647,14 +3647,21 @@ section.pk-คำใต้แถว {
 }
 /* ⭐ พี่เอมอนุมัติ 1 ม.ค. 2570 ⇒ ลูกศรบอกว่าแถวนี้กดกางได้ (NN/g Menu-Design Checklist ⇒ ของที่มีข้างในต้องมีลูกศร)
      ⇒ `display: inline-flex` ทำให้ลูกศรเดิมของเบราว์เซอร์หาย ⇒ วาดเอง ⇒ พับชี้ขวา · กางชี้ลง
-     ⇒ ⛔ ให้โปรแกรมอ่านหน้าจออ่านลูกศร (`/ ''`) ⇒ สภาพกาง/พับบอกเองอยู่แล้วที่ `details` */
+     ⇒ ⭐ วาดด้วยเส้นขอบ ⛔ ตัวอักษร ▸ ⇒ ฟอนต์ที่เราฝากมากับเว็บไม่มีตัวนี้ ⇒ เครื่องจะหยิบฟอนต์ของมันเอง (ด่านฟอนต์มากับเว็บจับได้)
+     ⇒ ⛔ มีตัวหนังสือ ⇒ โปรแกรมอ่านหน้าจอไม่อ่านลูกศร ⇒ สภาพกาง/พับบอกเองอยู่แล้วที่ `details` */
 .pk-รายการเก็บเสียง > summary::before {
-  content: '▸' / '';
-  display: inline-block;
+  content: '';
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline: 0.1em 0.15em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: -45deg;
   transition: rotate 0.15s;
 }
 .pk-รายการเก็บเสียง[open] > summary::before {
-  rotate: 90deg;
+  rotate: 45deg;
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-รายการเก็บเสียง > summary::before {
