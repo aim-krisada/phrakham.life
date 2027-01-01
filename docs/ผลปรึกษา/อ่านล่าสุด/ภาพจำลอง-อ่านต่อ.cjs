@@ -19,7 +19,7 @@ function แทรก([ป้าย, ที่]) {
   หัว.after(a);
   return 'ok';
 }
-const ปิดการ์ด = () => { const x = document.querySelector('button[aria-label="ปิดกล่องติดตั้งแอพ"]'); x && x.click(); };
+const ปิดการ์ด = () => { const x = document.querySelector('button[aria-label="ปิดกล่องติดตั้งแอป"]'); x && x.click(); };
 (async () => {
   const b = await chromium.launch();
   for (const [ชื่อ, w, h] of [['มือถือ', 375, 812], ['คอม', 1280, 800]]) {
