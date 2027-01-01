@@ -382,9 +382,17 @@ export async function เฝ้าข้อผิดพลาด(บริบท
         const x = ขอ.get(e.requestId)
         if (x) x.ตอบ = `${e.response.status}${e.response.fromServiceWorker ? ' จากตัวช่วย' : ''} ${Date.now() - x.t}ms`
       })
+      s.on('Network.loadingFinished', (e) => {
+        const x = ขอ.get(e.requestId)
+        if (x) x.จบ = `ครบ ${Date.now() - x.t}ms`
+      })
       s.on('Network.loadingFailed', (e) => {
         const x = ขอ.get(e.requestId)
-        if (x) ล้มละเอียด.push({ หน้า: p, บอก: `${x.ชื่อ} ผู้ขอ ${x.ผู้ขอ} ⇒ ${x.ตอบ || 'ยังไม่ได้คำตอบ'} ⇒ ล้ม ${e.errorText}${e.canceled ? ' (เบราว์เซอร์ยกเลิก)' : ''}${e.blockedReason ? ' กัน ' + e.blockedReason : ''} หลังขอ ${Date.now() - x.t}ms` })
+        if (!x) return
+        x.จบ = `ล้ม ${e.errorText}${e.canceled ? ' (เบราว์เซอร์ยกเลิก)' : ''} ${Date.now() - x.t}ms`
+        // ⭐ ไฟล์เดียวกันถูกขอกี่ครั้งในหน้านี้ ⇒ ตัวสแกนล่วงหน้ากับตัวแยก HTML ขอซ้อนกันไหม ⇒ ตัวไหนรอด
+        const ทุกครั้ง = [...ขอ.values()].filter((y) => y.ชื่อ === x.ชื่อ).map((y) => `[${y.ผู้ขอ} ${y.ตอบ || 'ไม่ได้คำตอบ'} ${y.จบ || 'ยังไม่จบ'}]`)
+        ล้มละเอียด.push({ หน้า: p, บอก: `${x.ชื่อ} ขอ ${ทุกครั้ง.length} ครั้ง ${ทุกครั้ง.join(' ')}${e.blockedReason ? ' กัน ' + e.blockedReason : ''}` })
       })
       await s.send('Network.enable')
     } catch {
@@ -458,9 +466,9 @@ async function สภาพตัวช่วย(แท็บ) {
               (ส.ตอบแล้ว
                 ? ` · ไฟล์โค้ดที่ตอบแล้ว ${
                     ส.ตอบแล้ว
-                      .filter((x) => /^_nuxt\/[^/]+\.js$/.test(x.ทาง))
-                      .slice(-8)
-                      .map((x) => `${x.ทาง.slice(6)} ${x.ขั้น} ${x.ผล} ${x.ใช้}ms ${อายุ(x.ตั้งแต่)}ก่อน`)
+                      .filter((x) => /^_nuxt\/[^/]+\.js$/.test(x.ทาง) && ส.ตอนนี้ - x.ตั้งแต่ < 40000)
+                      .slice(-20)
+                      .map((x) => `${x.ทาง.slice(6, 14)} ${x.ผล} ${x.ใช้}ms ${อายุ(x.ตั้งแต่)}`)
                       .join(' , ') || 'ไม่มี'
                   }`
                 : '')
