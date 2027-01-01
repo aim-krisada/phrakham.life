@@ -13,6 +13,6 @@ export default defineEventHandler((event) => {
   const รหัส = (getRouterParam(event, 'book') || '').replace(/\.json$/, '')
   const ผล = ข้อมูลเล่ม(รหัส)
   // ⛔ **ไม่มีเล่มนั้น = 404 จริง** ⛔ ไม่ใช่คืนของว่างที่ดูเหมือนใช้ได้
-  if (!ผล) throw createError({ statusCode: 404, statusMessage: `ไม่มีเล่ม ${รหัส}` })
+  if (!ผล) throw createError({ statusCode: 404, statusMessage: `ไม่มีหนังสือ ${รหัส}` })
   return ผล
 })

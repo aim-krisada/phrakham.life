@@ -86,11 +86,16 @@ const ปุ่มที่ต้องเป็น = 'เมนู'
 // ⭐ รอบ 7 (ใบ https://aimgit.aimagin.com/v3/phrakham/-/issues/177 ⇒ เมนู *เล่าประสบการณ์* ไปหน้าของเว็บนี้ ⇒ วันที่รุ่น 2 ปิด ลิงก์เดิมจะตาย)
 //   ⇒ `เล่า: true` ⇒ หน้าเล่าประสบการณ์ของเว็บนี้ (/reflections) ⇒ บนหน้าตัวเอง ⇒ ตัวหนังสือติด `aria-current`
 //   ⇒ ⚠️ รอบ 6 ⇒ `ทาง: 'reflections/index.html'` ของเว็บเดิม ⇒ เปลี่ยนโดยเจตนา ⛔ ผ่อน ⇒ กลับไปเว็บเดิมเมื่อไร ⇒ ② แดง
+// ⭐ รอบ 8 (พี่เอมอนุมัติ 1 ม.ค. 2570 *"อนุมัติเมนูและคำ"*) ⇒ เลิกหัวกลุ่ม *เกี่ยวกับเรา* ⇒ แบ่งเป็น 3 กลุ่มใต้เส้นคั่น
+//   ⇒ `แยก: true` ⇒ รายการแรกของกลุ่มใหม่ ⇒ ต้องเป็นลิงก์แรกของ `ul.pk-กลุ่มถัดไปในเมนู` (กลุ่มที่ตาเห็นต้องเป็นกลุ่มในโค้ด SC 1.3.1)
+//   ⇒ `เก็บ: true` ⇒ หน้า *อ่านและฟังตอนไม่มีเน็ต* (/storage) ⇒ ท้ายสุด ⇒ **ทุกคนเห็น** ติดตั้งแอปหรือยังก็ตาม
+//   ⇒ ⚠️ รอบ 7 ⇒ เกี่ยวกับเรา › (เกี่ยวกับเรา · แหล่งข้อมูล) และหน้าเก็บไว้ในเครื่องเห็นเฉพาะคนที่ติดตั้งแล้ว
 const เมนูที่ต้องเป็น = [
   { คำ: 'เล่าประสบการณ์', เล่า: true },
   { คำ: 'เพลง', เพลง: true },
-  { คำ: 'เกี่ยวกับเรา', เกี่ยวกับ: true, กลุ่ม: 'เกี่ยวกับเรา' },
-  { คำ: 'แหล่งข้อมูล', แหล่ง: true, กลุ่ม: 'เกี่ยวกับเรา' },
+  { คำ: 'เกี่ยวกับเรา', เกี่ยวกับ: true, แยก: true },
+  { คำ: 'แหล่งข้อมูล', แหล่ง: true },
+  { คำ: 'อ่านและฟังตอนไม่มีเน็ต', เก็บ: true, แยก: true },
 ]
 // ⭐ รอบ 4 ⇒ *ความรู้ประกอบ* ซ่อน ⛔ ลบ ⇒ ข้อ ⓪ ตรวจว่าทั้ง 6 รายการยังอยู่ในไฟล์ถ้อยคำ ⇒ เปิดกลับได้ที่สวิตช์จุดเดียว
 const ความรู้ประกอบที่เก็บไว้ = [
@@ -177,6 +182,7 @@ const ทางสารบัญ = ทางหน้าแรก + '/read'
 const ทางแหล่ง = ทางหน้าแรก + '/sources'
 const ทางเกี่ยวกับ = ทางหน้าแรก + '/about'
 const ทางเล่า = ทางหน้าแรก + '/reflections'
+const ทางเก็บ = ทางหน้าแรก + '/storage'
 const ชื่อเว็บ = 'พระคำ.ชีวิต'
 
 /** เปิดหน้า ⇒ ตัวอักษร 200% ผ่าน `pk-fs` แบบเดียวกับปุ่ม ก+ ⇒ รอโค้ดติด ฟอนต์ครบ */
@@ -335,6 +341,9 @@ const อ่านกล่อง = (แท็บ) =>
       const rr = a.getBoundingClientRect()
       const ul = a.closest('ul[aria-labelledby]')
       const หัว = ul ? document.getElementById(ul.getAttribute('aria-labelledby')) : null
+      // ⭐ รอบ 8 ⇒ ลิงก์แรกของกลุ่มที่มีเส้นคั่น ⇒ `ul.pk-กลุ่มถัดไปในเมนู` ก้อนบนสุดที่ลิงก์นี้อยู่
+      const ก้อน = a.closest('ul.pk-กลุ่มถัดไปในเมนู')
+      const ต้นกลุ่ม = !!ก้อน && ก้อน.querySelector('a, [aria-current]') === a
       const href = a.getAttribute('href')
       return {
         คำ: (a.textContent || '').replace(/\s+/g, ' ').trim(),
@@ -342,6 +351,7 @@ const อ่านกล่อง = (แท็บ) =>
         ทาง: href && !/^https?:/.test(href) ? new URL(href, location.href).pathname.replace(/\/+$/, '') : null,
         หน้านี้: a.getAttribute('aria-current') === 'page',
         กลุ่ม: หัว ? (หัว.textContent || '').trim() : '',
+        ต้นกลุ่ม,
         กว้าง: rr.width,
         สูง: rr.height,
         เห็น: a.getClientRects().length > 0,
@@ -433,15 +443,17 @@ async function ตรวจทุกจอ({ พัง, ที่อยู่, �
           if (ก.กล่อง.เมนูแอป) ตก.push(`② ${ป้าย} ⇒ ในกล่องมี role="menu"/"menuitem" ⛔ เมนูนำทางเป็นลิงก์ธรรมดา`)
           // ② คำ ลำดับ ที่อยู่ กลุ่ม
           // ⭐ รอบ 3 ⇒ ของในเว็บนี้เทียบด้วยทาง (`ทาง`) · หน้าที่เปิดอยู่ ⇒ “(หน้านี้)” ⇒ ของเว็บเดิมเทียบที่อยู่เต็ม
-          const ได้ = ก.ลิงก์.map((x) => `${x.กลุ่ม ? x.กลุ่ม + ' › ' : ''}${x.คำ} → ${x.หน้านี้ && !x.ลิงก์ ? '(หน้านี้)' : x.ทาง ?? x.href}`)
+          const ได้ = ก.ลิงก์.map((x) => `${x.ต้นกลุ่ม ? '— ' : ''}${x.กลุ่ม ? x.กลุ่ม + ' › ' : ''}${x.คำ} → ${x.หน้านี้ && !x.ลิงก์ ? '(หน้านี้)' : x.ทาง ?? x.href}`)
           const ต้อง = [
             `${ชื่อเว็บ} → ${หน้า.แรก ? '(หน้านี้)' : ทางหน้าแรก}`,
             // ⭐ รอบ 4 (ใบ #165 ⇒ ผู้ตรวจ 10 พ.ย. 2569) ⇒ ต้นแผงเหลือ อ่านพระคัมภีร์ ⇒ แหล่งข้อมูลอยู่ใต้หัวเกี่ยวกับเราที่เดียว ⇒ ⚠️ รอบ 3 ⇒ ต้นแผงมีแหล่งข้อมูลด้วย
             ...(กว้าง < เส้นจอกว้าง && !หน้า.อ่าน ? [`อ่านพระคัมภีร์ → ${ทางสารบัญ}`] : []),
             ...เมนูที่ต้องเป็น.map(
               (x) =>
-                `${x.กลุ่ม ? x.กลุ่ม + ' › ' : ''}${x.คำ} → ${
-                  x.เล่า
+                `${x.แยก ? '— ' : ''}${x.กลุ่ม ? x.กลุ่ม + ' › ' : ''}${x.คำ} → ${
+                  x.เก็บ
+                    ? ทางเก็บ
+                    : x.เล่า
                     ? หน้า.เล่า ? '(หน้านี้)' : ทางเล่า
                     : x.แหล่ง
                     ? หน้า.แหล่ง ? '(หน้านี้)' : ทางแหล่ง
@@ -584,7 +596,10 @@ const ของพัง = {
   ลำดับสลับ: { ข้อ: '②', จอ: [412], หน้า: [0], ก่อนโหลด: แทนเมื่อกาง(`(g) => { const ul = g.querySelector('ul.pk-รายการเมนูเว็บเดิม:not(.pk-ลิงก์หลักในเมนู)'); ul.append(ul.children[0]) }`) },
   ที่อยู่ผิด: { ข้อ: '②', จอ: [1280], หน้า: [2], ก่อนโหลด: แทนเมื่อกาง(`(g) => { const a = [...g.querySelectorAll('a')].find((x) => x.textContent.trim() === 'เกี่ยวกับเรา'); a.setAttribute('href', 'https://phrakham.life/about') }`) },
   เพลงไปเว็บเดิม: { ข้อ: '②', จอ: [768], หน้า: [1], ก่อนโหลด: แทนเมื่อกาง(`(g) => { const a = [...g.querySelectorAll('a')].find((x) => x.textContent.trim() === 'เพลง'); a.setAttribute('href', 'https://phrakham.life/pleng.html') }`) },
-  ไม่มีหัวกลุ่ม: { ข้อ: '②', จอ: [375], หน้า: [1], ก่อนโหลด: แทนเมื่อกาง(`(g) => g.querySelector('ul ul').removeAttribute('aria-labelledby')`) },
+  // ⚠️ รอบ 8 ⇒ เลิกหัวกลุ่มแล้ว ⇒ ของพังเดิม *ไม่มีหัวกลุ่ม* ⇒ กลายเป็น *กลุ่มไม่มีเส้นคั่น* ⇒ เกี่ยวกับเราไปรวมก้อนเดียวกับเพลง
+  กลุ่มไม่มีเส้นคั่น: { ข้อ: '②', จอ: [375], หน้า: [1], ก่อนโหลด: แทนเมื่อกาง(`(g) => g.querySelector('ul.pk-กลุ่มถัดไปในเมนู').classList.remove('pk-กลุ่มถัดไปในเมนู')`) },
+  // ② รอบ 8 ⇒ ลิงก์หน้า *อ่านและฟังตอนไม่มีเน็ต* หาย (กลับไปซ่อนจากคนที่ยังไม่ติดตั้ง) ⇒ ⛔ ต้องเห็นทุกคน
+  ลิงก์หน้าไม่มีเน็ตหาย: { ข้อ: '②', จอ: [1280], หน้า: [0], ก่อนโหลด: แทนเมื่อกาง(`(g) => g.querySelector('[data-แถว="เก็บไว้ในเครื่อง"]').closest('li').remove()`) },
   ชื่อไม่ตรงคำ: {
     ข้อ: '①',
     จอ: [1100],
@@ -630,7 +645,7 @@ const ของพัง = {
     จอ: [412],
     หน้า: [0],
     ก่อนโหลด: แทนเมื่อกาง(
-      `(g) => { const u = g.querySelector('.pk-ลิงก์หลักในเมนู'); const a = [...g.querySelectorAll('ul[aria-labelledby] a')].find((x) => x.textContent.trim() === 'แหล่งข้อมูล'); const li = document.createElement('li'); li.append(a.cloneNode(true)); u.append(li) }`,
+      `(g) => { const u = g.querySelector('.pk-ลิงก์หลักในเมนู'); const a = [...g.querySelectorAll('.pk-รายการเมนูเว็บเดิม:not(.pk-ลิงก์หลักในเมนู) a')].find((x) => x.textContent.trim() === 'แหล่งข้อมูล'); const li = document.createElement('li'); li.append(a.cloneNode(true)); u.append(li) }`,
     ),
     แบบ: /ที่หมายซ้ำ/,
   },
@@ -672,7 +687,7 @@ const ของพัง = {
     ข้อ: '②',
     จอ: [1280],
     หน้า: [0],
-    ก่อนโหลด: แทนเมื่อกาง(`(g) => [...g.querySelectorAll('ul[aria-labelledby] a')].find((x) => x.textContent.trim() === 'แหล่งข้อมูล').closest('li').remove()`),
+    ก่อนโหลด: แทนเมื่อกาง(`(g) => [...g.querySelectorAll('.pk-รายการเมนูเว็บเดิม:not(.pk-ลิงก์หลักในเมนู) a')].find((x) => x.textContent.trim() === 'แหล่งข้อมูล').closest('li').remove()`),
   },
   // ② ⇒ หน้าแหล่งข้อมูลเอง ⇒ รายการแหล่งข้อมูลในกลุ่มเป็นลิงก์วนกลับ ⛔ ตัวหนังสือติด aria-current
   แหล่งข้อมูลวนกลับ: {
@@ -680,7 +695,7 @@ const ของพัง = {
     จอ: [1280],
     หน้า: [2],
     ก่อนโหลด: แทนเมื่อกาง(
-      `(g) => { const s = g.querySelector('ul[aria-labelledby] [aria-current]'); const a = document.createElement('a'); a.className = s.className; a.href = location.pathname; a.textContent = s.textContent; s.replaceWith(a) }`,
+      `(g) => { const s = g.querySelector('.pk-รายการเมนูเว็บเดิม:not(.pk-ลิงก์หลักในเมนู) [aria-current]'); const a = document.createElement('a'); a.className = s.className; a.href = location.pathname; a.textContent = s.textContent; s.replaceWith(a) }`,
     ),
   },
   // ---------------------------------------------------------------- รอบ 5 (ใบ #172)
@@ -689,7 +704,7 @@ const ของพัง = {
     ข้อ: '②',
     จอ: [1280],
     หน้า: [0],
-    ก่อนโหลด: แทนเมื่อกาง(`(g) => [...g.querySelectorAll('ul[aria-labelledby] a')].find((x) => x.textContent.trim() === 'เกี่ยวกับเรา').setAttribute('href', 'https://phrakham.life/about.html')`),
+    ก่อนโหลด: แทนเมื่อกาง(`(g) => [...g.querySelectorAll('.pk-รายการเมนูเว็บเดิม:not(.pk-ลิงก์หลักในเมนู) a')].find((x) => x.textContent.trim() === 'เกี่ยวกับเรา').setAttribute('href', 'https://phrakham.life/about.html')`),
     แบบ: /เกี่ยวกับเรา → /,
   },
   // ② ⇒ หน้าเกี่ยวกับเราเอง ⇒ รายการเกี่ยวกับเราในกลุ่มเป็นลิงก์วนกลับ ⛔ ตัวหนังสือติด aria-current
@@ -698,7 +713,7 @@ const ของพัง = {
     จอ: [412],
     หน้า: [3],
     ก่อนโหลด: แทนเมื่อกาง(
-      `(g) => { const s = g.querySelector('ul[aria-labelledby] [aria-current]'); const a = document.createElement('a'); a.className = s.className; a.href = location.pathname; a.textContent = s.textContent; s.replaceWith(a) }`,
+      `(g) => { const s = g.querySelector('.pk-รายการเมนูเว็บเดิม:not(.pk-ลิงก์หลักในเมนู) [aria-current]'); const a = document.createElement('a'); a.className = s.className; a.href = location.pathname; a.textContent = s.textContent; s.replaceWith(a) }`,
     ),
     แบบ: /เกี่ยวกับเรา → /,
   },

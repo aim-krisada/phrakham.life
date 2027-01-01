@@ -22,7 +22,7 @@ const { data: บัญชี } = await useAsyncData('บัญชีเล่�
 
 // ⛔ อ่านบัญชีไม่ได้ = พังจริง ⛔ ไม่ใช่หน้าเปล่าที่ดูเหมือนใช้ได้
 if (!บัญชี.value) {
-  throw createError({ statusCode: 500, statusMessage: 'อ่านบัญชีเล่มไม่ได้', fatal: true })
+  throw createError({ statusCode: 500, statusMessage: 'อ่านบัญชีหนังสือไม่ได้', fatal: true })
 }
 
 const กลุ่ม = computed(() => [
@@ -50,7 +50,7 @@ useHead({ title: 'อ่านพระคัมภีร์' })
       @ปิดแผง="เปิดแผง = false"
     />
     <h1>อ่านพระคัมภีร์</h1>
-    <p>เลือกเล่มที่อยากอ่าน แล้วเลือกบทในหน้าของเล่มนั้น</p>
+    <p>เลือกหนังสือที่อยากอ่าน แล้วเลือกบทในหน้าของหนังสือเล่มนั้น</p>
 
     <section v-for="ก in กลุ่ม" :key="ก.ชื่อ">
       <h2>{{ ก.ชื่อ }}</h2>
