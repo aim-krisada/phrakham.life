@@ -1436,6 +1436,50 @@ a.pk-ชื่อเว็บในเมนู {
   color: var(--color-pk-ink);
 }
 
+/* ⭐ **มาจากปุ่มอ่านต่อ ⇒ ขีดสีเข้มข้างซ้ายของข้อที่ค้าง** (ข้อเสนอ 30 รุ่น 2 · พี่เอมอนุมัติ 1 ม.ค. 2570)
+   ⇒ บอกด้วยรูปร่างด้วย ⛔ ไม่ใช่สีพื้นอย่างเดียว ⇒ WCAG SC 1.4.1 Use of Color (A)
+   ⇒ ขีดสีขอบ `pk-edge` ทาบพื้นกระดาษ ⇒ เกิน 3:1 ⇒ SC 1.4.11 Non-text Contrast (AA)
+   ⇒ เงาชั้นที่ 2 เลื่อนซ้าย ⇒ ⛔ ไม่ดันตัวหนังสือ ⛔ หน้าไม่ขยับ */
+.pk-มาจากอ่านต่อ .pk-ข้อ.pk-ไฟส่อง,
+.pk-มาจากอ่านต่อ .pk-ข้อไหล.pk-ไฟส่อง {
+  box-shadow:
+    0 0 0 0.35rem var(--color-pk-highlight),
+    -0.6rem 0 0 0 var(--color-pk-edge);
+}
+
+/* ⭐ ปุ่ม *อ่านต่อจากที่ค้างไว้* บนสุดของแผงเลือกพระคัมภีร์ ⇒ 2 บรรทัด ⇒ บรรทัดล่างตัวเล็กสีจาง (พี่เอมสั่ง *"ตัวเล็ก ๆ อยู่ข้างล่าง"*)
+   ⇒ สีบรรทัดล่าง #7a5c30 ทาบพื้นไฟส่อง #f7e9c9 = 5.13:1 ⇒ ผ่าน SC 1.4.3 (AA 4.5:1) */
+.pk-ปุ่มอ่านต่อ {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-pk-edge);
+  border-radius: var(--pk-มุมปุ่ม, 8px);
+  background: var(--color-pk-highlight);
+  color: var(--color-pk-ink);
+  text-align: start;
+  text-decoration: none;
+}
+.pk-ปุ่มอ่านต่อ:hover {
+  border-color: var(--color-pk-accent);
+}
+.pk-ปุ่มอ่านต่อ:focus-visible {
+  outline: 3px solid var(--color-pk-accent);
+  outline-offset: 2px;
+}
+.pk-อ่านต่อ-ป้าย {
+  font-weight: 700;
+}
+.pk-อ่านต่อ-ที่ {
+  font-size: 0.875em;
+  color: #7a5c30;
+}
+
 /* ⛔ ผู้อ่านที่ตั้งเครื่องว่า "ลดการเคลื่อนไหว" ⇒ ให้ไฟติดแล้วดับไปเฉย ๆ ⛔ ไม่ค่อย ๆ จาง
    ⇒ WCAG SC 2.3.3 Animation from Interactions */
 @media (prefers-reduced-motion: no-preference) {
