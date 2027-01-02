@@ -17,6 +17,13 @@ function ฐาน(): string {
   return b.endsWith('/') ? b : b + '/'
 }
 
+/** ⭐ รุ่นของเว็บที่หน้านี้ใช้อยู่ ⇒ ค่าเดียวกับตราประทับท้ายหน้า (`app/app.vue`) ⇒ บรรทัด *รุ่นที่ใช้อยู่* ในแผง ≡
+ *  ⇒ อยู่ไฟล์นี้เพราะเรียก `useRuntimeConfig` ในชิ้นส่วนเมนูแล้วตัวสร้างฝั่งเซิร์ฟเวอร์ประกาศชื่อซ้ำจนสร้างไม่ผ่าน (เจอเอง 2 ม.ค. 2570) */
+export function รุ่นของเว็บ() {
+  const p = useRuntimeConfig().public
+  return { รหัส: String(p.commitShort || ''), เวลา: String(p.commitTimeTh || '') }
+}
+
 /** ที่อยู่ของหลังบ้าน เช่น `api/books` */
 export function ที่อยู่หลังบ้าน(ทาง: string): string {
   return ฐาน() + ทาง.replace(/^\/+/, '')
