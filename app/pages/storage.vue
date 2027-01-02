@@ -277,6 +277,12 @@ const รายละเอียด = computed(() =>
     .join(' · '),
 )
 const ไบต์รวม = computed(() => (ตัวบท.value?.ไบต์ตัวบท || 0) + (ตัวบท.value?.ไบต์แอป || 0) + ไบต์เสียง.value)
+// ⭐ 0 ไบต์ ⇒ บอกว่ายังไม่ได้เก็บ · ปัดแล้วเป็น 0.0 ⇒ *ไม่ถึง 0.1 MB* ⇒ ⛔ *0.0 MB* (@krisada 2 ม.ค. 2570)
+const บรรทัดใช้พื้นที่ = computed(() => {
+  if (ไบต์รวม.value <= 0) return คำ.ยังไม่เก็บ
+  const mb = แสดงMB(ไบต์รวม.value)
+  return Number(mb) < 0.1 ? คำ.ใช้พื้นที่น้อย : เติมคำ(คำ.ใช้พื้นที่, { MB: mb })
+})
 const เป็นiPhone = ref(false)
 let จังหวะ: ReturnType<typeof setInterval> | null = null
 const รับข่าว = (e: MessageEvent) => {
@@ -302,7 +308,7 @@ onBeforeUnmount(() => {
   <article class="pk-เนื้อ pk-ม้วน pk-แผ่นเนื้อความ pk-หน้าเก็บ" data-หน้าเก็บไว้ในเครื่อง>
     <component :is="แถบนำทาง" :เปิดแผง="เปิดแผง" @เปิดแผง="เปิดแผง = true" @ปิดแผง="เปิดแผง = false" />
     <h1>{{ คำ.หัว }}</h1>
-    <p data-ใช้พื้นที่>{{ เติมคำ(คำ.ใช้พื้นที่, { MB: แสดงMB(ไบต์รวม) }) }}</p>
+    <p data-ใช้พื้นที่>{{ บรรทัดใช้พื้นที่ }}</p>
     <details v-if="ตัวบท && !ตัวบท.ว่าง" class="pk-รายละเอียดที่เก็บ">
       <summary>{{ คำ.ดูรายละเอียด }}</summary>
       <p data-รายละเอียด>
