@@ -7,13 +7,16 @@
 //
 // ⭐ ของที่ด่านนี้เฝ้า ⇒ `app/pages/storage.vue` · `app/utils/เก็บตัวบท.ts` · ส่วน *ฉบับที่เลือก* ของ `public/sw.js`
 //
-// **ด่านนี้ตรวจ 6 ข้อ** ⇒ จำลองแอปที่ติดตั้งแล้ว (`display-mode: standalone`) บนเครื่องเปล่า
+// **ด่านนี้ตรวจ 8 ข้อ** ⇒ จำลองแอปที่ติดตั้งแล้ว (`display-mode: standalone`) บนเครื่องเปล่า
 //   ① **ติดตั้งใหม่ ⇒ เก็บแค่ TCV** ⇒ หน้าเห็นครบ 5 ฉบับ ⇒ TCV *เก็บแล้ว* · ที่เหลือ *ไม่เลือก* ⇒ ⛔ มีไฟล์ WEB ในเครื่อง
 //   ② **ติ๊ก WEB ⇒ เก็บทันที** ⇒ ⛔ มีปุ่มบันทึก ⇒ ไฟล์ WEB ในเครื่องครบทุกบท ⇒ แถวเป็น *เก็บแล้ว*
 //   ③ **เอาติ๊ก WEB ออก ⇒ ถามก่อน ⇒ ตอบ *เอาออก* ⇒ ไฟล์ WEB หายจากเครื่อง** ⇒ พื้นที่คืนจริง
 //   ④ **เอาฉบับสุดท้ายออก ⇒ ถามแรงกว่า ⇒ ตอบ *ยกเลิก* ⇒ TCV ยังอยู่ครบ**
 //   ⑤ **บรรทัดใช้พื้นที่บอกเลข MB** ⇒ ⛔ ว่าง ⛔ 0
-//   ⑥ **เสียง ⇒ เก็บฟีเลโมนจากรายการเล่มอื่น ⇒ ขึ้นในรายการที่เก็บ ⇒ ลบ ⇒ ไฟล์เสียงหาย**
+//   ⑥ **เสียง ⇒ เก็บฟีเลโมนจากรายการเล่มอื่นของกลุ่ม TCV ⇒ ขึ้นในรายการที่เก็บ ⇒ ลบ ⇒ ไฟล์เสียงหาย**
+//   ⑦ **รายละเอียดที่พับไว้ ⇒ ⛔ มีชิ้นที่เป็น *0.0 MB*** (@krisada เจอ *เสียงประมาณ 0.0 MB* 2 ม.ค. 2570) ⇒ ยังไม่เก็บเสียง = ⛔ มีคำว่าเสียง
+//   ⑧ **เสียงแยกกลุ่มตามฉบับ** (@krisada 2 ม.ค. 2570) ⇒ กลุ่มเรียงตามลำดับฉบับของเว็บ ตรงกับฉบับที่มีใน `api/audio.json`
+//      ⇒ แถว *ทั้งหมด* ของ TCV ⇒ กด ⇒ กล่องถามบอกชื่อฉบับและจำนวนเล่ม ⇒ กดยกเลิก ⇒ ⛔ มีไฟล์เสียงเพิ่ม
 //
 // ⭐ **⛔ ไม่ออกเน็ตนอกเครื่อง** ⇒ ไฟล์เสียงบน GitHub Pages ⇒ ด่านตอบไบต์ปลอมแทน (ท่าเดียวกับ `tools/ด่านเก็บเสียง.mjs`)
 // ⭐ **วิธีพิสูจน์ว่าด่านแดงได้จริง** ⇒ `--ทดสอบตัวเอง` ⇒ แก้ `sw.js` ที่ส่งให้เบราว์เซอร์ (ไฟล์จริงไม่แตะ) ⇒ ข้อของมันเองต้องแดง
@@ -117,6 +120,7 @@ async function วิ่ง(พัง) {
     })
   const ติ๊ก = (ฉ) => page.locator(`li[data-ฉบับ="${ฉ}"] input[type=checkbox]`).click()
   const กล่องตัวบท = page.locator('[data-กล่องถาม="ตัวบท"]')
+  const tcv = page.locator('[data-ฉบับเสียง="TCV"]')
 
   try {
     await page.goto(ราก)
@@ -136,6 +140,39 @@ async function วิ่ง(พัง) {
     const ใช้ = (await page.locator('[data-ใช้พื้นที่]').innerText().catch(() => '')).trim()
     const เลข = Number((ใช้.match(/([\d.,]+)\s*MB/) || [])[1]?.replace(/,/g, '') || 0)
     บันทึก('⑤', เลข > 0, `บรรทัดใช้พื้นที่ "${ใช้}" ⇒ ต้องมีเลข MB มากกว่า 0`)
+
+    // ⑦
+    const รายละเอียด = (await page.locator('[data-รายละเอียด]').textContent().catch(() => '')).replace(/\s+/g, ' ').trim()
+    บันทึก('⑦', !!รายละเอียด && !/(^|[^\d.])0\.0 MB/.test(รายละเอียด) && !/เสียง/.test(รายละเอียด), `รายละเอียด "${รายละเอียด}" ⇒ ⛔ มีชิ้น 0.0 MB และยังไม่เก็บเสียง ⛔ มีคำว่าเสียง`)
+
+    // ⑧
+    const คาดฉบับ = await page.evaluate(async (ราก) => {
+      const r = await (await fetch(ราก + 'api/audio.json')).json()
+      const มี = Object.keys(r.ฉบับ || {})
+      return ['TCV', 'THKJV', 'WEB', 'KJV', 'LSV'].filter((x) => มี.includes(x))
+    }, ราก)
+    const กลุ่ม = await page.$$eval('[data-ฉบับเสียง]', (ล) => ล.map((x) => x.dataset.ฉบับเสียง))
+    let ถามหมด = ''
+    const ก่อนถาม = await นับเสียง()
+    try {
+      await tcv.locator('[data-เล่มอื่น] > summary').click()
+      await tcv.locator('[data-แถวทั้งหมด] [data-ปุ่ม="เก็บหมด"]').click({ timeout: 10000 })
+      const กล่อง = page.locator('[data-กล่องถาม="เสียง"]')
+      await กล่อง.waitFor({ timeout: 5000 })
+      ถามหมด = (await กล่อง.innerText()).replace(/\s+/g, ' ')
+      await กล่อง.locator('[data-ปุ่ม="ยกเลิก"]').click()
+      await tcv.locator('[data-เล่มอื่น] > summary').click()
+    } catch (e) {
+      ถามหมด = `⛔ ${String(e.message).split('\n')[0]}`
+    }
+    await รอ(1500)
+    const หลังถาม = await นับเสียง()
+    const จำนวนเล่ม = Number((ถามหมด.match(/(\d+)\s*เล่ม/) || [])[1] || 0)
+    บันทึก(
+      '⑧',
+      กลุ่ม.join() === คาดฉบับ.join() && /TCV/.test(ถามหมด) && จำนวนเล่ม >= 2 && หลังถาม === ก่อนถาม,
+      `กลุ่มเสียง ${กลุ่ม.join(' ')} (คาด ${คาดฉบับ.join(' ')}) · กล่องเก็บทั้งหมด "${ถามหมด.slice(0, 90)}" · กดยกเลิกแล้วไฟล์เสียง ${ก่อนถาม} → ${หลังถาม}`,
+    )
 
     // ②
     await ติ๊ก('WEB')
@@ -176,17 +213,17 @@ async function วิ่ง(พัง) {
     // ⑥
     let ข้อหก = ''
     try {
-      await page.locator('[data-เล่มอื่น] > summary').click()
-      await page.locator('[data-เล่มอื่น] li[data-รหัส="PHM"] [data-ปุ่ม="เก็บเสียง"]').click({ timeout: 10000 })
+      await tcv.locator('[data-เล่มอื่น] > summary').click()
+      await tcv.locator('[data-เล่มอื่น] li[data-รหัส="PHM"] [data-ปุ่ม="เก็บเสียง"]').click({ timeout: 10000 })
       const เตือน = page.locator('[data-กล่องถาม="เสียง"] [data-ปุ่ม="ตอบ"]')
       if (await เตือน.isVisible().catch(() => false)) await เตือน.click()
-      await page.locator('li[data-เล่มที่เก็บ][data-รหัส="PHM"]').waitFor({ timeout: 30000 })
+      await tcv.locator('li[data-เล่มที่เก็บ][data-รหัส="PHM"]').waitFor({ timeout: 30000 })
       const ถึง = Date.now() + 30000
       while (Date.now() < ถึง && (await นับเสียง()) < ไฟล์เสียงฟีเลโมน) await รอ(300)
       const มีเสียง = await นับเสียง()
-      await page.locator('li[data-เล่มที่เก็บ][data-รหัส="PHM"] [data-ปุ่ม="ลบเสียง"]').click({ timeout: 30000 })
+      await tcv.locator('li[data-เล่มที่เก็บ][data-รหัส="PHM"] [data-ปุ่ม="ลบเสียง"]').click({ timeout: 30000 })
       await page.locator('[data-กล่องถาม="เสียง"] [data-ปุ่ม="ตอบ"]').click({ timeout: 5000 })
-      await page.locator('li[data-เล่มที่เก็บ][data-รหัส="PHM"]').waitFor({ state: 'detached', timeout: 15000 })
+      await tcv.locator('li[data-เล่มที่เก็บ][data-รหัส="PHM"]').waitFor({ state: 'detached', timeout: 15000 })
       const หลังลบ = await นับเสียง()
       บันทึก('⑥', มีเสียง === ไฟล์เสียงฟีเลโมน && หลังลบ === 0, `เก็บเสียงฟีเลโมน ⇒ ${มีเสียง}/${ไฟล์เสียงฟีเลโมน} ไฟล์ ⇒ ลบ ⇒ เหลือ ${หลังลบ}`)
     } catch (e) {
@@ -210,11 +247,11 @@ for (const r of ของจริง) {
   console.log(`${r.ผ่าน ? '✅' : '⛔'} ${r.ข้อ} ${r.รายละเอียด}`)
   if (!r.ผ่าน) ล้ม = true
 }
-if (ล้ม || ของจริง.length < 6) {
+if (ล้ม || ของจริง.length < 8) {
   console.log('⛔ ด่านหน้าเก็บไว้ในเครื่องไม่ผ่าน')
   process.exit(1)
 }
-console.log('✅ ด่านหน้าเก็บไว้ในเครื่องผ่านครบ 6 ข้อ')
+console.log('✅ ด่านหน้าเก็บไว้ในเครื่องผ่านครบ 8 ข้อ')
 
 if (ทดสอบตัวเอง) {
   for (const พัง of ท่าพัง) {
