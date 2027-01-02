@@ -6194,3 +6194,29 @@ body:has(.pk-แผ่นเนื้อความ) {
 .pk-กล่องเหตุเลขต้นฉบับ:not(:popover-open) {
   display: none;
 }
+
+/* ⭐ ปุ่ม ‹ กลับ บนแถบบน ⇒ เฉพาะเปิดเป็นแอป (ตัวตัดสินอยู่ `แถบนำทาง.vue`) ⇒ @krisada อนุมัติ 2 ม.ค. 2570
+     ⇒ ⛔ จอแคบกว่า 768 ⇒ แถบบนมือถือไม่พอ ปุ่มจะตกบรรทัด · มือถือมีทางกลับของเครื่องอยู่แล้ว */
+.pk-ปุ่มกลับ {
+  gap: 0.25rem;
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+}
+.pk-ลูกศรกลับ {
+  font-size: 1.4em;
+  line-height: 1;
+}
+@media (max-width: 767.98px) {
+  .pk-ปุ่มกลับ {
+    display: none;
+  }
+}
+
+/* ⭐ บรรทัดรุ่นที่ใช้อยู่ ท้ายแผง ≡ ⇒ @krisada อนุมัติ 2 ม.ค. 2570 ⇒ เล็กและจางแบบตราประทับท้ายหน้า (สีเดียวกัน) */
+.pk-รุ่นที่ใช้อยู่ {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-pk-hairline);
+  font-size: 0.85rem;
+  color: var(--color-pk-ink-soft);
+}

@@ -64,6 +64,8 @@ import {
 } from '~/utils/ที่อยู่'
 import { ตั้งใจเปิดแท็บใหม่ } from '~/utils/กดลิงก์'
 import { Button } from '~/components/ui/button'
+import { เปิดเป็นแอป } from '~/composables/ติดตั้งแอป'
+import { ถ้อยคำเมนูเว็บเดิม } from '~/utils/ถ้อยคำเมนูเว็บเดิม'
 import { ถ้อยคำค้นหา } from '~/utils/ถ้อยคำค้นหา'
 import { ถ้อยคำแชร์ } from '~/utils/ถ้อยคำแชร์'
 import { ประกอบข้อความหน้า } from '~/utils/แชร์ข้อ'
@@ -117,6 +119,36 @@ const emit = defineEmits<{ เปิดแผง: []; ปิดแผง: [] }>(
 const เล่มทั้งหมด = ref<เล่ม[]>([])
 /** โค้ดของเว็บติดแล้วหรือยัง ⇒ ยังไม่ติด ลิงก์ต้อง ⛔ ไม่อ้างว่ากดแล้วมีแผงโผล่ */
 const แผงใช้ได้ = ref(false)
+
+// ⭐ ปุ่มกลับ ⇒ มีหน้าก่อนหน้า *ในเว็บนี้* ไหม ⇒ Navigation API (Chrome/Edge ที่ติดตั้งแอปบนคอม) ⇒ `canGoBack` นับเฉพาะหน้าของเว็บเดียวกัน
+//   ⇒ ⛔ ใช้ `history.length` (นับหน้าเว็บอื่นก่อนเข้ามาด้วย ⇒ กดแล้วหลุดออกจากแอป · O เตือน)
+//   ⇒ เครื่องที่ไม่มี Navigation API ⇒ ดูว่าหน้าที่พามาเป็นเว็บเดียวกันไหม
+const มีหน้าก่อน = ref(false)
+type ตัวนำทาง = EventTarget & { canGoBack?: boolean }
+function ตัวนำทางของหน้า() {
+  return (window as Window & { navigation?: ตัวนำทาง }).navigation
+}
+function ดูหน้าก่อน() {
+  const n = ตัวนำทางของหน้า()
+  if (n && typeof n.canGoBack === 'boolean') {
+    มีหน้าก่อน.value = n.canGoBack
+    return
+  }
+  try {
+    มีหน้าก่อน.value = !!document.referrer && new URL(document.referrer).origin === location.origin
+  } catch {
+    มีหน้าก่อน.value = false
+  }
+}
+const เห็นปุ่มกลับ = computed(() => เปิดเป็นแอป.value && มีหน้าก่อน.value)
+function กดกลับ() {
+  history.back()
+}
+onMounted(() => {
+  ดูหน้าก่อน()
+  ตัวนำทางของหน้า()?.addEventListener('currententrychange', ดูหน้าก่อน)
+})
+onBeforeUnmount(() => ตัวนำทางของหน้า()?.removeEventListener('currententrychange', ดูหน้าก่อน))
 
 onMounted(() => {
   แผงใช้ได้.value = true
@@ -247,6 +279,15 @@ function รับผล(จุด: จุดอ่าน) {
            ⇒ กดมาระโกในแผงที่ฝังแล้ว ที่อยู่ยังเป็นหน้าแรก ⇒ ชื่อเว็บเป็นตัวหนังสือ ⇒ กดไม่ไป ⇒ ทางกลับมีแต่โหลดหน้าใหม่
            ⇒ หลัก *ลิงก์วนกลับที่เดิม* ยังถือ ⇒ แผงอยู่ก้าวแรก = หน้าเดิมทุกอย่าง ⇒ ยังเป็นตัวหนังสือ
            ⇒ แผงเดินไปแล้ว = หน้าตาไม่ใช่จุดเริ่มแล้ว ⇒ เป็นลิงก์ ⇒ กดแล้วโหลดหน้าแรกใหม่ ⇒ แผงกลับก้าวแรก -->
+    <!-- ⭐⭐ **ปุ่ม ‹ กลับ ⇒ เฉพาะเปิดเป็นแอป บนจอกว้าง และมีหน้าก่อนหน้าในเว็บนี้** (@krisada อนุมัติ 2 ม.ค. 2570)
+           ⇒ แอปไม่มีแถบเบราว์เซอร์ ⇒ ปุ่มกลับของเบราว์เซอร์หาย ⇒ Alt+← คนส่วนใหญ่ไม่รู้ (web.dev *App design* แนะนำปุ่มกลับเฉพาะโหมดแอป)
+           ⇒ ลูกศรพร้อมคำ (G O) ⇒ ซ้ายสุดตามที่คนคาด
+           ⇒ ⛔ จอแคบกว่า 768 ⇒ แถบบนมือถือเหลือที่ว่างราว 39 จุด ปุ่มกว้างราว 70 จุด ⇒ ตกบรรทัด · มือถือมีทางกลับของเครื่องอยู่แล้ว (Android ปุ่มกลับ · iPhone ปัดจากขอบซ้าย)
+           ⇒ *กลับ* = หน้าก่อนหน้าในประวัติ ⇒ หน้าอ่านเปลี่ยนที่อยู่ตามข้อด้วย `replaceState` ⇒ ⛔ ถอยทีละข้อ
+           ⇒ ตัวเฝ้า `tools/ด่านรุ่นและปุ่มกลับ.mjs` ข้อ ②–④ -->
+    <Button v-if="เห็นปุ่มกลับ" type="button" class="pk-ปุ่มแถบ pk-ปุ่มกลับ" data-ปุ่ม="กลับ" @click="กดกลับ">
+      <span aria-hidden="true" class="pk-ลูกศรกลับ">‹</span>{{ ถ้อยคำเมนูเว็บเดิม.กลับ }}
+    </Button>
     <span v-if="หน้านี้ === 'หน้าแรก' && แผงที่ต้น" class="pk-ชื่อเว็บ" aria-current="page">
       <img class="pk-โลโก้" :src="ที่อยู่หลังบ้าน('icons/icon-192.png')" alt="" width="36" height="36" /><span class="pk-คำชื่อเว็บ">พระคำ.ชีวิต</span>
     </span>
